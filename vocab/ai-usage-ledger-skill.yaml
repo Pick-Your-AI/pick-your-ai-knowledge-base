@@ -349,6 +349,7 @@ terms:
     cite: integrations/muse-mesh/usage.schema.json:123-136
     not_to_confuse_with:
       - term.ledger.api_equivalent_cost_usd
+      - term.ledger.logged_cost_usd
 
   - id: term.ledger.cache_savings_usd
     label: cache savings USD

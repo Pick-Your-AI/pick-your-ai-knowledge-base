@@ -1,0 +1,1 @@
+Non-Markdown supporting asset ignored by prompt inventory.

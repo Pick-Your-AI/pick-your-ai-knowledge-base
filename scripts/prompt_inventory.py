@@ -240,6 +240,7 @@ def parse_available_prompts_table(readme_text: str) -> tuple[list[IndexRow], lis
     fence_char = ""
     fence_len = 0
     table_header_seen = False
+    table_header_arity = 0
     table_body_started = False
 
     for line_no, line in enumerate(lines, 1):
@@ -265,11 +266,13 @@ def parse_available_prompts_table(readme_text: str) -> tuple[list[IndexRow], lis
                 found_section = True
                 in_section = True
                 table_header_seen = False
+                table_header_arity = 0
                 table_body_started = False
                 continue
             if in_section:
                 in_section = False
                 table_header_seen = False
+                table_header_arity = 0
                 table_body_started = False
             continue
 
@@ -279,17 +282,22 @@ def parse_available_prompts_table(readme_text: str) -> tuple[list[IndexRow], lis
         stripped = line.strip()
         if not stripped.startswith("|"):
             table_header_seen = False
+            table_header_arity = 0
             table_body_started = False
             continue
 
         cells = _split_table_row(stripped)
         if not table_header_seen:
             table_header_seen = True
+            table_header_arity = len(cells)
             table_body_started = False
             continue
         if not table_body_started:
-            if _is_separator_row(cells):
+            if len(cells) == table_header_arity and _is_separator_row(cells):
                 table_body_started = True
+            else:
+                table_header_seen = False
+                table_header_arity = 0
             continue
 
         links = _extract_inline_links(cells[0])

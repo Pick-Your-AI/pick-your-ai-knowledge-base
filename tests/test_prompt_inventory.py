@@ -117,6 +117,22 @@ class PromptInventoryTableParsingTests(unittest.TestCase):
         self.assertEqual(findings, [])
         self.assertEqual([(r.target, r.line) for r in rows], [("prompts/real.md", 14)])
 
+    def test_rejects_delimiter_row_with_mismatched_header_arity(self):
+        for delimiter in ("| --- |", "| --- | --- | --- |"):
+            with self.subTest(delimiter=delimiter):
+                readme = "\n".join(
+                    [
+                        "## Available prompts",
+                        "",
+                        "| Prompt | Purpose |",
+                        delimiter,
+                        "| [Real](real.md) | Genuine entry |",
+                    ]
+                )
+                rows, findings = prompt_inventory.parse_available_prompts_table(readme)
+                self.assertEqual(rows, [])
+                self.assertEqual(findings, [])
+
 
 class PromptInventoryGitAndBaselineTests(unittest.TestCase):
     def test_repository_baseline_passes_cli(self):

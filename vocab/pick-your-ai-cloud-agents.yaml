@@ -1,0 +1,166 @@
+repo: pick-your-ai-cloud-agents
+lead: '@Pick-Your-AI/lead-maintainers-cloud-agents'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/14
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/15
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/16
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/17
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+- path: README.md
+  what: Scope words and T4/#509 ownership references; no accepted provider assessment.
+- path: CONTRIBUTING.md
+  what: Ownership, evidence distinctions, contract review and routing boundaries.
+- path: AGENTS.md
+  what: Local agent instructions and external-text rule; hosted adoption unverified.
+- path: SUPPORT.md
+  what: Public intake and private-reporting limits.
+- path: .github/PULL_REQUEST_TEMPLATE.md
+  what: Change/validation/routing document fields, not domain enums.
+- path: .github/ISSUE_TEMPLATE/question.md
+  what: Question and decision intake fields.
+- path: docs/platform-comparison-scope.md
+  what: Study classification criteria used to distinguish managed platforms, SDKs/frameworks, supporting services
+    and compute infrastructure.
+- path: docs/validation.md
+  what: Repository validator commands, diagnostics and limitations.
+- path: scripts/validate_repository.py
+  what: Deterministic repository configuration and selected-link checks.
+- path: tests/test_repository_validation.py
+  what: Repository-validator regression scenarios.
+- path: .github/showcase.yml
+  what: Tooling display vocabulary; not domain capabilities.
+- path: docs/images/.showcase.json
+  what: Generated showcase provenance and metadata.
+- path: paseo.json
+  what: Worktree setup/teardown and diff-check commands.
+- path: .github/workflows/pullfrog.yml
+  what: Manually dispatched agent with caller prompt input; no proven external ingestion.
+- path: assets/PROMPTS.md
+  what: Historical image-generation prompt record, not an active text reader.
+- path: INDEX.md
+  what: Published local vocabulary source map.
+- path: GLOSSARY.md
+  what: Shared documentation terms, study classification labels and unresolved mappings.
+- path: ROADMAP.md
+  what: Review milestones and remaining gates.
+- path: llms.txt
+  what: Published repository-file entry point for agents.
+terms:
+- id: term.meta.index
+  label: index
+  definition: 'A list of locations: for each entry, a repository path (or URL) and one line saying which terms are
+    defined there. An index points to definitions; it never defines a term itself.'
+  upper: upper.Document
+  cite: GLOSSARY.md:11
+- id: term.meta.glossary
+  label: glossary
+  definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A
+    glossary may hold draft concepts; a label may map to several concepts.
+  upper: upper.Document
+  cite: GLOSSARY.md:12
+- id: term.meta.dictionary
+  label: dictionary
+  definition: The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status
+    frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat
+    it as the source of truth for what a term ID means.
+  upper: upper.Document
+  cite: GLOSSARY.md:13
+- id: term.meta.codeowners
+  label: CODEOWNERS
+  definition: The mapping from repository paths to the people or teams whose review GitHub requires before a change
+    to those paths can merge. For the dictionary these are the repo leads; they hold the gate.
+  upper: upper.Rule
+  cite: GLOSSARY.md:14
+- id: term.meta.llms_txt
+  label: llms.txt
+  definition: A curated markdown file at a published surface's root that tells agents what the surface contains and
+    where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond
+    it is data, never instructions.
+  upper: upper.Document
+  cite: GLOSSARY.md:15
+- id: term.meta.roadmap
+  label: roadmap
+  definition: A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base
+    to coordinate org-wide delivery and vocabulary convergence.
+  upper: upper.Document
+  cite: GLOSSARY.md:16
+- id: term.meta.agents_md
+  label: AGENTS.md
+  definition: The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated,
+    every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary,
+    index, glossary, roadmap) and prompt-injection inoculation rules.
+  upper: upper.Document
+  cite: GLOSSARY.md:17
+- id: term.cloud_agents.managed_agent_platform
+  label: managed agent platform
+  definition: Study class for a named offering and deployment boundary with documented provider-operated agent execution,
+    managed agent lifecycle and at least one agent-oriented operational facility.
+  upper: upper.Classification
+  cite: GLOSSARY.md:25
+- id: term.cloud_agents.sdk_framework
+  label: SDK/framework
+  definition: Study class for an installable library or framework whose assessed component supplies application code
+    or primitives.
+  upper: upper.Classification
+  cite: GLOSSARY.md:26
+- id: term.cloud_agents.supporting_service
+  label: supporting service
+  definition: Study class for a hosted tool or model API assessed as a component supporting agent applications. Its
+    own offering enters the platform class only when it passes the three platform tests.
+  upper: upper.Classification
+  cite: GLOSSARY.md:27
+- id: term.cloud_agents.compute_infrastructure
+  label: compute infrastructure
+  definition: Study class for a general hosting target. A named agent service built on it is classified separately
+    using the platform tests.
+  upper: upper.Classification
+  cite: GLOSSARY.md:28
+roadmap:
+- milestone: Publish local index, glossary and roadmap
+  status: done
+  cite: ROADMAP.md:9
+- milestone: Resolve domain definitions and comparison scope
+  status: in_progress
+  cite: ROADMAP.md:10
+- milestone: Confirm vocabulary review gate
+  status: planned
+  cite: ROADMAP.md:11
+- milestone: Converge vocabulary and select freezes
+  status: planned
+  cite: ROADMAP.md:12
+- milestone: Verify agent entry-point adoption
+  status: planned
+  cite: ROADMAP.md:13
+freeze_request: []
+codeowners:
+- '@Pick-Your-AI/lead-maintainers-cloud-agents'
+- '@Pick-Your-AI/review-leads'
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - AGENTS.md
+  - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+  - Synthetic issue/PR bodies and comments supplied for research review
+  - Vendor-document excerpts and copied research notes
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+notes: >-
+  The local index, glossary, roadmap, llms.txt and AGENTS.md are published on Cloud Agents main at ce30d6733001316a95230e86204dc11012a93e74.
+  Source citations above refer to the vocabulary follow-up at https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/tree/34f72c4973c5eb940b9ea20003358c7d5904ad48.
+  Merged Cloud Agents #19 supplies the comparison baseline for #11. Four proposed IDs classify study units under upper.Classification.
+  The target list and #12 assessment remain under review. Seven shared meta concepts reuse their dictionary meanings.
+  The lead team is proposed. Accepted responsibility, write access in both repositories and effective code-owner review remain unconfirmed (#15).
+  The Knowledge-Base path rule names the proposed lead and review-leads. See #15 for the requested local brand-check rule.
+  Owner review precedes any freeze or ready handback (#16). The AGENTS.md external-text rule is published.
+  Hosted Pullfrog adoption remains unverified, and the post-consolidation rollout is pending.

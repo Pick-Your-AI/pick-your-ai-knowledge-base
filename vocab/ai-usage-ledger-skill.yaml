@@ -1,7 +1,7 @@
 # Hand-back for Pick-Your-AI/ai-usage-ledger-skill. This draft fills only the llms block (issue #17).
 # The index, glossary, CODEOWNERS and dictionary sections are handed back through issues #13 to #16.
 repo: ai-usage-ledger-skill
-lead: "@CompleteDotTech"
+lead: "@Pick-Your-AI/review-leads"
 handback: draft
 issues:
   index: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/13

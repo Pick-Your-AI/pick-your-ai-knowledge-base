@@ -426,7 +426,9 @@ def _clean_heading_text(raw: str) -> str:
     text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"<[^>]+>", "", text)
-    text = re.sub(r"(\*\*|__|\*|_|~~)", "", text)
+    text = re.sub(r"(?<!\w)__([^\n]+?)__(?!\w)", r"\1", text)
+    text = re.sub(r"(?<!\w)_([^_\n]+?)_(?!\w)", r"\1", text)
+    text = re.sub(r"(\*\*|\*|~~)", "", text)
     return text.strip()
 
 
@@ -809,7 +811,7 @@ def _resolve_local_target(
                 False,
             )
 
-    if fragment is not None:
+    if fragment:
         if is_dir:
             return (
                 Finding(
@@ -1227,7 +1229,7 @@ def validate_markdown_links(
     tree = collect_tree(root_path)
 
     if paths:
-        checked = sorted(PurePosixPath(p).as_posix().lstrip("./") for p in paths)
+        checked = sorted(PurePosixPath(p).as_posix().removeprefix("./") for p in paths)
     elif include_all:
         checked = sorted(
             f for f in tree.files if f.endswith(".md") and not f.startswith("tests/fixtures/")

@@ -222,6 +222,20 @@ class MarkdownLinksTests(unittest.TestCase):
         self.assertIn("ERROR README.md:3 [missing_target] prompts/triage.md", fail.stdout)
         self.assertTrue(fail.stdout.rstrip().endswith("\nFAIL"))
 
+    def test_underscored_headings_empty_fragments_and_paths_prefix(self):
+        self.assertEqual(markdown_links.github_heading_slug("`term.dataset.split_size`"), "termdatasetsplit_size")
+        self.assertEqual(markdown_links.github_heading_slug("_emphasized_ heading"), "emphasized-heading")
+        (self.root / "prompts/extra.md").write_text(
+            "#### `term.dataset.split_size`\n\n"
+            "- [Self](#termdatasetsplit_size)\n"
+            "- [Top](#)\n"
+            "- [Page Top](triage.md#)\n",
+            encoding="utf-8",
+        )
+        report = markdown_links.validate_markdown_links(self.root, paths=["./prompts/extra.md"])
+        self.assertEqual(report.exit_code, 0, markdown_links.format_report(report))
+        self.assertEqual(report.checked_files, ["prompts/extra.md"])
+
 
 if __name__ == "__main__":
     unittest.main()

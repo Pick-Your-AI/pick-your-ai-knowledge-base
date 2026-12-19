@@ -36,4 +36,4 @@ Program coordinator, financial authority, legal reviewer, independent research r
 
 ---
 
-Copy of [docs/charter.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/charter.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [docs/charter.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/charter.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

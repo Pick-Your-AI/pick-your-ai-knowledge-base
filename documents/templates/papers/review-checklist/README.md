@@ -30,4 +30,4 @@ Accepted scope, requested corrections, remaining unknowns and required follow-up
 
 ---
 
-Copy of [templates/review-checklist.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/review-checklist.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [templates/review-checklist.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/review-checklist.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

@@ -230,4 +230,4 @@ A release is complete only with the accepted deployment decision, real public UR
 
 ---
 
-Copy of [docs/OPERATIONS_PLAN.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/OPERATIONS_PLAN.md) in `pick-your-ai-leaderboard`, version `dffe842`. The original is the official version.
+Copy of [docs/OPERATIONS_PLAN.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/OPERATIONS_PLAN.md) in `pick-your-ai-leaderboard`, version `4c8b92c`. The original is the official version.

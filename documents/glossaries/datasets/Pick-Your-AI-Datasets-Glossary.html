@@ -456,7 +456,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.Artifact</code></li>
 <li><strong>Definition:</strong> A publisher-named, citable collection of examples that is meaningful without reference to any single scoring protocol, identified by <code>dataset.&lt;slug&gt;</code> (<code>kind: "dataset"</code>). Metadata only; contents are never stored in this repository.</li>
 <li><strong>Datatype / Pattern:</strong> <code>identifier</code> (<code>dataset\.[a-z0-9][a-z0-9._-]*</code>)</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L30-L32"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L63-L79"><code>docs/charter.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L10-L19"><code>schemas/dataset-record.schema.json</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L30-L32"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L65-L81"><code>docs/charter.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L10-L19"><code>schemas/dataset-record.schema.json</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.benchmark.suite</code>, <code>term.dataset.version</code>, <code>term.dataset.split</code></li>
 </ul>
 <h4 id="termdatasetversion"><code>term.dataset.version</code></h4>
@@ -465,7 +465,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.Artifact</code></li>
 <li><strong>Definition:</strong> A publisher-labelled state of a dataset (or an immutable host revision when the publisher provides no label), identified by <code>&lt;record_id&gt;@&lt;version_label&gt;</code>; re-hosts of identical content use a <code>mirrors</code> relationship rather than a new version.</li>
 <li><strong>Datatype / Pattern:</strong> <code>identifier</code> (<code>(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*@[A-Za-z0-9._+-]+</code>)</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L33"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L80-L112"><code>docs/charter.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L101-L115"><code>schemas/dataset-record.schema.json</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L33"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L82-L114"><code>docs/charter.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L101-L115"><code>schemas/dataset-record.schema.json</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.dataset.dataset</code>, <code>term.dataset.unversioned</code></li>
 </ul>
 <h4 id="termdatasetsplit"><code>term.dataset.split</code></h4>
@@ -474,7 +474,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.Artifact</code></li>
 <li><strong>Definition:</strong> A named partition (e.g., <code>train</code>, <code>validation</code>, <code>test</code>) scoped inside exactly one dataset or benchmark version (<code>split_id</code> pattern <code>[a-z0-9][a-z0-9._-]*</code>). A partition released as its own standalone citable artifact is a separate <code>dataset</code> linked via <code>subset_of</code>.</li>
 <li><strong>Datatype / Pattern:</strong> <code>object</code> (<code>split_id</code>, <code>name</code>, <code>size</code>)</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L34"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L113-L135"><code>docs/charter.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L138-L184"><code>schemas/dataset-record.schema.json</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L34"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L115-L137"><code>docs/charter.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L138-L184"><code>schemas/dataset-record.schema.json</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.dataset.dataset</code>, <code>term.dataset.relationship</code></li>
 </ul>
 <h4 id="termdatasetsplit_size"><code>term.dataset.split_size</code></h4>
@@ -483,7 +483,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.Measurement</code></li>
 <li><strong>Definition:</strong> Reported item count <code>{value, unit}</code> for a single split (<code>value</code> integer &gt;= 0 or <code>null</code>, <code>unit</code> non-empty string such as <code>"examples"</code>). An unknown split size must be recorded as <code>null</code>, never <code>0</code>.</li>
 <li><strong>Datatype:</strong> <code>object</code> (<code>{value: integer|null, unit: string}</code>)</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L151-L175"><code>schemas/dataset-record.schema.json</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/examples/synthetic-dataset-record.json#L20-L21"><code>examples/synthetic-dataset-record.json</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L19"><code>docs/RESEARCH_METHOD.md</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L151-L175"><code>schemas/dataset-record.schema.json</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/examples/synthetic-dataset-record.json#L20-L21"><code>examples/synthetic-dataset-record.json</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L21"><code>docs/RESEARCH_METHOD.md</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.model.parameters</code>, <code>term.status.unknown</code></li>
 </ul>
 <h4 id="termdatasetunversioned"><code>term.dataset.unversioned</code></h4>
@@ -492,7 +492,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.Status</code></li>
 <li><strong>Definition:</strong> Boolean version flag (<code>unversioned: true</code> paired with <code>version_label: null</code>) marking a reference without a publisher version label or immutable revision; ambiguous by definition and rejected by publication gates.</li>
 <li><strong>Datatype:</strong> <code>boolean</code></li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L17"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md#L9"><code>docs/PUBLICATION_POLICY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/scripts/validate_catalog.py#L89-L96"><code>scripts/validate_catalog.py</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L19"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md#L9"><code>docs/PUBLICATION_POLICY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/scripts/validate_catalog.py#L89-L96"><code>scripts/validate_catalog.py</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.dataset.version</code></li>
 </ul>
 <h4 id="termbenchmarksuite"><code>term.benchmark.suite</code></h4>
@@ -501,7 +501,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.Artifact</code></li>
 <li><strong>Definition:</strong> A named evaluation instrument with a described task, a stated scoring or grading protocol, and a citable description (<code>kind: "benchmark"</code>, ID <code>benchmark.&lt;slug&gt;</code>). Distinct from the <code>Evaluation Benchmark</code> category value and from individual runs/scores.</li>
 <li><strong>Datatype / Pattern:</strong> <code>identifier</code> (<code>benchmark\.[a-z0-9][a-z0-9._-]*</code>)</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L35"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L137-L154"><code>docs/charter.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L10-L19"><code>schemas/dataset-record.schema.json</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L35"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L139-L156"><code>docs/charter.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L10-L19"><code>schemas/dataset-record.schema.json</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.dataset.dataset</code>, <code>term.dataset.category</code>, <code>term.benchmark.run</code>, <code>term.measurement.benchmark_result</code></li>
 </ul>
 <h4 id="termbenchmarkrun"><code>term.benchmark.run</code></h4>
@@ -509,7 +509,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Label:</strong> <code>benchmark run</code></li>
 <li><strong>Upper class:</strong> <code>upper.Activity</code></li>
 <li><strong>Definition:</strong> One evaluation event of a specific system on a specific benchmark version under a stated harness and protocol. Owned outside <code>pick-your-ai-datasets</code> and referenced only (never stored in catalog records).</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L36-L41"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L155-L173"><code>docs/charter.md</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L36-L41"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L157-L175"><code>docs/charter.md</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.benchmark.suite</code>, <code>term.measurement.benchmark_result</code></li>
 </ul>
 <h4 id="termmeasurementbenchmark_result"><code>term.measurement.benchmark_result</code></h4>
@@ -517,7 +517,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Label:</strong> <code>benchmark result</code></li>
 <li><strong>Upper class:</strong> <code>upper.Measurement</code></li>
 <li><strong>Definition:</strong> A reported score or measurement attributed to a <code>benchmark run</code>, benchmark version, split, metric definition, and evaluated system. Owned by the benchmark or reporting publication and never stored in this repository.</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L37-L41"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L174-L186"><code>docs/charter.md</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L37-L41"><code>docs/TAXONOMY.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L176-L188"><code>docs/charter.md</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.benchmark.suite</code>, <code>term.benchmark.run</code></li>
 </ul>
 <h4 id="termbenchmarkcomparability"><code>term.benchmark.comparability</code></h4>
@@ -525,7 +525,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Label:</strong> <code>benchmark comparability</code></li>
 <li><strong>Upper class:</strong> <code>upper.Rule</code></li>
 <li><strong>Definition:</strong> Evaluation-integrity rule stating that two benchmark results are comparable only when they share the exact same benchmark version, split, metric definition, harness, and aggregation (<code>DATA-08.03</code>); non-comparable results must never be ranked together.</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L28-L30"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md#L28"><code>docs/PUBLICATION_POLICY.md</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L30-L32"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md#L28"><code>docs/PUBLICATION_POLICY.md</code></a></li>
 <li><strong>Not to confuse with:</strong> <code>term.measurement.benchmark_result</code></li>
 </ul>
 <h4 id="termidentifierrecord_id"><code>term.identifier.record_id</code></h4>
@@ -639,7 +639,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.Status</code></li>
 <li><strong>Definition:</strong> Four-level ordinal epistemic grade (<code>Unverified</code>, <code>Low</code>, <code>Medium</code>, <code>High</code>) attached to a specific claim about a specific version, reflecting whether publisher primary sources and independent corroboration were checked.</li>
 <li><strong>Datatype:</strong> <code>enum</code></li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L3-L13"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/project-backlog.json#L135-L143"><code>planning/project-backlog.json</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L5-L15"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/project-backlog.json#L135-L143"><code>planning/project-backlog.json</code></a></li>
 </ul>
 <h4 id="termevidencefreshness"><code>term.evidence.freshness</code></h4>
 <ul>
@@ -680,7 +680,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.Measurement</code></li>
 <li><strong>Definition:</strong> Named, dated count against which a <code>planning/coverage-matrix.json</code> row's candidate and accepted record coverage is measured. Remains <code>null</code> until counted from a cited <code>denominator_source</code> on <code>denominator_counted_on</code>; uncounted is never <code>0</code>.</li>
 <li><strong>Datatype:</strong> <code>integer|null</code></li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L24-L27"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/coverage-matrix.json#L14-L21"><code>planning/coverage-matrix.json</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L26-L29"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/coverage-matrix.json#L14-L21"><code>planning/coverage-matrix.json</code></a></li>
 </ul>
 <h4 id="termdatasynthetic"><code>term.data.synthetic</code></h4>
 <ul>
@@ -695,7 +695,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Label:</strong> <code>unknown value</code> (alt: <code>not assessed</code>, <code>not counted</code>)</li>
 <li><strong>Upper class:</strong> <code>upper.Status</code></li>
 <li><strong>Definition:</strong> Explicit representation of missing or unverified evidence (<code>"unknown"</code>, <code>"Not Assessed"</code>, <code>"Not Collected"</code>, or <code>null</code>). Never coerced to <code>0</code>, <code>false</code>, <code>allowed</code>, or complete coverage.</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L19-L26"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/AGENTS.md#L24"><code>AGENTS.md</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L21-L28"><code>docs/RESEARCH_METHOD.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/AGENTS.md#L24"><code>AGENTS.md</code></a></li>
 </ul>
 <h3 id="review-roles--planning-workitem-kept-separate-from-domain-data">Review, Roles &amp; Planning (<code>WorkItem</code> kept separate from domain data)</h3>
 <h4 id="termreviewkind"><code>term.review.kind</code></h4>
@@ -719,7 +719,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Label:</strong> <code>decision role</code> (alt: <code>proposer</code>, <code>independent reviewer</code>, <code>approver</code>)</li>
 <li><strong>Upper class:</strong> <code>upper.Role</code></li>
 <li><strong>Definition:</strong> Functional governance role (<code>Proposer</code>, <code>Independent reviewer</code>, <code>Approver</code>) separate from GitHub access roles (<code>Contributor</code>, <code>Early contributor</code>, <code>Maintainer</code>, <code>Organization admin</code>). An <code>Approver</code> must be a person (never an automation account) and neither the proposer nor the PR author.</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L12-L40"><code>docs/GOVERNANCE.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L75-L103"><code>docs/GOVERNANCE.md</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L14-L42"><code>docs/GOVERNANCE.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L77-L105"><code>docs/GOVERNANCE.md</code></a></li>
 </ul>
 <h4 id="termworkwork_package"><code>term.work.work_package</code></h4>
 <ul>
@@ -735,7 +735,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Upper class:</strong> <code>upper.WorkItem</code></li>
 <li><strong>Definition:</strong> Governance decision record in <code>planning/decision-register.json</code> with status <code>proposed</code>, <code>accepted</code>, <code>superseded</code>, or <code>rejected</code>, <code>evidence</code> pointers, and <code>acceptance_requirement</code>. Kept in the planning/governance module outside product/dataset checks.</li>
 <li><strong>Datatype / Pattern:</strong> <code>identifier</code> (<code>DEC-\d{3}</code>)</li>
-<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L105-L126"><code>docs/GOVERNANCE.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/decision-register.json#L1-L115"><code>planning/decision-register.json</code></a></li>
+<li><strong>Cite:</strong> <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L107-L128"><code>docs/GOVERNANCE.md</code></a>, <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/decision-register.json#L1-L115"><code>planning/decision-register.json</code></a></li>
 </ul>
 <hr />
 <h2 id="3-ambiguous-or-clashing-labels-disambiguation-table">3. Ambiguous or Clashing Labels (Disambiguation Table)</h2>
@@ -841,7 +841,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 </ul></li>
 <li><strong>Controlled Project lists (<code>planning/project-backlog.json</code> &amp; <code>docs/TAXONOMY.md</code>):</strong> <code>Dataset Modality</code>, <code>Dataset Category</code>, <code>Access Classification</code>, <code>License/Rights Status</code>, <code>Evidence Confidence</code>, <code>Source Freshness</code>, <code>Dependency Status</code>, <code>Release Phase</code>, <code>Acceptance Status</code>.</li>
 </ul>
-</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/GLOSSARY.md">GLOSSARY.md</a> in pick-your-ai-datasets, version <code>7e4b8b7</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
+</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/GLOSSARY.md">GLOSSARY.md</a> in pick-your-ai-datasets, version <code>0bdc680</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,label=()=>{b.textContent=dark()?'Switch to light mode':'Switch to dark mode'};
 try{const s=localStorage.getItem('pya-theme');if(s)r.dataset.theme=s}catch(e){}
 b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('pya-theme',r.dataset.theme)}catch(e){}label()};m.addEventListener('change',label);label();

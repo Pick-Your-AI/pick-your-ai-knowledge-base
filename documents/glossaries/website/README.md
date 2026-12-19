@@ -77,4 +77,4 @@ Do not treat matching English words as interchangeable concept IDs across `pick-
 
 ---
 
-Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/GLOSSARY.md) in `pick-your-ai-website`, version `8a300d5`. The original is the official version.
+Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/GLOSSARY.md) in `pick-your-ai-website`, version `cee33db`. The original is the official version.

@@ -42,4 +42,4 @@ Record the reviewed revision, reviewer identity, scope, decision, limitations an
 
 ---
 
-Copy of [docs/research-methodology.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/research-methodology.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [docs/research-methodology.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/research-methodology.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

@@ -8,4 +8,4 @@ Track submission rate, authorization failures, source errors, queue age, replay 
 
 ---
 
-Copy of [docs/operations/monitoring.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/monitoring.md) in `universal-asset-discovery`, version `5a6ae00`. The original is the official version.
+Copy of [docs/operations/monitoring.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/monitoring.md) in `universal-asset-discovery`, version `8acfb12`. The original is the official version.

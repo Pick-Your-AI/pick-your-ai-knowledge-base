@@ -16,4 +16,4 @@ Draft rollup of open work already recorded for this repository. It sets no dates
 
 ---
 
-Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/main/ROADMAP.md) in `pick-your-ai-schema`, version `668db30`. The original is the official version.
+Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/main/ROADMAP.md) in `pick-your-ai-schema`, version `906f3ea`. The original is the official version.

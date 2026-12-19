@@ -64,4 +64,4 @@ You do not need local Git, Node, or Python tools to browse or draft documentatio
 
 ---
 
-Copy of [documents/build/sources/user-onboarding.md](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/documents/build/sources/user-onboarding.md) in `Knowledge-Base`, version `073051f`. The original is the official version.
+Copy of [documents/sources/user-onboarding.md](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/documents/sources/user-onboarding.md) in `Knowledge-Base`, version `e6f027b`. The original is the official version.

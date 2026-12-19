@@ -16,4 +16,4 @@ Download: [PDF](Pick-Your-AI-Website-Roadmap.pdf) · [Word](Pick-Your-AI-Website
 
 ---
 
-Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/ROADMAP.md) in `pick-your-ai-website`, version `8a300d5`. The original is the official version.
+Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/ROADMAP.md) in `pick-your-ai-website`, version `cee33db`. The original is the official version.

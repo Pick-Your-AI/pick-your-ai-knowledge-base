@@ -22,11 +22,11 @@ These estimates are planning assumptions, not prices, commitments or labor value
 
 **Self-check.** Report **USD 50 for hosting only**, not a final cost. Storage is unknown, not free. Fit is **unknown**, not pass or fail. A peak-memory measurement at the specified model, runtime, context and concurrency could test fit against available device memory. None of these numbers describes a vendor.
 
-**Case B — transfer.** A different fictional host costs USD 0.75/hour for 80 hours. Network egress is unpriced. A model is listed for this device family, but runtime and concurrency are unspecified. State the supported cost and fit, and the evidence to request. **Key:** USD 60 for hosting only; fit unknown; pin the runtime and concurrency, then measure peak use on the actual device. An answer naming an equivalent missing condition can earn credit.
+**Case B — transfer.** A different fictional host costs USD 0.75/hour for 80 hours. Network egress is unpriced. A model is listed for this device family, but runtime and concurrency are unspecified. State the supported cost and fit, and the evidence to request. The evaluator keeps the Case B answer key outside this public repository.
 
 ## Test without building a participant database
 
-1. Days 1–30: a volunteer editor and an access reviewer try the exercise offline and using keyboard-only reading. Check headings, units and answer order. For an approved evaluation, give learners only the [Case A sheet](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/main/pilots/ces-2027/learner-case-a.md) before the explanation. Give them the separate [Case B sheet](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/main/pilots/ces-2027/learner-case-b.md) afterwards. Keep this answer key with the evaluator. Do not recruit yet.
+1. Days 1–30: a volunteer editor and an access reviewer try the exercise offline and using keyboard-only reading. Check headings, units and answer order. For an approved evaluation, give learners only the [Case A sheet](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/main/pilots/ces-2027/learner-case-a.md) before the explanation. Give them the separate [Case B sheet](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/main/pilots/ces-2027/learner-case-b.md) afterwards. Keep the Case B answer key with the evaluator, outside this repository. Do not recruit yet.
 2. Days 31–60, **only after an approved evaluation plan**: invite optional anonymous responses. Give Case A before its solution and Case B afterwards. Score each response 0–3: one point each for a scoped subtotal, unknown fit, and a specific missing measurement or condition. Use counts by score and stage only. No names, handles, free-text publication or linked individual records.
 3. Days 61–90: report the number completing each case and the fraction scoring 3/3. **Baseline:** unmeasured until Case A. **Proposed target:** at least 75% of Case B respondents score 3/3, with at least eight responses at each stage. If either denominator is smaller, report insufficient evidence. Unpaired responses cannot establish individual improvement or causation.
 
@@ -34,4 +34,4 @@ These estimates are planning assumptions, not prices, commitments or labor value
 
 ---
 
-Copy of [pilots/ces-2027/first-education-pilot.md](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/main/pilots/ces-2027/first-education-pilot.md) in `pick-your-ai-education`, version `fca2290`. The original is the official version.
+Copy of [pilots/ces-2027/first-education-pilot.md](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/e8ac99de9ebaff3a5255176ce37ae616eda19a4c/pilots/ces-2027/first-education-pilot.md) in `pick-your-ai-education`, version `c1dc31f`. The original is the official version.

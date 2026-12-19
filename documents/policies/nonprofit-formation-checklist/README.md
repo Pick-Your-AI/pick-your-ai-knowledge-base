@@ -181,4 +181,4 @@ The user-requested Ohio/Hamilton County/Cincinnati planning scope is now support
 
 ---
 
-Copy of [docs/nonprofit/formation-governance-checklist.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/nonprofit/formation-governance-checklist.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [docs/nonprofit/formation-governance-checklist.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/nonprofit/formation-governance-checklist.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

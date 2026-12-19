@@ -38,4 +38,4 @@ An offer is not placement. Publish only role + broad window + `unconfirmed`, `co
 
 ---
 
-Copy of [opportunities/ces-2027-role-brief.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/opportunities/ces-2027-role-brief.md) in `pick-your-ai-volunteers`, version `46a777a`. The original is the official version.
+Copy of [opportunities/ces-2027-role-brief.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/opportunities/ces-2027-role-brief.md) in `pick-your-ai-volunteers`, version `38f648f`. The original is the official version.

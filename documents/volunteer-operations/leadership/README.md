@@ -12,4 +12,4 @@ Proposed v2 authority policy: designated reviewers may accept/decline or request
 
 ---
 
-Copy of [docs/leadership.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/leadership.md) in `pick-your-ai-volunteers`, version `46a777a`. The original is the official version.
+Copy of [docs/leadership.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/leadership.md) in `pick-your-ai-volunteers`, version `38f648f`. The original is the official version.

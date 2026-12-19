@@ -44,4 +44,4 @@ Public GitHub commits are themselves publication and can enable bulk download. K
 
 ---
 
-Copy of [docs/RESEARCH_WORKFLOW.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/RESEARCH_WORKFLOW.md) in `pick-your-ai-applications`, version `87fa787`. The original is the official version.
+Copy of [docs/RESEARCH_WORKFLOW.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/RESEARCH_WORKFLOW.md) in `pick-your-ai-applications`, version `432bc90`. The original is the official version.

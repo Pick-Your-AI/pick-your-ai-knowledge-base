@@ -43,4 +43,4 @@ PR ──► CI (ci.yml, required check `ci-required`) ──► merge to main (
 
 ---
 
-Copy of [docs/operations/README.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/README.md) in `pick-your-ai-website`, version `5ca0c53`. The original is the official version.
+Copy of [docs/operations/README.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/README.md) in `pick-your-ai-website`, version `cee33db`. The original is the official version.

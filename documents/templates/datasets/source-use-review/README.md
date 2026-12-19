@@ -63,4 +63,4 @@ ban on live credentialed third-party APIs. Keep unknown evidence explicit.
 
 ---
 
-Copy of [templates/source-use-review.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/source-use-review.md) in `pick-your-ai-datasets`, version `7e4b8b7`. The original is the official version.
+Copy of [templates/source-use-review.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/source-use-review.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

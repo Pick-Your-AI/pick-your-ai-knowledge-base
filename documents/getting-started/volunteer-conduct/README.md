@@ -12,4 +12,4 @@ For security concerns, use the affected repository's published security policy. 
 
 ---
 
-Copy of [docs/conduct.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/conduct.md) in `pick-your-ai-volunteers`, version `2ae0e41`. The original is the official version.
+Copy of [docs/conduct.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/conduct.md) in `pick-your-ai-volunteers`, version `38f648f`. The original is the official version.

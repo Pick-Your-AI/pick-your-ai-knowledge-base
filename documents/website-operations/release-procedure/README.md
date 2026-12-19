@@ -48,4 +48,4 @@ The site workstream asks in the coordination `HANDOFF.md`. Operations changes `p
 
 ---
 
-Copy of [docs/operations/release-procedure.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/release-procedure.md) in `pick-your-ai-website`, version `5ca0c53`. The original is the official version.
+Copy of [docs/operations/release-procedure.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/release-procedure.md) in `pick-your-ai-website`, version `cee33db`. The original is the official version.

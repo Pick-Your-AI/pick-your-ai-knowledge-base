@@ -41,4 +41,4 @@ List native prerequisite outputs separately from informational links. Record act
 
 ---
 
-Copy of [templates/research-issue.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/research-issue.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/research-issue.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/research-issue.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

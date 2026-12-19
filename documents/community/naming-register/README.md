@@ -64,4 +64,4 @@ Update this register and affected current links when a naming change is approved
 
 ---
 
-Copy of [docs/NAMING.md](https://github.com/Pick-Your-AI/.github/blob/main/docs/NAMING.md) in `.github`, version `b31b600`. The original is the official version.
+Copy of [docs/NAMING.md](https://github.com/Pick-Your-AI/.github/blob/main/docs/NAMING.md) in `.github`, version `5421875`. The original is the official version.

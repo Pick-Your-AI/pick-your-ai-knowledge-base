@@ -163,6 +163,41 @@ def codeowners_paths():
     return owners
 
 
+LLMS_BOOLS = ("publishes_agent_readable", "inoculation_adopted")
+LLMS_LISTS = ("skills_reading_untrusted_text", "fixture_candidates")
+
+
+def check_llms(where, llms):
+    """Shape of the `llms` block (llms.txt + prompt-injection inoculation, data-quality#9, epic #11)."""
+    if llms is None:
+        return
+    if not isinstance(llms, dict):
+        err(f"{where}: llms must be a mapping")
+        return
+    for k in LLMS_BOOLS:
+        if k in llms and not isinstance(llms[k], bool):
+            err(f"{where}: llms.{k} must be boolean")
+    txt = llms.get("llms_txt", "")
+    if txt is None:
+        txt = ""
+    if not isinstance(txt, str):
+        err(f"{where}: llms.llms_txt must be a repo-relative path or https:// URL string")
+    elif txt.strip() and not (txt.strip().startswith("https://") or is_repo_relative_path(txt)):
+        err(f"{where}: llms.llms_txt must be a clean repo-relative path or https:// URL (got {txt!r})")
+    for k in LLMS_LISTS:
+        if k not in llms or llms[k] is None:
+            continue
+        vals = llms[k]
+        if not isinstance(vals, list):
+            err(f"{where}: llms.{k} must be a list")
+            continue
+        for i, item in enumerate(vals):
+            if not isinstance(item, str) or not item.strip():
+                err(f"{where}: llms.{k}[{i}] must be a non-empty string")
+    if llms.get("publishes_agent_readable") is True and isinstance(txt, str) and not txt.strip():
+        notes.append(f"NOTE {where}: llms.publishes_agent_readable is true but llms.llms_txt is empty; plan its llms.txt")
+
+
 def check_vocab(all_ids):
     files = sorted(p for p in (ROOT / "vocab").glob("*.yaml") if not p.name.startswith("_"))
     owners = codeowners_paths()
@@ -228,6 +263,7 @@ def check_vocab(all_ids):
             st = m.get("status")
             if st and st not in ROADMAP_STATUSES:
                 err(f"{mw}: status must be one of {sorted(ROADMAP_STATUSES)}")
+        check_llms(where, v.get("llms"))
         agents_md = v.get("agents_md")
         if agents_md is not None:
             if not isinstance(agents_md, dict):

@@ -23,8 +23,9 @@ The consolidated vocabulary, index, and roadmap of Pick Your AI. Future agents a
 - Labels are never identifiers: one word may label several concepts. The check reports such labels (and concepts
   not yet under an upper class) without failing.
 - Hand-back files must name the lead, link the repo's hand-off issues, declare `local_docs` (`index`, `glossary`,
-  `roadmap`) when marked `ready`, attach every term to an `upper.*` class, and record valid `roadmap` and
-  `agents_md` metadata when present.
+  `roadmap`) when marked `ready`, attach every term to an `upper.*` class, and record valid `roadmap`,
+  `llms` and `agents_md` metadata when present. In `llms`, the two flags are booleans, `llms_txt` is a
+  repo-relative path or `https://` URL, and the two lists hold non-empty strings.
 
 Run locally: `pip install pyyaml && python3 scripts/check_dictionary.py --base origin/main`
 

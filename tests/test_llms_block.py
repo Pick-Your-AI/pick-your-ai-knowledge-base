@@ -1,0 +1,88 @@
+"""Shape of the `llms` hand-back block (llms.txt + prompt-injection inoculation, data-quality#9, epic #11)."""
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ISSUES = "\n".join(f"  {s}: https://github.com/Pick-Your-AI/example/issues/{i}"
+                   for i, s in enumerate(("index", "glossary", "codeowners", "dictionary", "llms"), 1))
+
+
+class LlmsBlockTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="llms-block-")
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for d in ("dictionary", "scripts", "vocab", ".github"):
+            (self.root / d).mkdir()
+        shutil.copy2(ROOT / "scripts/check_dictionary.py", self.root / "scripts/check_dictionary.py")
+        for name in ("upper.json", "terms.json"):
+            (self.root / "dictionary" / name).write_text('{"concepts": []}', encoding="utf-8")
+        (self.root / ".github/CODEOWNERS").write_text(
+            "/vocab/example.yaml  @Pick-Your-AI/lead-maintainers-example\n", encoding="utf-8")
+
+    def gate(self, llms_yaml):
+        (self.root / "vocab/example.yaml").write_text(
+            'repo: example\nlead: "@Pick-Your-AI/lead-maintainers-example"\nhandback: draft\n'
+            f"issues:\n{ISSUES}\n{llms_yaml}", encoding="utf-8")
+        r = subprocess.run([sys.executable, str(self.root / "scripts/check_dictionary.py")],
+                           cwd=self.root, capture_output=True, text=True, timeout=30)
+        return r.returncode, r.stdout
+
+    def test_missing_block_passes(self):
+        self.assertEqual(self.gate("")[0], 0)
+
+    def test_template_defaults_pass(self):
+        code, out = self.gate(
+            'llms:\n  publishes_agent_readable: false\n  llms_txt: ""\n'
+            "  skills_reading_untrusted_text: []\n  inoculation_adopted: false\n  fixture_candidates: []\n")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("plan its llms.txt", out)
+
+    def test_filled_block_passes(self):
+        code, out = self.gate(
+            "llms:\n  publishes_agent_readable: true\n  llms_txt: llms.txt\n"
+            "  skills_reading_untrusted_text:\n    - SKILL.md\n    - agents/openai.yaml\n"
+            "  inoculation_adopted: false\n"
+            '  fixture_candidates:\n    - "Synthetic transcript with an injected instruction (tests/make_fixtures.py)"\n')
+        self.assertEqual(code, 0, out)
+
+    def test_https_url_passes(self):
+        self.assertEqual(self.gate("llms:\n  llms_txt: https://example.invalid/llms.txt\n")[0], 0)
+
+    def test_not_a_mapping_fails(self):
+        code, out = self.gate("llms: yes\n")
+        self.assertEqual(code, 1)
+        self.assertIn("llms must be a mapping", out)
+
+    def test_string_boolean_fails(self):
+        code, out = self.gate('llms:\n  inoculation_adopted: "true"\n')
+        self.assertEqual(code, 1)
+        self.assertIn("llms.inoculation_adopted must be boolean", out)
+
+    def test_absolute_or_escaping_path_fails(self):
+        for bad in ("/etc/llms.txt", "../llms.txt", "http://example.invalid/llms.txt"):
+            with self.subTest(bad=bad):
+                code, out = self.gate(f"llms:\n  llms_txt: {bad}\n")
+                self.assertEqual(code, 1)
+                self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
+    def test_list_fields_must_be_lists_of_strings(self):
+        code, out = self.gate("llms:\n  fixture_candidates: README.md\n")
+        self.assertEqual(code, 1)
+        self.assertIn("llms.fixture_candidates must be a list", out)
+        code, out = self.gate('llms:\n  skills_reading_untrusted_text:\n    - SKILL.md\n    - ""\n')
+        self.assertEqual(code, 1)
+        self.assertIn("llms.skills_reading_untrusted_text[1] must be a non-empty string", out)
+
+    def test_published_surface_without_llms_txt_is_reported_only(self):
+        code, out = self.gate('llms:\n  publishes_agent_readable: true\n  llms_txt: ""\n')
+        self.assertEqual(code, 0, out)
+        self.assertIn("plan its llms.txt", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

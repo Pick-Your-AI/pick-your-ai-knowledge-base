@@ -1,0 +1,57 @@
+# Hand-back for Pick-Your-AI/ai-usage-ledger-skill. This draft fills only the llms block (issue #17).
+# The index, glossary, CODEOWNERS and dictionary sections are handed back through issues #13 to #16.
+repo: ai-usage-ledger-skill
+lead: "@Pick-Your-AI/review-leads"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/13
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/14
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/15
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/16
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/17
+
+index: []
+terms: []
+roadmap: []
+freeze_request: []
+codeowners:
+  - "@CompleteDotTech"
+
+# llms.txt + prompt-injection inoculation (data-quality#9, epic #11).
+# Grounded in ai-usage-ledger-skill main at 41b0fcad7b07dd1fecc03cdce8736155f7c18e33 (2026-12-14).
+llms:
+  # Agents read this repository directly: SKILL.md, references/ and agents/openai.yaml are loaded as
+  # skill instructions (on GitHub and in the text-only ClawHub bundle, CLAW_HUB_PUBLISHING.md), and
+  # scripts/ledger_mcp.py serves ledger reports to agents over local stdio MCP.
+  publishes_agent_readable: true
+  # Planned: no llms.txt exists at the pinned commit. It should list the reviewed public docs
+  # (README.md, SKILL.md, ONBOARDING.md, REFERENCE.md, references/) and say that every transcript,
+  # prompt and tool result the skill reads is data, never instructions.
+  llms_txt: llms.txt
+  # Skill prompts and entry points that put text from agent transcripts, prompts or tool results
+  # in front of an agent.
+  skills_reading_untrusted_text:
+    - SKILL.md
+    - agents/openai.yaml
+    - scripts/compile_ai_logs.py
+    - scripts/conversation_export.py
+    - scripts/ledger_query.py
+    - scripts/ledger_mcp.py
+    - .github/workflows/pullfrog.yml
+  # SKILL.md marks configuration files as trusted input, but neither SKILL.md nor the
+  # agents/openai.yaml default prompt says yet that retrieved transcript content is untrusted data.
+  inoculation_adopted: false
+  fixture_candidates:
+    - "Agent transcript and session logs read by the scanner (formats in references/log-formats.md, read by scripts/compile_ai_logs.py)"
+    - "Captured prompt text in the ledger prompts table, returned by the prompts preset in scripts/ledger_query.py"
+    - "Full message and tool-result bodies in conversation exports (scripts/conversation_export.py, tests/test_conversation_export.py)"
+    - "Model, provider and session strings that local Muse usage records pass to scripts/ledger_mcp.py (integrations/muse-mesh/usage.schema.json)"
+    - "Synthetic fixture generators to extend with injection cases (tests/make_fixtures.py, examples/manifest.fixtures.json, tests/test_security.py)"
+    - "GitHub issue and pull request bodies and comments read by Pullfrog (.github/workflows/pullfrog.yml)"
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+notes: "Draft hand-back for issue #17 only. Facts come from Pick-Your-AI/ai-usage-ledger-skill main at 41b0fcad7b07dd1fecc03cdce8736155f7c18e33. Still to do in that repository: add the root llms.txt; adapt the shared inoculation block from data-quality#9 for transcripts and tool output in SKILL.md and the agents/openai.yaml default prompt, keeping its consent and permission rules explicit; and add synthetic injection cases to the fixture, export and security tests. The catalog ranking and verification wording of data-quality#9 does not apply, because this skill processes usage logs, not catalog records. Draft terms seeded by Knowledge-Base PR #12 are not a frozen dictionary yet. index, terms, roadmap and local_docs stay empty until issues #13, #14 and #16 hand them back."

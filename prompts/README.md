@@ -7,6 +7,7 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 | Prompt | Purpose | Inputs |
 | --- | --- | --- |
 | [Repository issue-to-merge orchestrator](repository-issue-to-merge.md) | Inventory and triage a repository's open issues and PRs, coordinate implementation, complete independent and adversarial review, obtain maintainer acceptance, and merge approved work. | Required: `REPOSITORY`; optional: `FAN_OUT`, `PULLFROG_VERIFIED`, `REVIEW_ROUND_LIMIT`. |
+| [Glossary alignment](glossary-alignment.md) | Audit or clean up a repository glossary and map its terms to the shared Pick Your AI dictionary. | Required: `REPOSITORY`; optional: `MODE`. |
 
 ## Use
 

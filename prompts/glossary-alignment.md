@@ -1,0 +1,31 @@
+# Glossary alignment
+
+Make the glossary for `REPOSITORY` useful to a contributor reading this repository for the first time. Each entry should explain what the term means here, where it is used, and how that meaning maps to the shared Pick Your AI dictionary.
+
+```yaml
+REPOSITORY: "Pick-Your-AI/pick-your-ai-research" # Replace with the target.
+MODE: audit                                      # audit (default) or edit-glossary
+```
+
+## Find the glossary and its evidence
+
+Read the target's default-branch contributor guidance. Locate its glossary through the repository index and the `local_docs.glossary` field in its knowledge-base vocabulary hand-back. A renamed repository can retain its original hand-back filename. If the two paths disagree, identify which document contributors and maintainers actually use. If the glossary is missing, propose its location using the repository's documented convention.
+
+Inventory the glossary entries. Then look for unexplained domain terms, acronyms and conflicting definitions in the README, contributor guides, schemas, API documentation and user-facing labels where present. Cite a file and section, line or schema field for each finding. Give priority to differences that change how someone interprets a value, operates the product or contributes work.
+
+## Match meanings to concepts
+
+Compare each term in context with the [shared concepts](../dictionary/terms.json), [upper classes](../dictionary/upper.json), and the repository's existing hand-back. Check the preferred label, aliases, definition, status, units and measurement method where applicable.
+
+- **Same meaning, different wording.** Reuse the existing concept ID. Explain the local spelling or acronym as an alias when the evidence supports it.
+- **Same wording, different meanings.** Qualify each entry and link it to the corresponding ID. For example, “context” can mean a model's token capacity (`term.context.window_tokens`) or the tokens a build plans to use (`term.context.requested_tokens`). A reader should be able to tell which value a field represents.
+- **New or disputed meaning.** Search other accessible vocabulary hand-backs for proposals with the same meaning or ID. Cite a matching proposal as pending consolidation. For a genuinely new concept, draft a `term.<area>.<thing>` ID, definition, applicable `upper.*` class and source citation using the [hand-back template](../vocab/_template.yaml). Mark the ID as proposed. If sources disagree, summarize the competing meanings and give the glossary lead a specific question.
+- **Frozen or deprecated concept.** Preserve its ID and recorded meaning. Follow a recorded successor for current usage and explain any historical usage. Route proposed changes of meaning through the [dictionary lifecycle](../dictionary/README.md#rules-enforced-by-githubworkflowsdictionary-gateyml).
+
+## Deliver the cleanup
+
+In `audit` mode, return a report and suggested wording. In `edit-glossary` mode, use the target repository's contribution workflow to create or update its local glossary and correct its index link if needed. Write definitions in plain language, expand acronyms on first use, and include units or an example when they distinguish nearby concepts. Preserve schema keys, API names and other published identifiers. For terms that need a shared decision, prepare the proposed hand-back entries for the lead. Follow the repository's designated private route for private vocabulary.
+
+Verify every established ID resolves, each proposed ID is new, cited paths and links work, and definitions agree with the cited usage. Run the target's applicable documentation checks. If a separately authorized knowledge-base change touches vocabulary data, run its dictionary gate as documented in the [dictionary guide](../dictionary/README.md).
+
+Finish with the glossary path, sources checked and number of entries reviewed. For each finding, give the local term, evidence, concept ID or proposed ID, suggested or applied wording, and any question for the lead. Mark inaccessible sources and unresolved meanings explicitly. If everything aligns, report the scope verified and finish.

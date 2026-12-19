@@ -59,18 +59,37 @@ index:
     what: LinkedIn avatar and crop clearance preview for a 1440px viewport width (792px image width).
 
 terms:
+  # Reviewed for pick-your-ai-marketing#10 against pick-your-ai-marketing main 20e630c and the
+  # dictionary at Knowledge-Base 2927363 (dictionary/upper.json and dictionary/terms.json are
+  # unchanged on main since that commit).
+  # - No marketing concept has a matching term.* ID in dictionary/terms.json, so the
+  #   term.marketing.* IDs below stay draft proposals. The seven term.meta.* entries reuse
+  #   dictionary IDs and definitions verbatim.
+  # - Upper classes: upper.Artifact is for catalogued things (model, software, hardware, dataset,
+  #   benchmark), so the brand kit, wordmark and cover previews move to upper.Document. Ongoing
+  #   workstreams and campaigns are programs, so they move from upper.Activity (a dated occurrence)
+  #   to upper.WorkItem. A marketing event stays upper.Activity.
+  # - Labels with several meanings are split, not minted: "AI stack" / "part" / "modular
+  #   components" (cover copy for a user-built upper.Configuration; no term.build.* ID exists yet),
+  #   "compatible" (tagline wording, not a machine-checkable upper.Rule), "content", "campaigns",
+  #   "events" and "community" (scoped as the marketing.* workstreams below), "preview" (an image
+  #   render, not a pre-release status) and "source" (a vector design file, not upper.Evidence).
+  # - Left out on purpose: "tray" and other visual metaphors, palette hex values, and the provider
+  #   key and endpoint slot names in .github/workflows/pullfrog.yml (CI configuration, not
+  #   marketing vocabulary; context, model and token terms already live in dictionary/terms.json).
   - id: term.marketing.brand_kit
     label: brand kit
-    definition: Versioned collection of Pick Your AI brand identity assets—wordmark, logo mark, palette hex tokens, and cover templates—governed for consistent public use across channels.
-    upper: upper.Artifact
-    cite: README.md:2
+    definition: The Pick Your AI brand rules and assets (logo, colours, type, voice, name usage, boilerplate and image rules), kept in their own repository, pick-your-ai-brand-kit. Marketing material follows the kit and links to it; this repository keeps no copy of it.
+    upper: upper.Document
+    cite: README.md:2-4
     not_to_confuse_with:
       - term.marketing.platform_cover
+      - term.marketing.brand_wordmark
 
   - id: term.marketing.social_media
     label: social media
-    definition: Outbound and inbound communication workstream conducted across external social network channels such as Bluesky and LinkedIn.
-    upper: upper.Activity
+    definition: The marketing workstream for outbound and inbound communication on external social networks, such as Bluesky and LinkedIn.
+    upper: upper.WorkItem
     cite: README.md:2
     not_to_confuse_with:
       - term.marketing.platform_channel
@@ -78,15 +97,17 @@ terms:
 
   - id: term.marketing.public_relations
     label: public relations
-    definition: External media and press coordination workstream covering Pick Your AI announcements and inquiries.
-    upper: upper.Activity
+    definition: The marketing workstream for press and media coordination about Pick Your AI announcements and inquiries.
+    upper: upper.WorkItem
     cite: README.md:2
     not_to_confuse_with:
       - term.marketing.community_outreach
 
   - id: term.marketing.marketing_content
     label: marketing content
-    definition: Authored text and visual communication artifacts published across Pick Your AI external channels.
+    alt_labels:
+      - content
+    definition: Written and visual material that Pick Your AI publishes on its external channels. In this repository "content" means this, not a software payload.
     upper: upper.Document
     cite: README.md:2
     not_to_confuse_with:
@@ -94,23 +115,26 @@ terms:
 
   - id: term.marketing.marketing_campaign
     label: marketing campaign
-    definition: Time-bounded, coordinated outreach effort across one or more channels built around verified product facts and approved visual assets.
-    upper: upper.Activity
+    alt_labels:
+      - campaign
+    definition: A planned, time-bounded outreach effort across one or more channels, built on verified product facts and approved visual assets.
+    upper: upper.WorkItem
     cite: README.md:2
     not_to_confuse_with:
       - term.marketing.marketing_event
+      - term.marketing.social_media
 
   - id: term.marketing.community_outreach
     label: community outreach
-    definition: Audience, contributor, talk, and meetup engagement workstream building public participation around Pick Your AI.
-    upper: upper.Activity
+    definition: The marketing workstream for audience and contributor engagement, talks and meetups that build public participation around Pick Your AI.
+    upper: upper.WorkItem
     cite: README.md:2
     not_to_confuse_with:
       - term.marketing.public_relations
 
   - id: term.marketing.marketing_event
     label: marketing event
-    definition: Scheduled external conference, meetup, CFP talk, or demo-day participation in which Pick Your AI presents verified project work.
+    definition: One scheduled external occurrence, such as a conference, meetup, talk or demo day, at which Pick Your AI presents verified project work. In this repository "event" means this, not a CI or system event.
     upper: upper.Activity
     cite: README.md:2
     not_to_confuse_with:
@@ -118,49 +142,51 @@ terms:
 
   - id: term.marketing.brand_tagline
     label: brand tagline
-    definition: Canonical positioning copy "Build a compatible AI stack, part by part." rendered on social covers; copy changes require alignment with Knowledge-Base terminology.
+    definition: The positioning line "Build a compatible AI stack, part by part." set on the social covers. "Compatible" here is marketing wording, not a machine-checkable compatibility rule.
     upper: upper.Document
-    cite: assets/bluesky/cover.svg:7-8
+    cite: assets/bluesky/cover.svg:3,7
     not_to_confuse_with:
       - term.marketing.sourced_claim
 
   - id: term.marketing.brand_wordmark
     label: brand wordmark
-    definition: Official typographic rendering of the project name "Pick Your AI" paired with the brand mark on public covers and assets.
-    upper: upper.Artifact
-    cite: assets/linkedin/cover.svg:3
+    alt_labels:
+      - logo lockup
+    definition: The project name "Pick Your AI" set beside the brand mark, as the brand kit's horizontal lockup files. The covers embed those files unmodified.
+    upper: upper.Document
+    cite: assets/linkedin/cover.svg:3,7-8
     not_to_confuse_with:
       - term.marketing.brand_kit
 
   - id: term.marketing.platform_cover
     label: platform cover
-    definition: Primary SVG cover header/banner artwork (cover.svg) authored to a social platform's aspect ratio and carrying accessible title, description, and tagline metadata.
+    definition: The vector header or banner artwork (cover.svg) made to one social platform's size, with an accessible title and description. Its raster renders and previews are derived from it.
     upper: upper.Document
-    cite: assets/bluesky/cover.svg:1
+    cite: assets/bluesky/cover.svg:1-3
     not_to_confuse_with:
       - term.marketing.cover_preview
 
   - id: term.marketing.cover_preview
     label: cover preview
-    definition: Rasterized preview render (such as 360px/600px for Bluesky or 375px/941px/1440px viewport widths at 360px/720px/792px image width for LinkedIn) derived from an SVG cover to verify avatar clearance and crop safety.
-    upper: upper.Artifact
+    definition: A raster render of a platform cover used to check avatar clearance and cropping. Bluesky previews are 360px and 600px wide; LinkedIn previews are 360px, 720px and 792px wide, for viewports of 375px, 941px and 1440px. "Preview" here means an image render, not a pre-release status.
+    upper: upper.Document
     cite: assets/linkedin/previews/375.png
     not_to_confuse_with:
       - term.marketing.platform_cover
 
   - id: term.marketing.platform_channel
     label: platform channel
-    definition: Named external social network target (bluesky, linkedin) scoping asset dimensions, crop rules, and campaign delivery.
+    definition: A named external social network (bluesky, linkedin) that bounds asset dimensions, crop rules and campaign delivery. The asset folders are named after it.
     upper: upper.Scope
-    cite: assets/bluesky/cover.svg
+    cite: assets/bluesky/cover.svg:1
     not_to_confuse_with:
       - term.marketing.social_media
 
   - id: term.marketing.sourced_claim
     label: sourced marketing claim
-    definition: Product or positioning statement appearing in marketing assets (such as the description in assets/bluesky/cover.svg) that attributes a verifiable capability or property of Pick Your AI.
+    definition: A product or positioning statement in marketing material that attributes a verifiable capability or property to Pick Your AI, such as the cover description, and so needs a cited source.
     upper: upper.Claim
-    cite: assets/bluesky/cover.svg:2
+    cite: assets/bluesky/cover.svg:3
     not_to_confuse_with:
       - term.marketing.brand_tagline
 
@@ -170,7 +196,7 @@ terms:
       - vocabulary index
     definition: "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself."
     upper: upper.Document
-    cite: GLOSSARY.md:32
+    cite: GLOSSARY.md:34
 
   - id: term.meta.glossary
     label: glossary
@@ -179,7 +205,7 @@ terms:
       - term list
     definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts.
     upper: upper.Document
-    cite: GLOSSARY.md:33
+    cite: GLOSSARY.md:35
 
   - id: term.meta.dictionary
     label: dictionary
@@ -187,7 +213,7 @@ terms:
       - frozen dictionary
     definition: The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means.
     upper: upper.Document
-    cite: GLOSSARY.md:34
+    cite: GLOSSARY.md:36
 
   - id: term.meta.codeowners
     label: CODEOWNERS
@@ -196,7 +222,7 @@ terms:
       - gate holders
     definition: The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate.
     upper: upper.Rule
-    cite: GLOSSARY.md:35
+    cite: GLOSSARY.md:37
 
   - id: term.meta.llms_txt
     label: llms.txt
@@ -205,7 +231,7 @@ terms:
       - agent entry point
     definition: A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions.
     upper: upper.Document
-    cite: GLOSSARY.md:36
+    cite: GLOSSARY.md:38
 
   - id: term.meta.roadmap
     label: roadmap
@@ -214,7 +240,7 @@ terms:
       - org roadmap
     definition: A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence.
     upper: upper.Document
-    cite: GLOSSARY.md:37
+    cite: GLOSSARY.md:39
 
   - id: term.meta.agents_md
     label: AGENTS.md
@@ -223,7 +249,7 @@ terms:
       - repo agent guide
     definition: The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules.
     upper: upper.Document
-    cite: GLOSSARY.md:38
+    cite: GLOSSARY.md:40
 
 roadmap:
   - milestone: "M1 — Local vocabulary foundation, llms.txt, and scoped CODEOWNERS (#9, #10, #11, #13)"
@@ -245,15 +271,17 @@ codeowners:
   - "@Pick-Your-AI/lead-maintainers-marketing"
 
 llms:
-  publishes_agent_readable: false
+  publishes_agent_readable: false  # No site, API, data feed or data contract; llms.txt is the repository's own entry point.
   llms_txt: llms.txt
   skills_reading_untrusted_text:
-    - .github/workflows/pullfrog.yml
-  inoculation_adopted: false
+    - .github/workflows/pullfrog.yml  # Manual workflow_dispatch runner; caller-supplied prompt input.
+  inoculation_adopted: false  # llms.txt and AGENTS.md carry local untrusted-text rules; the Pullfrog prompt does not yet carry the shared data-quality#9 block.
   fixture_candidates:
-    - GitHub issue and pull request bodies and comments (#1, #6, #9–#13)
-    - Inbound press, media, and partnership inquiry text (proposed in PR #1)
-    - External social comments, DMs, and quoted copy referenced in campaign drafts
+    - "Pullfrog workflow prompt input (.github/workflows/pullfrog.yml)"
+    - "GitHub issue and pull request bodies, review comments and bot comments in pick-your-ai-marketing"
+    - "SVG title, desc and aria-label text in assets/bluesky/cover.svg and assets/linkedin/cover.svg"
+    - "Quoted external copy and on-screen facts in campaign drafts (PR #6)"
+    - "Inbound press, media and partnership inquiry text, and social comments and DMs (workflows proposed in PR #1, not on main)"
 
 agents_md:
   path: AGENTS.md
@@ -261,20 +289,25 @@ agents_md:
   inoculation_adopted: false
 
 notes: >-
-  Draft handback paired with open Pick-Your-AI/pick-your-ai-marketing PR #14
-  (https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/14, head
-  711d1b83575798a93dc9d51d3b1962cb15c9a409), grounded in pick-your-ai-marketing
-  main 35ca71c2006d4f1a1d2443bc61d8d14880c9ed47 and Knowledge-Base main
-  2927363c509d91bd800086ca124be5f181ae9a02. index lists only paths verified on
-  pick-your-ai-marketing main; the six new vocabulary foundation files (INDEX.md,
-  GLOSSARY.md, ROADMAP.md, llms.txt, AGENTS.md, .github/CODEOWNERS) are proposed
-  in open PR #14, and open PRs #1, #6, and #8 remain unmerged. Thirteen draft
-  term.marketing.* concepts are grounded in README.md and assets/*/cover.svg with
-  zero label collisions against dictionary/terms.json, and seven term.meta.*
-  entries are reused verbatim from dictionary/terms.json. handback remains draft
-  and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-marketing
-  review and PR #14 merge. publishes_agent_readable remains false (no site, API,
-  or data feed is hosted here, while repo-root llms.txt is proposed in PR #14);
-  llms.inoculation_adopted, agents_md.references_kb_ssot, and
-  agents_md.inoculation_adopted remain false pre-merge and pending
-  Knowledge-Base#10/#11 consolidation and fixture verification.
+  Draft handback first paired with Pick-Your-AI/pick-your-ai-marketing PR #14
+  (https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/14), which has
+  since merged, so the six vocabulary foundation files (INDEX.md, GLOSSARY.md,
+  ROADMAP.md, llms.txt, AGENTS.md, .github/CODEOWNERS) are on
+  pick-your-ai-marketing main. The index block lists the files verified on
+  pick-your-ai-marketing main 3564557280815083bcfebcad2b84196d3d5bdb3c, and the
+  dictionary is pinned at Knowledge-Base main
+  2927363c509d91bd800086ca124be5f181ae9a02. PRs #1 and #6 remain open and
+  unmerged; PR #8 closed without merging. Thirteen draft term.marketing.*
+  concepts are grounded in README.md and assets/*/cover.svg with zero label
+  collisions against dictionary/terms.json, and seven term.meta.* entries are
+  reused verbatim from dictionary/terms.json. handback remains draft and
+  freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-marketing
+  review and the dictionary freeze (pick-your-ai-marketing#12). The llms block
+  (pick-your-ai-marketing#13) names only files on pick-your-ai-marketing main
+  (llms.txt, .github/workflows/pullfrog.yml, assets/*/cover.svg) and the open
+  proposals PR #1 and PR #6: publishes_agent_readable stays
+  false because no site, API, or data feed is hosted here, and
+  llms.inoculation_adopted stays false because the Pullfrog prompt does not yet
+  carry the shared data-quality#9 block. agents_md.references_kb_ssot and
+  agents_md.inoculation_adopted stay false pending Knowledge-Base#10/#11
+  consolidation and fixture verification.

@@ -148,34 +148,31 @@ def _leading_cols(line: str) -> tuple[int, int]:
     return cols, idx
 
 
+def _git_ls_files_z(root: Path, *extra_args: str) -> tuple[bool, set[str]]:
+    res = subprocess.run(
+        ["git", "-C", str(root), "ls-files", "-z", *extra_args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="surrogateescape",
+    )
+    if res.returncode != 0:
+        return False, set()
+    return True, {p for p in res.stdout.split("\0") if p}
+
+
 def collect_tree(root: Path) -> RepoTree:
     """Enumerate files case-sensitively via git when available, else filesystem."""
     files: set[str] = set()
     git_dir = root / ".git"
     used_git = False
     if git_dir.exists():
-        tracked = subprocess.run(
-            ["git", "-C", str(root), "ls-files"],
-            capture_output=True,
-            text=True,
-        )
-        if tracked.returncode == 0:
+        ok, tracked = _git_ls_files_z(root)
+        if ok:
             used_git = True
-            deleted_res = subprocess.run(
-                ["git", "-C", str(root), "ls-files", "--deleted"],
-                capture_output=True,
-                text=True,
-            )
-            deleted = set(deleted_res.stdout.splitlines()) if deleted_res.returncode == 0 else set()
-            untracked_res = subprocess.run(
-                ["git", "-C", str(root), "ls-files", "--others", "--exclude-standard"],
-                capture_output=True,
-                text=True,
-            )
-            untracked = (
-                set(untracked_res.stdout.splitlines()) if untracked_res.returncode == 0 else set()
-            )
-            for rel in set(tracked.stdout.splitlines()) - deleted | untracked:
+            _, deleted = _git_ls_files_z(root, "--deleted")
+            _, untracked = _git_ls_files_z(root, "--others", "--exclude-standard")
+            for rel in (tracked - deleted) | untracked:
                 rel_posix = PurePosixPath(rel).as_posix()
                 if (root / rel_posix).is_file():
                     files.add(rel_posix)
@@ -559,7 +556,7 @@ def _iter_inline_links(line: str) -> list[tuple[str, str, str, int, int]]:
             continue
         # Parse destination inside (...), allowing balanced parens or <...>.
         p = pos + 1
-        while p < n and line[p] in " \t":
+        while p < n and line[p] in " \t\r\n":
             p += 1
         if p >= n:
             break
@@ -593,7 +590,7 @@ def _iter_inline_links(line: str) -> list[tuple[str, str, str, int, int]]:
                         dest_end = p
                         break
                     paren_depth -= 1
-                elif ch in " \t" and paren_depth == 0:
+                elif ch in " \t\r\n" and paren_depth == 0:
                     dest_end = p
                     break
                 p += 1
@@ -605,7 +602,7 @@ def _iter_inline_links(line: str) -> list[tuple[str, str, str, int, int]]:
             if line[q] != ")":
                 # Skip whitespace after destination; only quoted or parenthesized titles are valid.
                 t = q
-                while t < n and line[t] in " \t":
+                while t < n and line[t] in " \t\r\n":
                     t += 1
                 if t < n and line[t] == ")":
                     q = t
@@ -623,7 +620,7 @@ def _iter_inline_links(line: str) -> list[tuple[str, str, str, int, int]]:
                     else:
                         i = pos + 1
                         continue
-                    while t < n and line[t] in " \t":
+                    while t < n and line[t] in " \t\r\n":
                         t += 1
                     if t >= n or line[t] != ")":
                         i = pos + 1
@@ -1114,14 +1111,46 @@ def validate_file(
         if is_verified:
             verified += 1
 
+    inline_spans_by_line: dict[int, list[tuple[int, int]]] = defaultdict(list)
+    # Scan inline links per contiguous non-blank prose chunk so hard-wrapped links are checked.
+    chunks: list[list[tuple[int, str]]] = []
+    cur_chunk: list[tuple[int, str]] = []
+    for lineno, line in stripped_prose:
+        if lineno in def_lines or not line.strip():
+            if cur_chunk:
+                chunks.append(cur_chunk)
+                cur_chunk = []
+            continue
+        if cur_chunk and lineno != cur_chunk[-1][0] + 1:
+            chunks.append(cur_chunk)
+            cur_chunk = []
+        cur_chunk.append((lineno, line))
+    if cur_chunk:
+        chunks.append(cur_chunk)
+
+    for chunk in chunks:
+        line_ranges: list[tuple[int, int, int]] = []
+        offset = 0
+        for lineno, line in chunk:
+            line_ranges.append((offset, offset + len(line), lineno))
+            offset += len(line) + 1
+        chunk_text = "\n".join(line for _, line in chunk)
+        for kind, _, raw_dest, start, end in _iter_inline_links(chunk_text):
+            link_lineno = chunk[0][0]
+            for l_start, l_end, lineno in line_ranges:
+                if l_start <= start <= l_end:
+                    link_lineno = lineno
+                ov_start = max(start, l_start) - l_start
+                ov_end = min(end, l_end) - l_start
+                if ov_start < ov_end:
+                    inline_spans_by_line[lineno].append((ov_start, ov_end))
+            _handle_target(link_lineno, raw_dest, kind)
+
     for lineno, line in stripped_prose:
         if lineno in def_lines:
             continue
 
-        inline_spans: list[tuple[int, int]] = []
-        for kind, _, raw_dest, start, end in _iter_inline_links(line):
-            inline_spans.append((start, end))
-            _handle_target(lineno, raw_dest, kind)
+        inline_spans = inline_spans_by_line.get(lineno, [])
 
         def _overlaps_inline(pos_start: int, pos_end: int) -> bool:
             return any(not (pos_end <= s or pos_start >= e) for s, e in inline_spans)

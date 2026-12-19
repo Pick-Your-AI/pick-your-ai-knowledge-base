@@ -236,6 +236,38 @@ class MarkdownLinksTests(unittest.TestCase):
         self.assertEqual(report.exit_code, 0, markdown_links.format_report(report))
         self.assertEqual(report.checked_files, ["prompts/extra.md"])
 
+    def test_multiline_inline_links_validated(self):
+        (self.root / "prompts/multiline.md").write_text(
+            "# Multiline\n\n"
+            "See [the\n"
+            "triage guide](triage.md) and [wrapped\n"
+            "dest](\n"
+            "  triage.md \"Title\"\n"
+            ").\n\n"
+            "Also [broken\n"
+            "link](missing-multiline.md).\n",
+            encoding="utf-8",
+        )
+        report = markdown_links.validate_markdown_links(self.root, paths=["prompts/multiline.md"])
+        self.assertEqual(report.exit_code, 1)
+        self.assertEqual(report.verified_count, 2)
+        self.assertEqual(
+            [(f.line, f.target, f.rule) for f in report.broken],
+            [(9, "missing-multiline.md", "missing_target")],
+        )
+
+    def test_git_ls_files_z_handles_non_ascii_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            subprocess.run(["git", "-C", str(repo), "init", "-q"], check=True)
+            (repo / "docs").mkdir()
+            (repo / "docs/café.md").write_text("# Café\n", encoding="utf-8")
+            (repo / "README.md").write_text("# Root\n\n- [Café](docs/café.md)\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "README.md", "docs/café.md"], check=True)
+            report = markdown_links.validate_markdown_links(repo, paths=["README.md"])
+            self.assertEqual(report.exit_code, 0, markdown_links.format_report(report))
+            self.assertEqual(report.verified_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

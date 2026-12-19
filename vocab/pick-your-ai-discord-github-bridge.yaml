@@ -312,16 +312,26 @@ codeowners:
   - "@Pick-Your-AI/organization-maintainers"
   - "@Pick-Your-AI/review-leads"
 
+# llms and agents_md verified on pick-your-ai-worker-discord-bridge main ec6625f (2026-12-17), bridge issue #13.
+# The bridge Worker serves public team data (/team.json); llms.txt and AGENTS.md are the agent entry points.
 llms:
-  publishes_agent_readable: false
-  llms_txt: ""                      # bridge issue #13
-  skills_reading_untrusted_text: []
-  inoculation_adopted: false
-  fixture_candidates: []
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - worker/jev.js                   # #resources relevance check; page text carries the UNTRUSTED clause
+    - .github/workflows/pullfrog.yml  # dispatched agent that reads issues and pull requests
+  inoculation_adopted: true           # AGENTS.md "Prompt injection" carries the data-quality#9 block
+  fixture_candidates:
+    - "#resources page title, description and excerpt (worker/link-check.js)"
+    - "Team page profile role, bio and highlights (worker/profile.js, bridge/import_profiles.py)"
+    - "Moderation audit-log and Add reason text (worker/moderation.js)"
+    - "Mailbox request and voter reasons (worker/mail-request.js)"
+    - "GitHub team names and descriptions mirrored by bridge/sync.py"
+    - GitHub issues and pull requests read by Pullfrog
 
 agents_md:
   path: AGENTS.md
-  references_kb_ssot: false
-  inoculation_adopted: false
+  references_kb_ssot: false           # AGENTS.md doesn't cite the Knowledge-Base dictionary yet; llms.txt does
+  inoculation_adopted: true
 
 notes: "Draft. terms now hold all 41 entries of the bridge GLOSSARY.md (bridge #10 and #12); none reuses an existing term.* ID because none has the same meaning. Before handback: ready, the bridge needs a local roadmap (local_docs.roadmap), CODEOWNERS for its lead (bridge #11) and the llms block (bridge #13)."

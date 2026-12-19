@@ -1,0 +1,53 @@
+name: handback-alignment
+# Compares each vocab/<repo>.yaml with its CODEOWNERS line, its tracker and epic checklist rows and the
+# local documents it declares on the live repository's default branch (Knowledge-Base#75).
+# Pull requests check only the hand-backs they add or change, so another repository's state can't fail an
+# unrelated pull request. The weekly and manual runs check every hand-back. Read-only.
+on:
+  pull_request:
+    paths:
+      - "vocab/*.yaml"
+      - "dictionary/epics.json"
+      - "scripts/check_handback_alignment.py"
+      - ".github/workflows/handback-alignment.yml"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.5
+      - name: Check hand-back alignment
+        env:
+          # The workflow token reads public repositories only, so a private repository with a hand-back here
+          # reads as UNKNOWN. The optional HANDBACK_READ_TOKEN secret is used only by the scheduled and manual
+          # runs on main, never by pull requests, which run their own copy of this file and the checker.
+          # If an owner adds it: a fine-grained token, read-only contents and metadata, limited to the
+          # private repositories that hand back here, ideally as an environment secret limited to main.
+          GH_TOKEN: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.HANDBACK_READ_TOKEN || github.token }}
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          scope=()
+          if [ "$EVENT" = pull_request ]; then
+            # A change to the checker itself or to the checklist list re-checks every hand-back.
+            if ! git diff --quiet "origin/$BASE_REF...HEAD" -- dictionary/epics.json \
+                 scripts/check_handback_alignment.py .github/workflows/handback-alignment.yml; then
+              echo "Checker or checklist list changed: checking every hand-back"
+              # Another repository this run can't read doesn't fail a pull request that didn't change its hand-back.
+              scope=(--blocking-from "origin/$BASE_REF")
+            else
+              scope=(--changed-from "origin/$BASE_REF")
+            fi
+          fi
+          python3 scripts/check_handback_alignment.py "${scope[@]}" --summary "$GITHUB_STEP_SUMMARY"

@@ -33,6 +33,14 @@ jobs:
             for n in $(jq -r '.tracker, (.epics[])' dictionary/epics.json); do
               body=$(gh issue view "$n" --json body -q .body)
               re=${repo//./\\.}
+              # Rows inside HTML comments don't count, as in scripts/check_handback_alignment.py.
+              rows=$(printf '%s\n' "$body" | perl -0pe 's/<!--.*?-->//gs' | grep -c "^- \[[ xX]\] \`$re\`" || true)
+              if [ "$rows" -gt 1 ]; then
+                # Ticking would mark every copy; keep one row first (scripts/check_handback_alignment.py reports it).
+                echo "::error::Duplicate checklist rows ($rows) for \`$repo\` on issue #$n"
+                failed=1
+                continue
+              fi
               if printf '%s\n' "$body" | grep -q "^- \[ \] \`$re\`"; then
                 new=$(printf '%s' "$body" | sed "s#^- \[ \] \`$re\`#- [x] \`$repo\`#")
                 printf '%s' "$new" > "$RUNNER_TEMP/b.md"

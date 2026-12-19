@@ -25,9 +25,33 @@ index:
     what: Constant tables for areas, team prefixes, synthetic and follow roles, missing-member labels, staffing thresholds and the Discord reconcile.
   - path: bridge/mail_sync.py
     what: SmarterMail mailbox, team address, protected-account and bridge metadata terms.
+  - path: OPERATIONS.md
+    what: Who reviews, releases and rolls back the bridge.
+  - path: AGENTS.md
+    what: Contributor and agent rules, including the brand kit rules.
+  - path: bridge/inactivity.py
+    what: Private inactivity review thresholds, record dates and ladder tiers.
+  - path: bridge/inactivity_github.py
+    what: Evidence of activity (organization-filtered contribution calendar), group teams and lead routing.
+  - path: bridge/inactivity_discord.py
+    what: Who may see inactivity notices (Audience).
+  - path: worker/wrangler.toml
+    what: Worker configuration, including the AccountLinks Durable Object.
+  - path: worker/index.js
+    what: GitHub webhook relay (team change events), Discord interactions and internal exchanges.
+  - path: worker/linking.js
+    what: Account linking and the /join-org sign-in, including identifier formats.
+  - path: worker/access.js
+    what: "Team access: following, asking to join, volunteering, votes and leaving."
+  - path: worker/mail-names.js
+    what: Display name requests and their limits.
+  - path: .github/workflows/sync.yml
+    what: Reconcile schedule and triggers (repository_dispatch, SYNC_APPLY, MAIL_SYNC_DRY_RUN).
 
-# Only the terms the lead chose to freeze on bridge issue #12 are listed here so far.
-# The rest of GLOSSARY.md is handed back under bridge issue #10 and stays draft.
+# The first five terms are the ones the lead chose to freeze on bridge issue #12.
+# The rest are the other draft terms in GLOSSARY.md, handed back under bridge issue #10.
+# Cites are path:line on bridge main a5385c2, where tests/test_glossary.py checks them.
+# Terms name rules and roles, never people: no names, logins, Discord IDs or email addresses.
 terms:
   - id: term.discord.staffing_badge
     label: staffing badge
@@ -57,6 +81,222 @@ terms:
     definition: "A child team of a project team. It gets a Discord role only: no channel, no voice room and no team address."
     upper: upper.Scope
     cite: README.md:15
+  - id: term.org.organization
+    label: "GitHub organization"
+    definition: "The `Pick-Your-AI` GitHub organization. Its teams and members are the source of truth; Discord and the mailboxes follow it."
+    upper: upper.Scope
+    cite: "README.md:5-6; bridge/sync.py:46"
+  - id: term.org.team
+    label: "GitHub team"
+    definition: "A named group in the organization. Each team becomes a mentionable Discord role with the same name. Team member lists include members of child teams."
+    upper: upper.Scope
+    cite: "README.md:8-10,67-68"
+    not_to_confuse_with:
+      - term.discord.role
+  - id: term.org.lead_team
+    label: "lead team"
+    definition: "A `Lead Maintainers - X` team (slug prefix `lead-maintainers-`). It gets a private `#x-leads` channel next to `#x`."
+    upper: upper.Role
+    cite: "bridge/sync.py:71; README.md:13"
+  - id: term.org.maintainers_team
+    label: "maintainers team"
+    definition: "A `Maintainers - <Module>` team (slug prefix `maintainers-`) inside its module team, so maintainers count as module members."
+    upper: upper.Role
+    cite: "bridge/sync.py:72; README.md:112-116"
+    not_to_confuse_with:
+      - term.org.maintainers_umbrella
+  - id: term.org.maintainers_umbrella
+    label: "Organization Maintainers"
+    alt_labels: ["organization-maintainers team"]
+    definition: "An access umbrella, not a rank: everyone beneath it gets Triage on the organization's repos. It is not a member-list heading and its channel has no missing list."
+    upper: upper.Role
+    cite: "README.md:62-65"
+    not_to_confuse_with:
+      - term.org.maintainers_team
+  - id: term.org.group_team
+    label: "group team"
+    definition: "A team that marks a group rather than a work team, so it has no follow option: `organization-maintainers`, `early-contributors`, `review-leads`, `research-maintainers`."
+    upper: upper.Classification
+    cite: "bridge/sync.py:94-95"
+    not_to_confuse_with:
+      - term.org.area_team
+  - id: term.org.reporting_line
+    label: "reporting line"
+    definition: "The tier order team members → section maintainers → leads → organization admin. A person missing from Discord is listed only where they report, never where the people they lead can see it."
+    upper: upper.Rule
+    cite: "README.md:24-57"
+  - id: term.discord.role
+    label: "Discord role"
+    definition: "A Discord role with the same name as a GitHub team. Holding it grants the team's channel and category."
+    upper: upper.Role
+    cite: "README.md:10,17"
+    not_to_confuse_with:
+      - term.org.team
+      - term.discord.synthetic_role
+      - term.discord.follow_role
+  - id: term.discord.synthetic_role
+    label: "synthetic role"
+    definition: "A role not backed by one GitHub team, keyed `_org-owners` (Organization Owners), `_all-lead-maintainers` (Lead Maintainers) and `_org-members` (GitHub Org Member)."
+    upper: upper.Classification
+    cite: "bridge/sync.py:81-85"
+  - id: term.discord.category
+    label: "Discord category"
+    definition: "A server section for one area, visible only to that area's role."
+    upper: upper.Scope
+    cite: "README.md:11"
+  - id: term.discord.team_channel
+    label: "team channel"
+    definition: "A private text channel for a project team, visible only to that team's role."
+    upper: upper.Artifact
+    cite: "README.md:12"
+  - id: term.discord.special_channel
+    label: "special channel"
+    definition: "A bridge-made channel that no team owns: `opt-in-channels`, `opt-in-log`, `owners-desk`, `lead-maintainers`."
+    upper: upper.Artifact
+    cite: "bridge/sync.py:107-118"
+  - id: term.discord.follow_role
+    label: "follow role"
+    alt_labels: ["opt-in role"]
+    definition: "A self-service role named `Following · <Team>` (formerly `Opt-in · <Team>`) that opens one team channel. It never grants a GitHub team, lead or group role."
+    upper: upper.Role
+    cite: "bridge/sync.py:87-93"
+    not_to_confuse_with:
+      - term.discord.role
+  - id: term.discord.missing_post
+    label: "still missing post"
+    alt_labels: ["still missing list"]
+    definition: "A pinned post in a channel listing team members who lack a usable Discord link. A channel with nothing to report has no post."
+    upper: upper.Document
+    cite: "bridge/sync.py:128; README.md:18"
+  - id: term.link.member_link
+    label: "member link"
+    definition: "A record keyed by GitHub login that holds a `discord_id` and a `verified` flag, and may hold `mail_username` and `mail_excluded`. It lives outside Git."
+    upper: upper.Identifier
+    cite: "bridge/sync.py:20,313-315"
+    not_to_confuse_with:
+      - term.link.verified
+  - id: term.link.verified
+    label: "verified link"
+    definition: "A link that grants roles and mail: `verified` is true and `unconfirmed` is not set. Any other link counts as `unverified`."
+    upper: upper.Status
+    cite: "bridge/sync.py:292-297,1118-1119"
+    not_to_confuse_with:
+      - term.link.member_link
+  - id: term.identifier.discord_user_id
+    label: "Discord user ID"
+    definition: "The stable Discord account key, 17 to 20 digits. Usernames can change; the ID doesn't."
+    upper: upper.Identifier
+    cite: "worker/linking.js:15"
+  - id: term.identifier.github_account_id
+    label: "GitHub account ID"
+    definition: "GitHub's immutable numeric account ID (`database_id`). The bridge keys mailboxes to it so they survive a login rename."
+    upper: upper.Identifier
+    cite: "bridge/mail_sync.py:130-134; README.md:222-224"
+  - id: term.link.join_org
+    label: "Org sign-in"
+    alt_labels: ["/join-org"]
+    definition: "The `/join-org` flow: GitHub OAuth sign-in, a one-time confirmation code, then Continue in Discord. It replaced `/link-github`."
+    upper: upper.Activity
+    cite: "worker/linking.js:1-4; README.md:581-586"
+  - id: term.link.store
+    label: "account link store"
+    definition: "The `AccountLinks` Durable Object in the Worker that holds verified account pairs."
+    upper: upper.Artifact
+    cite: "worker/wrangler.toml:48-50"
+  - id: term.sync.run
+    label: "sync run"
+    definition: "One GitHub → Discord and SmarterMail reconcile. Started by a webhook relay, the nightly schedule or a manual run. It is a dry run unless `apply` is ticked or `SYNC_APPLY` is true."
+    upper: upper.Activity
+    cite: ".github/workflows/sync.yml:8-15"
+  - id: term.sync.team_change_event
+    label: "team change event"
+    definition: "A GitHub webhook the Worker relays as `github-team-changed`: `membership` added or removed, `team` created, deleted or edited, `organization` member_added or member_removed."
+    upper: upper.Activity
+    cite: "worker/index.js:89-93,169"
+  - id: term.mail.mailbox
+    label: "mailbox"
+    definition: "A SmarterMail user account on `pickyour.ai` (`MailAccount`). New mailboxes are made only for approved requests."
+    upper: upper.Artifact
+    cite: "bridge/mail_sync.py:112-121; README.md:211-214"
+    not_to_confuse_with:
+      - term.mail.team_address
+  - id: term.mail.protected_account
+    label: "protected account"
+    definition: "A mail account the sync never provisions, changes, disables, deletes or renames. The list combines the code's built-in hand-made accounts, the automation service account, and any extra entries in `MAIL_PROTECTED_USERS` (mailbox names) or `MAIL_PROTECTED_LOGINS` (GitHub logins). Admins and excluded links are skipped too."
+    upper: upper.Rule
+    cite: "bridge/mail_sync.py:867-878"
+    not_to_confuse_with:
+      - term.mail.excluded
+      - term.mail.domain_admin
+  - id: term.mail.excluded
+    label: "excluded link"
+    definition: "A member link with `mail_excluded` set. The sync skips that member's mail entirely."
+    upper: upper.Rule
+    cite: "bridge/mail_sync.py:1333-1338"
+    not_to_confuse_with:
+      - term.mail.protected_account
+  - id: term.mail.domain_admin
+    label: "domain admin"
+    definition: "A SmarterMail domain or system admin account. The sync never manages one."
+    upper: upper.Role
+    cite: "bridge/mail_sync.py:89-101"
+  - id: term.mail.team_address
+    label: "team address"
+    alt_labels: ["team alias"]
+    definition: "An alias named like a team's channel that delivers to the team's direct members with an enabled mailbox."
+    upper: upper.Artifact
+    cite: "bridge/mail_sync.py:137-144; README.md:301-309"
+    not_to_confuse_with:
+      - term.mail.mailbox
+  - id: term.mail.metadata_tag
+    label: "bridge metadata tag"
+    definition: "A `[pickyourai-bridge key=value]` tag in a SmarterMail description, holding IDs such as the GitHub account or team ID."
+    upper: upper.Identifier
+    cite: "bridge/mail_sync.py:108-109"
+  - id: term.mail.disabled
+    label: "disabled mailbox"
+    definition: "A mailbox disabled when its owner leaves the organization: sign-in and incoming mail are blocked and the data is kept. Rejoining re-enables it."
+    upper: upper.Status
+    cite: "README.md:245-251"
+    not_to_confuse_with:
+      - term.mail.delete_review
+  - id: term.mail.delete_review
+    label: "delete review"
+    definition: "After 30 days disabled, a mailbox is listed in `#owners-desk` for manual deletion. Mailboxes are never deleted automatically."
+    upper: upper.Activity
+    cite: "bridge/mail_sync.py:69; README.md:252-254"
+  - id: term.mail.temporary_password
+    label: "temporary password"
+    definition: "A random password of at least 16 characters, expired at first sign-in, sent only by direct message and never stored, logged or posted. Sensitive: never put a value in any glossary or log."
+    upper: upper.Rule
+    cite: "bridge/mail_sync.py:78-81; README.md:1419-1421"
+  - id: term.mail.display_name_request
+    label: "display name request"
+    definition: "A `/mail-name` request that owners approve or decline. Names are 2 to 40 characters (`NAME_MIN`, `NAME_MAX`) and at most 4 words (`MAX_WORDS`)."
+    upper: upper.WorkItem
+    cite: "worker/mail-names.js:16-18; README.md:375-389"
+  - id: term.inactivity.label
+    label: "inactivity label"
+    definition: "A private label: `30 days inactive`, `60 days inactive` or `90 days inactive`. Recent work clears it."
+    upper: upper.Status
+    cite: "bridge/inactivity.py:25; README.md:77-80"
+    not_to_confuse_with:
+      - term.inactivity.removal_review
+  - id: term.inactivity.since
+    label: "inactivity basis date"
+    definition: "The date a label counts from: `since` is `last_work` when known, else `first_seen`."
+    upper: upper.Measurement
+    cite: "bridge/inactivity.py:29-42"
+  - id: term.inactivity.confirmed_work
+    label: "confirmed off-GitHub work"
+    definition: "A work date an owner records with `--record`, counted as activity alongside the GitHub contribution calendar."
+    upper: upper.Evidence
+    cite: "README.md:91-95"
+  - id: term.inactivity.removal_review
+    label: "removal review"
+    definition: "A human review that a 90-day label flags. It does not remove anyone by itself."
+    upper: upper.Activity
+    cite: "README.md:80"
 
 roadmap: []
 
@@ -84,4 +324,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Draft. Before handback: ready, the bridge needs a local roadmap (local_docs.roadmap), the rest of its glossary terms (bridge #10), CODEOWNERS for its lead (bridge #11) and the llms block (bridge #13)."
+notes: "Draft. terms now hold all 41 entries of the bridge GLOSSARY.md (bridge #10 and #12); none reuses an existing term.* ID because none has the same meaning. Before handback: ready, the bridge needs a local roadmap (local_docs.roadmap), CODEOWNERS for its lead (bridge #11) and the llms block (bridge #13)."

@@ -1,0 +1,232 @@
+repo: pick-your-ai-hardware
+lead: '@Miliwal'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-hardware/issues/10
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-hardware/issues/11
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-hardware/issues/12
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-hardware/issues/13
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-hardware/issues/14
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+- path: README.md
+  what: Repository scope, lead and shared-contract boundary
+- path: catalog/proposed/README.md
+  what: Draft kinds, fact envelope, prices and build outcome conventions
+- path: scripts/validate_proposed.py
+  what: Local proposed-kind, basis, provenance and reference validation
+- path: scripts/check_builds.py
+  what: Build memory accounting, compatibility outcomes and price derivations
+- path: catalog/proposed/
+  what: Source-cited provisional component, system, offer and reference-build records
+- path: pc-compatibility/vocab.json
+  what: Typed socket, memory and form-factor IDs and aliases
+- path: pc-compatibility/compat-fields.vnext.schema.json
+  what: Proposed typed compatibility blocks
+- path: pc-compatibility/pc_compat.py
+  what: Typed compatibility normalizer and checker
+- path: pc-compatibility/accelerator-crosswalk.json
+  what: Board-to-accelerator identity proposals
+- path: accelerator-specs/PROPOSAL.md
+  what: Proposed spec field definitions, memory, rate and power qualifiers
+- path: accelerator-specs/schema/accelerator-spec-record.schema.json
+  what: Accelerator spec evidence-record schema
+- path: accelerator-specs/records/
+  what: Pinned accelerator spec evidence records
+- path: accelerator-specs/sources.json
+  what: Source URL, retrieval date and hash manifest
+- path: accelerator-specs/tools/validate.py
+  what: Spec shape, evidence and cross-field invariants
+- path: catalog/accelerator-vendors/README.md
+  what: Device identity, unified-pool ownership and projection eligibility
+- path: catalog/accelerator-vendors/records/
+  what: Proposed dedicated, unified and on-chip-only devices
+- path: catalog/accelerator-vendors/crosswalk.json
+  what: Cross-repository same-device and contains-device relationships
+- path: scripts/validate_accelerator_vendors.py
+  what: Vendor-record, ownership, crosswalk and v1 projection checks
+terms:
+- id: term.compute.accelerator
+  label: accelerator
+  definition: One physical compute device model (e.g. NVIDIA RTX 5090). Not a cloud instance.
+  upper: upper.Artifact
+  cite: catalog/accelerator-vendors/README.md:35
+  not_to_confuse_with:
+  - term.compute.sku
+- id: term.compute.sku
+  label: compute SKU
+  definition: 'A rentable or buyable machine configuration: host plus accelerator model plus accelerator
+    count, in a region.'
+  upper: upper.Offering
+  cite: catalog/accelerator-vendors/README.md:47
+  not_to_confuse_with:
+  - term.compute.accelerator
+- id: term.memory.device_vram_gb
+  label: device VRAM
+  definition: Dedicated memory on one accelerator device.
+  upper: upper.Measurement
+  cite: accelerator-specs/PROPOSAL.md:38
+  not_to_confuse_with:
+  - term.memory.unified_gb
+  - term.memory.total_selected_vram_gb
+  - term.memory.system_ram_gb
+- id: term.memory.unified_gb
+  label: unified memory
+  definition: Memory shared by CPU and GPU on one package (e.g. Apple M-series). Only part of it is usable
+    by the GPU; record the usable share separately.
+  upper: upper.Measurement
+  cite: catalog/accelerator-vendors/README.md:51
+  not_to_confuse_with:
+  - term.memory.device_vram_gb
+  - term.memory.system_ram_gb
+- id: term.memory.system_ram_gb
+  label: system RAM
+  definition: Host main memory not on an accelerator.
+  upper: upper.Measurement
+  cite: scripts/check_builds.py:344
+  not_to_confuse_with:
+  - term.memory.device_vram_gb
+  - term.memory.unified_gb
+- id: term.memory.total_selected_vram_gb
+  label: total selected VRAM
+  definition: Sum of device VRAM across all accelerators in a selection. Usable as one pool only with
+    tensor/pipeline parallelism.
+  upper: upper.Measurement
+  cite: scripts/check_builds.py:342
+  not_to_confuse_with:
+  - term.memory.device_vram_gb
+- id: term.compute.backend
+  label: compute backend
+  definition: The accelerator programming interface an engine targets, from a closed list (e.g. cuda,
+    rocm, metal, vulkan, cpu).
+  upper: upper.Classification
+  cite: catalog/accelerator-vendors/README.md:11
+  not_to_confuse_with:
+  - term.engine.inference_engine
+- id: term.hardware.gpu_board
+  label: GPU board
+  definition: A proposed gpu-kind physical card variant with its own dimensions, clearance, cooling and
+    supplementary-power requirements. A board may reference an accelerator model; it is neither a whole
+    system nor a rentable compute SKU.
+  upper: upper.Artifact
+  cite: catalog/proposed/README.md:98
+- id: term.hardware.system
+  label: hardware system
+  definition: A complete physical computer described by a proposed system record. Its configuration contains
+    components; a link-only record points to an external system record and makes no independent spec claims.
+    This is not the regional terms of a compute offering.
+  upper: upper.Artifact
+  cite: catalog/proposed/README.md:89
+- id: term.hardware.fact_basis
+  label: hardware fact basis
+  definition: 'The local closed epistemic scheme published, inferred or unknown: published means stated
+    in the cited source; inferred means derived or interpreted by the recorder; unknown means not established.
+    It is independent of provenance.verification_status and never proves independent verification.'
+  upper: upper.Status
+  cite: catalog/proposed/README.md:65
+- id: term.hardware.memory_kind
+  label: hardware memory kind
+  definition: 'Classification of the memory ownership model. Accelerator-spec records allow dedicated,
+    unified and system; vendor records allow dedicated, unified and on_chip_only. These two draft schemes
+    are not interchangeable: on_chip_only is not host system RAM, and unified is not dedicated VRAM.'
+  upper: upper.Classification
+  cite: accelerator-specs/PROPOSAL.md:37
+- id: term.hardware.gpu_addressable_memory_gb
+  label: GPU addressable memory limit
+  definition: The bounded portion of a unified or host-memory pool that an accelerator may address, in
+    decimal GB in accelerator-spec records. Record default, configured or measured addressable_basis.
+    The limit cannot exceed the installed pool and must never be added to it; unknown is not zero or the
+    full pool.
+  upper: upper.Measurement
+  cite: accelerator-specs/PROPOSAL.md:39
+- id: term.hardware.memory_bandwidth_gb_s
+  label: device memory bandwidth
+  definition: Device-memory transfer rate in decimal GB/s with rate_basis vendor_peak or measured. A vendor
+    peak specification is not sustained workload throughput; bus width and per-pin data rate retain their
+    own units.
+  upper: upper.Measurement
+  cite: accelerator-specs/PROPOSAL.md:43
+- id: term.hardware.throughput
+  label: accelerator operation throughput
+  definition: An operation rate in TFLOPS or TOPS scoped by precision, pipeline, accumulation precision,
+    sparsity, clock basis and rate basis. Dense and sparse figures are separate entries; an unspecified
+    marketing AI TOPS figure must keep its unspecified qualifiers. This is not tokens per second.
+  upper: upper.Measurement
+  cite: accelerator-specs/PROPOSAL.md:55
+- id: term.hardware.rated_power
+  label: scoped rated hardware power
+  definition: A stated power value in W scoped to chip, package, board, module or wall. GPU board power,
+    CPU TDP and whole-system wall power must not be substituted for one another; the build platform allowance
+    is an estimate, not a vendor rating.
+  upper: upper.Measurement
+  cite: accelerator-specs/PROPOSAL.md:51
+- id: term.hardware.build_validity
+  label: hardware build validity
+  definition: 'The build-checker outcome scheme: invalid when a sourced constraint rules out the build,
+    conditional when no constraint rules it out but a blocking unknown remains, valid when all checked
+    constraints pass. Valid is limited to modeled constraints and is not measured fit or contract acceptance.'
+  upper: upper.Status
+  cite: catalog/proposed/README.md:114
+- id: term.hardware.price_observation
+  label: hardware price observation
+  definition: A dated observation of an amount and currency for an item or configured system, retaining
+    offer, launch_msrp or reference_1ku price type and availability where present. An observation is not
+    a purchase, current guaranteed price or GPU-hour rental rate.
+  upper: upper.Evidence
+  cite: catalog/proposed/README.md:102
+- id: term.hardware.v1_projection
+  label: accelerator v1 projection
+  definition: A generated candidate mapping of a vendor accelerator record to the frozen v1 spec shape,
+    or explicit blockers when it cannot map. Eligible means the projection gate passes, not that the source
+    record is independently verified, accepted or published.
+  upper: upper.Document
+  cite: catalog/accelerator-vendors/README.md:3
+roadmap:
+- milestone: Review and publish local vocabulary foundation
+  status: in_progress
+  cite: ROADMAP.md
+- milestone: Confirm owners, permissions and independent term review
+  status: planned
+  cite: ROADMAP.md
+- milestone: Approve versioned contract changes and dictionary freeze
+  status: planned
+  cite: ROADMAP.md
+- milestone: Verify agent adoption and adversarial fixtures
+  status: planned
+  cite: ROADMAP.md
+freeze_request: []
+codeowners:
+- '@Pick-Your-AI/lead-maintainers-hardware'
+- '@Pick-Your-AI/review-leads'
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - AGENTS.md
+  - .github/workflows/pullfrog.yml
+  - .github/workflows/pullfrog-review.yml
+  - .github/workflows/pullfrog-issue-review.yml
+  inoculation_adopted: false
+  fixture_candidates:
+  - catalog/proposed/
+  - catalog/accelerator-vendors/records/
+  - accelerator-specs/records/
+  - accelerator-specs/sources.json
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: true
+  inoculation_adopted: true
+notes: Hardware PR 15 merged the local documents. The agent guide cites the Knowledge Base dictionary,
+  index and glossary guidance, and roadmap. These links do not establish completion of the organization-wide rollout.
+  Local source meaning reviewed against hardware main
+  3fa5a12; term reuse against Knowledge-Base 2927363. Existing dictionary definitions are reused verbatim;
+  new term.hardware IDs require independent review. The extraction report predates the data now in this
+  repo. Local AGENTS.md adopts the shared block; hosted/manual Pullfrog runtime adoption and adversarial
+  behavior are unverified, so llms.inoculation_adopted remains false. Hardware CODEOWNERS names the
+  documented lead @Miliwal. The list above records the Knowledge Base reviewers. Maintainers must confirm
+  owner alignment, team visibility/write access and required review settings before ready. freeze_request
+  is empty pending approval. No catalog acceptance or frozen hardware vocabulary is claimed. See ROADMAP.md
+  for remaining gates; no automatic issue closure requested.

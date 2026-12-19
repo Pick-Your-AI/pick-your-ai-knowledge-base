@@ -1,0 +1,913 @@
+repo: pick-your-ai-leaderboard
+lead: "@Pick-Your-AI/lead-maintainers-contributor-leaderboard"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/issues/566
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/issues/567
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/issues/568
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/issues/569
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/issues/570
+
+# INDEX.md and GLOSSARY.md are proposed in open leaderboard PRs #595 and #601; they are not on main yet.
+# The delivery plan is the repo's roadmap today.
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: docs/DELIVERY_PLAN.md
+
+index:
+  # Verified on pick-your-ai-leaderboard main 1e9399e18421879f15f9a8ca56c3debd03c4a2e9 (2026-12-16).
+  # Grouped as in the source index proposed in leaderboard PR #595. Every path exists on that commit.
+  # Identity, activity and evidence.
+  - path: packages/contracts/src/v1/schemas.ts
+    what: "Core Zod contracts: actor, actor kind, execution mode and identity state; service account classification; artifact, artifact kind, visibility and lineage; source adapter and source event (nullable occurredAt, required observedAt); deduplication; contribution role, attribution and identity correction; contribution qualification and reason codes; coverage and coverage state; metric value state and metric result; pending count; snapshot; metric definition."
+  - path: packages/contracts/src/artifact-identity.ts
+    what: Public artifact ID rules.
+  - path: packages/contracts/src/v1/source-time.ts
+    what: Source timestamp comparison, including fractional seconds and equivalent offsets.
+  - path: packages/contracts/src/identity-corrections.ts
+    what: Verified identity correction proposals and the review decisions bound to them.
+  - path: packages/contracts/src/v1/evidence-metadata.ts
+    what: "Public evidence actions (such as pull_request_merged and review_submitted), public evidence metadata with activity state and acceptance time, and public evidence history."
+  - path: packages/contracts/src/actor-filter.ts
+    what: "Actor filter values (user, automation, all) and how an automated user account matches the automation filter."
+  - path: packages/contracts/src/v1/achievements.ts
+    what: Achievement milestones (earliest accepted evidence in the selected snapshot and scope) and co-contributions.
+  - path: packages/contracts/src/v1/participation.ts
+    what: Active weeks and the UTC week denominator for participation.
+  - path: packages/contracts/src/v1/participation-history.ts
+    what: Participation history unknown reasons and response limits.
+  - path: packages/contracts/src/discussion-feedback.ts
+    what: Reviewed discussion feedback and accepted feedback threads.
+  - path: packages/contracts/src/workstream-help.ts
+    what: Reviewed help between two named workstreams.
+  - path: packages/contracts/src/relationship-pair.ts
+    what: Reference and closing relationship events between issue or pull request endpoints.
+  - path: docs/contributor-directory-runtime.md
+    what: Who appears in the contributor directory; an assignee, mention or membership alone does not establish work.
+  # Metrics and public boards.
+  - path: planning/metrics-and-ingestion.json
+    what: Planning source for the 98 metric definitions, from which the metric catalog and registry are generated.
+  - path: docs/METRICS.md
+    what: Generated metric catalog for people.
+  - path: packages/metrics/src/v1/registry.json
+    what: "Versioned runtime registry of the 98 metric definitions: ID, family, unit, aggregation, source, counting rule, event clock, coverage class, display policy, release eligibility and UI metadata."
+  - path: packages/metrics/src/v1/index.ts
+    what: Registry loading and validation, and canonicalization of grouped observations.
+  - path: docs/metric-engine.md
+    what: "Metric engine rules: policies, evidence classes, acceptance receipts, dense ranks and when rank movement is available."
+  - path: docs/pending-metric-counts.md
+    what: The optional pending count, kept separate from accepted totals and rank.
+  - path: packages/contracts/src/public-scope.ts
+    what: "Public scope: organization, repository, workstream, dates, Project, role and merge target filters, with their versions."
+  - path: packages/contracts/src/pull-request-merge-target.ts
+    what: The exact branch name a pull request merged into.
+  - path: packages/contracts/src/public-project-context.ts
+    what: Project IDs bound to a contribution at the event or at the current read, with unknown membership kept explicit.
+  - path: packages/contracts/src/pull-request-decision-history.ts
+    what: A pull request's closing, reopening and merging decisions as seen in one scan.
+  - path: packages/contracts/src/public-windows.ts
+    what: Named public window periods (7d, 30d, 90d, month, quarter, year, all).
+  - path: docs/public-date-windows.md
+    what: Window rules, with inclusive starts and exclusive ends.
+  - path: packages/contracts/src/ranking-presentation.ts
+    what: "Ranking display states (ranked, small_cohort, not_ranked) and the comparable cohort threshold."
+  - path: apps/service/src/ranking-presentation.ts
+    what: Read service count of comparable contributors before pagination.
+  - path: packages/contracts/src/physical-context.ts
+    what: Raw, eligible and formatting-only change size, physical file classes and physical metric IDs.
+  - path: packages/contracts/src/physical-presentation.ts
+    what: Physical context limits and unknown reasons.
+  - path: packages/contracts/src/maintenance-reasons.ts
+    what: Maintenance classification kinds (accepted bug fix, build fix, dependency maintenance).
+  - path: packages/metrics/src/ui.ts
+    what: Reads the registry's UI metadata for category and metric selection.
+  - path: planning/ui/ui-concept.json
+    what: UI concept, including category breakdowns.
+  # Storage and collection.
+  - path: infra/db/migrations/001_initial_schema.up.sql
+    what: "Initial tables projects (a repository record, not a GitHub Project), actors and source_observations, each with an is_synthetic flag."
+  - path: packages/ingestion/sql/001_ingestion.up.sql
+    what: Webhook inbox, attempt history, replay receipts, stored observations and outbox.
+  - path: packages/ingestion/sql/002_snapshots.up.sql
+    what: Stored snapshots, snapshot heads and snapshot notices.
+  - path: packages/ingestion/sql/003_collection.up.sql
+    what: Object suppressions, repository access, collection runs, pages, items and enrichment jobs.
+  - path: packages/ingestion/sql/004_outbox_dispatch.up.sql
+    what: Outbox dispatch states and attempts.
+  - path: packages/ingestion/sql/005_collection_retirement.up.sql
+    what: Repository retirements and collection erasure batches.
+  - path: packages/ingestion/sql/006_delivery_payload_expiry.up.sql
+    what: Expiry of stored raw webhook payloads.
+  - path: packages/ingestion/sql/007_operator_replay_results.up.sql
+    what: Operator replay processing outcomes.
+  - path: packages/ingestion/sql/008_dispatch_publication_scope_capacity.up.sql
+    what: Keeps the delivery expiry completion check aligned with the bounded dispatch producer.
+  - path: docs/INGESTION.md
+    what: The ingestion processing flow.
+  # Product and delivery.
+  - path: docs/PRODUCT.md
+    what: "Product scope: observed activity, accepted outcomes and reviewed recognition kept distinct; no universal score; half-open UTC windows; dense ranks."
+  - path: planning/concept.json
+    what: "Product positioning: recognition layers, primary categories, ranking, scope lenses (including T0 to T6 workstreams) and the metric family list."
+  - path: planning/project-backlog.json
+    what: "Delivery baseline: the program, 20 epics, 112 work packages and 474 checklist tasks."
+  - path: planning/metric-backlog-coverage.json
+    what: Links each metric definition to stable LB work package IDs.
+  - path: planning/ui/ui-backlog-coverage.json
+    what: Links UI work to stable LB work package IDs.
+  - path: docs/DELIVERY_PLAN.md
+    what: Generated delivery plan with readiness, dependencies, acceptance gates and the complete task list; the repo's roadmap.
+  - path: docs/ARCHITECTURE.md
+    what: Service boundaries.
+  - path: AGENTS.md
+    what: "Agent rules: keep raw activity, accepted outcomes and reviewed recognition distinct; keep unknowns unknown; synthetic tests only; validation commands; brand rules."
+  - path: .github/CODEOWNERS
+    what: Review routing only; it grants no access or production role.
+
+# Glossary. Draft IDs and upper classes mirror GLOSSARY.md as proposed in leaderboard PR #601 (head 8a6dec3);
+# term.meta.* entries reuse dictionary/terms.json verbatim. Every cite is path:line on leaderboard main 1e9399e.
+terms:
+  - id: term.leaderboard.actor
+    label: "actor"
+    alt_labels:
+      - "actorSchema"
+    definition: "A party named in an event. A resolved actor requires a stable GitHub node or database ID. A login alone cannot establish identity."
+    upper: upper.Agent
+    cite: "packages/contracts/src/v1/schemas.ts:40"
+    not_to_confuse_with:
+      - term.leaderboard.contributor
+
+  - id: term.leaderboard.actor_kind
+    label: "actor kind"
+    alt_labels:
+      - "actorKind"
+    definition: "Account or system category, such as user, bot, service account or GitHub App. The kind describes who acted."
+    upper: upper.Classification
+    cite: "packages/contracts/src/v1/schemas.ts:8"
+    not_to_confuse_with:
+      - term.leaderboard.actor_filter
+      - term.leaderboard.execution_mode
+
+  - id: term.leaderboard.execution_mode
+    label: "execution mode"
+    alt_labels:
+      - "executionMode"
+    definition: "Evidence of automation on the actor record. The contract permits `automated` and `unknown`. A user account can run automation."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:37"
+    not_to_confuse_with:
+      - term.leaderboard.actor_kind
+
+  - id: term.leaderboard.actor_identity_state
+    label: "actor identity state"
+    alt_labels:
+      - "actorIdentityState"
+    definition: "Resolution status of the actor record. A deleted, suspended or unavailable account has a distinct state from an unresolved one."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:38"
+
+  - id: term.leaderboard.service_account_classification
+    label: "service account classification"
+    definition: "Private evidence connecting an account to a service identity. The classification requires an independent reviewer."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/schemas.ts:18"
+
+  - id: term.leaderboard.contributor
+    label: "contributor"
+    definition: "An actor with attributable public evidence in the selected directory scope. An assignment or mention alone gives no credit."
+    upper: upper.Agent
+    cite: "docs/contributor-directory-runtime.md:7"
+    not_to_confuse_with:
+      - term.leaderboard.actor
+
+  - id: term.role.contribution
+    label: "contribution role"
+    definition: "The part an actor played in one event, such as author, reviewer or merger. An actor can hold different roles on the same artifact."
+    upper: upper.Role
+    cite: "packages/contracts/src/v1/schemas.ts:103"
+    not_to_confuse_with:
+      - term.leaderboard.public_role
+
+  - id: term.leaderboard.attribution
+    label: "attribution"
+    definition: "Link between a role and a possible actor, with a resolution method, certainty state and references to evidence events."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/schemas.ts:143"
+
+  - id: term.identity.resolution
+    label: "identity correction"
+    definition: "An alias, merge or split of actor identities. Acceptance requires evidence, a reviewer and a review time."
+    upper: upper.Activity
+    cite: "packages/contracts/src/v1/schemas.ts:176"
+
+  - id: term.leaderboard.identity_proposal
+    label: "correction proposal"
+    definition: "A proposed identity change with the affected identities and evidence. The proposal and the review decision have separate records."
+    upper: upper.Document
+    cite: "packages/contracts/src/identity-corrections.ts:82"
+
+  - id: term.leaderboard.identity_decision
+    label: "correction decision"
+    definition: "The review record bound to a specific identity proposal."
+    upper: upper.Document
+    cite: "packages/contracts/src/identity-corrections.ts:202"
+
+  - id: term.leaderboard.artifact
+    label: "GitHub artifact"
+    definition: "The GitHub object an event concerns. Public artifacts require a stable source ID and a public URL."
+    upper: upper.Artifact
+    cite: "packages/contracts/src/v1/schemas.ts:75"
+
+  - id: term.leaderboard.artifact_kind
+    label: "artifact kind"
+    alt_labels:
+      - "artifactKind"
+    definition: "The type of GitHub object, such as repository, issue, pull request, commit or Project."
+    upper: upper.Classification
+    cite: "packages/contracts/src/v1/schemas.ts:62"
+
+  - id: term.leaderboard.artifact_visibility
+    label: "artifact visibility"
+    alt_labels:
+      - "visibilityState"
+    definition: "Whether the artifact is public, private, deleted, unavailable or of unknown visibility."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:73"
+
+  - id: term.leaderboard.artifact_lineage
+    label: "artifact lineage"
+    definition: "Evidence relating artifacts, for example a squash or cherry-pick of a change."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/schemas.ts:210"
+
+  - id: term.evidence.observation
+    label: "source event"
+    alt_labels:
+      - "SourceEvent"
+    definition: "A record of an observed action with its actor, role, subject, source adapter and underlying observation IDs."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/schemas.ts:124"
+
+  - id: term.evidence.source_adapter
+    label: "source adapter"
+    alt_labels:
+      - "sourceAdapter"
+    definition: "The channel that supplied the observation, such as GitHub REST, GraphQL, a webhook or a reviewed receipt."
+    upper: upper.Classification
+    cite: "packages/contracts/src/v1/schemas.ts:115"
+
+  - id: term.evidence.source_revision
+    label: "source revision"
+    alt_labels:
+      - "sourceRevision"
+    definition: "An optional string identifying the source version observed for an event. A later board publication has its own revision."
+    upper: upper.Identifier
+    cite: "packages/contracts/src/v1/schemas.ts:135"
+    not_to_confuse_with:
+      - term.leaderboard.snapshot
+
+  - id: term.time.observed_at
+    label: "occurrence time"
+    alt_labels:
+      - "occurredAt"
+    definition: "The source event time (occurredAt). Keep it null when unknown, even if the collector recorded the event."
+    upper: upper.Scope
+    cite: "packages/contracts/src/v1/schemas.ts:133"
+    not_to_confuse_with:
+      - term.time.recorded_at
+      - term.time.accepted_at
+
+  - id: term.time.recorded_at
+    label: "observation time"
+    alt_labels:
+      - "observedAt"
+    definition: "When the collector recorded the event (observedAt). Every source event requires this timestamp."
+    upper: upper.Scope
+    cite: "packages/contracts/src/v1/schemas.ts:134"
+    not_to_confuse_with:
+      - term.time.observed_at
+
+  - id: term.time.accepted_at
+    label: "acceptance time"
+    alt_labels:
+      - "acceptedAt"
+    definition: "When a recognition fact received independent acceptance. Public evidence permits a non-null timestamp only for an accepted `recognition_accepted` action."
+    upper: upper.Scope
+    cite: "packages/contracts/src/v1/evidence-metadata.ts:101"
+
+  - id: term.leaderboard.dedupe_key
+    label: "deduplication key"
+    alt_labels:
+      - "dedupeKey"
+    definition: "Optional key for comparing observations of a possible shared event. The deduplication state records the outcome."
+    upper: upper.Identifier
+    cite: "packages/contracts/src/v1/schemas.ts:136"
+
+  - id: term.leaderboard.deduplication_state
+    label: "deduplication state"
+    alt_labels:
+      - "deduplicationState"
+    definition: "The result of checking whether an event is unique, duplicate, ambiguous or unknown."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:122"
+
+  - id: term.leaderboard.evidence_action
+    label: "public evidence action"
+    alt_labels:
+      - "PublicEvidenceAction"
+    definition: "The credited action shown with evidence, such as `pull_request_merged` or `review_submitted`."
+    upper: upper.Classification
+    cite: "packages/contracts/src/v1/evidence-metadata.ts:6"
+
+  - id: term.leaderboard.evidence_metadata
+    label: "public evidence metadata"
+    definition: "The public account of a credited action, its timestamps, activity state and available history."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/evidence-metadata.ts:82"
+
+  - id: term.leaderboard.evidence_history
+    label: "public evidence history"
+    definition: "A bounded list of source revisions or corrections. Version 1 offers partial history or no supplied history. Neither certifies completeness."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/evidence-metadata.ts:77"
+
+  - id: term.evidence.receipt
+    label: "evidence receipt"
+    definition: "A record supporting review or acceptance. Qualified or reviewed facts require an independent accepting actor and a known acceptance time."
+    upper: upper.Evidence
+    cite: "docs/metric-engine.md:11"
+
+  - id: term.leaderboard.relationship_pair
+    label: "relationship pair"
+    definition: "A reference or closing relationship event with two issue or pull request endpoints and an action such as connect or disconnect."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/relationship-pair.ts:25"
+
+  - id: term.leaderboard.contribution
+    label: "contribution"
+    definition: "A record tied to a canonical event, with roles, qualification and metric IDs. Its actor and artifact IDs can be null."
+    upper: upper.Document
+    cite: "packages/contracts/src/v1/schemas.ts:273"
+
+  - id: term.leaderboard.qualification
+    label: "qualification"
+    alt_labels:
+      - "qualificationState"
+    definition: "Eligibility of an individual contribution under a policy. It can be eligible, ineligible, pending, unavailable or unknown."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:272"
+    not_to_confuse_with:
+      - term.leaderboard.release_eligibility
+      - term.leaderboard.activity_state
+
+  - id: term.leaderboard.activity_state
+    label: "activity state"
+    alt_labels:
+      - "activityState"
+    definition: "The observed, pending, accepted or unknown state of a public evidence action."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/evidence-metadata.ts:100"
+    not_to_confuse_with:
+      - term.leaderboard.qualification
+
+  - id: term.leaderboard.reason_codes
+    label: "reason codes"
+    alt_labels:
+      - "reasonCodes"
+    definition: "Machine-readable strings that explain why a contribution received its qualification."
+    upper: upper.Classification
+    cite: "packages/contracts/src/v1/schemas.ts:283"
+
+  - id: term.leaderboard.recognition_layer
+    label: "recognition layer"
+    alt_labels:
+      - "recognition_layers"
+    definition: "A distinction between observed activity, accepted outcomes, reviewed recognition and editorial selection. Each answers a different question."
+    upper: upper.Classification
+    cite: "planning/concept.json:37"
+
+  - id: term.leaderboard.pending_count
+    label: "pending count"
+    definition: "Number of distinct pending policy units. It stays separate from the primary result and rank. An unknown count stays null."
+    upper: upper.Measurement
+    cite: "docs/pending-metric-counts.md:10"
+
+  - id: term.leaderboard.achievement_milestone
+    label: "achievement milestone"
+    definition: "Earliest available accepted evidence in the selected snapshot and scope. Earlier work may exist outside that selection."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/achievements.ts:6"
+
+  - id: term.leaderboard.co_contribution
+    label: "co-contribution"
+    definition: "Accepted work by two actors on the same public artifact within the selected snapshot and scope."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/achievements.ts:8"
+
+  - id: term.leaderboard.active_weeks
+    label: "active weeks"
+    alt_labels:
+      - "activeWeeks"
+    definition: "Count of weeks with qualifying activity for a metric in the selection. A null count preserves uncertainty."
+    upper: upper.Measurement
+    cite: "packages/contracts/src/v1/participation.ts:26"
+
+  - id: term.leaderboard.participation_denominator
+    label: "participation denominator"
+    definition: "Number of UTC calendar weeks intersecting the bounded date range. All-time participation has no denominator."
+    upper: upper.Measurement
+    cite: "packages/contracts/src/v1/participation.ts:9"
+
+  - id: term.leaderboard.participation_gap
+    label: "participation history gap"
+    definition: "The reason a history result cannot be established, such as incomplete history or missing policy evidence."
+    upper: upper.Classification
+    cite: "packages/contracts/src/v1/participation-history.ts:66"
+
+  - id: term.leaderboard.feedback_thread
+    label: "accepted feedback thread"
+    definition: "A discussion thread bound to an actor and target fact, with its source metric, revision and observation time."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/discussion-feedback.ts:71"
+
+  - id: term.leaderboard.workstream_help
+    label: "cross-workstream help"
+    definition: "Explicitly reviewed help between two named workstreams backed by an accepted authored merge in the selection."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/workstream-help.ts:9"
+
+  - id: term.leaderboard.maintenance_kind
+    label: "maintenance kind"
+    definition: "The maintenance classification for an accepted bug fix, build fix or dependency maintenance."
+    upper: upper.Classification
+    cite: "packages/contracts/src/maintenance-reasons.ts:4"
+
+  - id: term.leaderboard.metric_definition
+    label: "metric definition"
+    definition: "The rule for one measure, including its unit, source, attribution, counting method and event clock."
+    upper: upper.Measurement
+    cite: "packages/contracts/src/v1/schemas.ts:350"
+    not_to_confuse_with:
+      - term.leaderboard.metric_policy
+
+  - id: term.leaderboard.metric_registry
+    label: "metric registry"
+    definition: "The versioned collection of metric definitions, user interface metadata and grouping policies. Inclusion alone cannot enable a metric."
+    upper: upper.Document
+    cite: "packages/metrics/src/v1/registry.json:1"
+
+  - id: term.leaderboard.metric_policy
+    label: "metric policy"
+    definition: "The versioned choices that govern aggregation, evidence, roles, time basis and ranking for one measure."
+    upper: upper.Rule
+    cite: "docs/metric-engine.md:9"
+    not_to_confuse_with:
+      - term.leaderboard.metric_definition
+
+  - id: term.leaderboard.metric_family
+    label: "metric family"
+    definition: "A grouping of measures such as delivery or triage. The registry assigns each metric a family."
+    upper: upper.Classification
+    cite: "planning/concept.json:178"
+
+  - id: term.leaderboard.metric_unit
+    label: "metric unit"
+    definition: "The quantity a result counts or measures. For example, `pr_merged` counts PR objects. The definition stores a text label."
+    upper: upper.Measurement
+    cite: "packages/contracts/src/v1/schemas.ts:364"
+
+  - id: term.leaderboard.event_clock
+    label: "event clock"
+    alt_labels:
+      - "event_clock"
+    definition: "The metric's rule for choosing the timestamp that places work in a window. The clock for merged PRs is `merged_at`."
+    upper: upper.Rule
+    cite: "packages/contracts/src/v1/schemas.ts:358"
+
+  - id: term.leaderboard.display_policy
+    label: "display policy"
+    alt_labels:
+      - "display_policy"
+    definition: "A metric can appear on a leaderboard, as context or in a spotlight. Context and spotlight metrics carry no personal rank."
+    upper: upper.Rule
+    cite: "packages/metrics/src/v1/registry.json:34"
+
+  - id: term.leaderboard.release_eligibility
+    label: "release eligibility"
+    alt_labels:
+      - "release_eligibility"
+    definition: "The metric's release category, such as conditional or descriptive-only. It describes the measure as a whole."
+    upper: upper.Classification
+    cite: "packages/metrics/src/v1/registry.json:35"
+    not_to_confuse_with:
+      - term.leaderboard.qualification
+
+  - id: term.leaderboard.coverage_class
+    label: "coverage class"
+    alt_labels:
+      - "coverage_class"
+    definition: "The type of source coverage a definition expects. The actual gaps for a selected window live in the coverage record."
+    upper: upper.Classification
+    cite: "packages/contracts/src/v1/schemas.ts:359"
+    not_to_confuse_with:
+      - term.leaderboard.coverage
+
+  - id: term.leaderboard.coverage
+    label: "coverage record"
+    definition: "The source, scope, time bounds, watermark and known gaps for a read. Missing pages, permissions or source errors preclude complete coverage."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/v1/schemas.ts:232"
+    not_to_confuse_with:
+      - term.leaderboard.coverage_class
+      - term.coverage.source_completeness
+
+  - id: term.coverage.source_completeness
+    label: "source completeness"
+    alt_labels:
+      - "coverageState"
+    definition: "The coverage state for a source and scope. The four values are complete, partial, unknown and unavailable."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:231"
+    not_to_confuse_with:
+      - term.leaderboard.metric_value_state
+
+  - id: term.leaderboard.metric_result
+    label: "metric result"
+    definition: "The state and coverage for a metric ID, with a numeric value only when measured, zero or partial."
+    upper: upper.Measurement
+    cite: "packages/contracts/src/v1/schemas.ts:288"
+
+  - id: term.leaderboard.metric_value_state
+    label: "metric value state"
+    alt_labels:
+      - "metricValueState"
+    definition: "A result can be measured, zero, partial, unsupported, unknown or unavailable. This state belongs to the result, separately from source completeness."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:287"
+    not_to_confuse_with:
+      - term.coverage.source_completeness
+
+  - id: term.status.unknown
+    label: "unknown"
+    definition: "The value has yet to be established. An unknown metric result carries no number."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:287"
+    not_to_confuse_with:
+      - term.leaderboard.zero_result
+
+  - id: term.leaderboard.zero_result
+    label: "zero result"
+    definition: "The `zero` result state carries the number 0 and requires complete coverage with explicit scope and time bounds."
+    upper: upper.Status
+    cite: "packages/contracts/src/v1/schemas.ts:298"
+    not_to_confuse_with:
+      - term.status.unknown
+
+  - id: term.leaderboard.workstream
+    label: "workstream"
+    definition: "A scope lens for a program workstream or a mapped T0–T6 tier. It can group work from several repositories."
+    upper: upper.Scope
+    cite: "planning/concept.json:57"
+
+  - id: term.leaderboard.pr_merged
+    label: "PRs merged"
+    alt_labels:
+      - "pr_merged"
+    definition: "Number of merged PRs credited to the author within the merge window. Each merged PR contributes one unit."
+    upper: upper.Measurement
+    cite: "packages/metrics/src/v1/registry.json:85"
+    not_to_confuse_with:
+      - term.leaderboard.maintainer_merges
+
+  - id: term.leaderboard.maintainer_merges
+    label: "merge stewardship"
+    alt_labels:
+      - "maintainer_merges"
+    definition: "Number of PR merges credited to the actor identified by `merged_by`. The merger and author can differ."
+    upper: upper.Measurement
+    cite: "packages/metrics/src/v1/registry.json:203"
+    not_to_confuse_with:
+      - term.leaderboard.pr_merged
+
+  - id: term.leaderboard.reproduced_measurements
+    label: "reproduced measurements"
+    alt_labels:
+      - "reproduced_measurements"
+    definition: "Number of accepted distinct real experiment runs. The measured benchmark values themselves stay with the research evidence."
+    upper: upper.Measurement
+    cite: "packages/metrics/src/v1/registry.json:2637"
+
+  - id: term.leaderboard.public_role
+    label: "public contribution role"
+    definition: "A role used to select results. The public role list excludes the unknown role."
+    upper: upper.Scope
+    cite: "packages/contracts/src/public-scope.ts:5"
+    not_to_confuse_with:
+      - term.role.contribution
+
+  - id: term.leaderboard.public_scope
+    label: "public scope"
+    definition: "The exact selection of organization, repository, workstream and dates, with versioned filters for Projects, roles and merge target."
+    upper: upper.Scope
+    cite: "packages/contracts/src/public-scope.ts:10"
+
+  - id: term.leaderboard.actor_filter
+    label: "actor filter"
+    definition: "A selection of user accounts, automation or all actors. The user and automation selections can overlap."
+    upper: upper.Scope
+    cite: "packages/contracts/src/actor-filter.ts:8"
+    not_to_confuse_with:
+      - term.leaderboard.actor_kind
+
+  - id: term.leaderboard.window_period
+    label: "public window period"
+    alt_labels:
+      - "publicWindowPeriod"
+    definition: "A named selection of 7, 30 or 90 days, month, quarter, year or all time."
+    upper: upper.Scope
+    cite: "packages/contracts/src/public-windows.ts:4"
+    not_to_confuse_with:
+      - term.leaderboard.time_window
+
+  - id: term.leaderboard.time_window
+    label: "half-open window"
+    definition: "A UTC interval that includes its start and excludes its end. An event at the end belongs outside the window."
+    upper: upper.Scope
+    cite: "docs/PRODUCT.md:20"
+    not_to_confuse_with:
+      - term.leaderboard.window_period
+
+  - id: term.leaderboard.project_context
+    label: "project membership context"
+    definition: "The Project IDs associated with a contribution, evaluated at the event or at the current read. Unknown membership stays explicit."
+    upper: upper.Scope
+    cite: "packages/contracts/src/public-project-context.ts:17"
+
+  - id: term.leaderboard.merge_target
+    label: "PR merge target"
+    definition: "The exact branch name at merge time. A later change to the PR base does not alter that historical selection."
+    upper: upper.Scope
+    cite: "packages/contracts/src/public-scope.ts:20"
+
+  - id: term.leaderboard.decision_history
+    label: "PR decision history"
+    definition: "The pull request and its state transitions within a particular scan, used to reconstruct closing, reopening and merging decisions."
+    upper: upper.Evidence
+    cite: "packages/contracts/src/pull-request-decision-history.ts:79"
+
+  - id: term.leaderboard.snapshot
+    label: "leaderboard snapshot"
+    definition: "A revisioned set of results and coverage with a generation time, metric definition version and computation version."
+    upper: upper.Document
+    cite: "packages/contracts/src/v1/schemas.ts:327"
+    not_to_confuse_with:
+      - term.leaderboard.snapshot_head
+      - term.evidence.source_revision
+
+  - id: term.leaderboard.dense_rank
+    label: "dense rank"
+    definition: "Ties share a rank. The next distinct value receives the next integer, as in 1, 2, 2, 3."
+    upper: upper.Rule
+    cite: "docs/PRODUCT.md:20"
+
+  - id: term.leaderboard.ranking_presentation
+    label: "ranking presentation"
+    alt_labels:
+      - "rankingPresentation"
+    definition: "The board's display state of `ranked`, `small_cohort` or `not_ranked`. The current display policy requires five comparable contributors for ranking."
+    upper: upper.Status
+    cite: "packages/contracts/src/ranking-presentation.ts:39"
+
+  - id: term.leaderboard.comparable_cohort
+    label: "comparable cohort"
+    definition: "The count of contributors with numeric values for a rank-enabled metric after filtering and before pagination."
+    upper: upper.Measurement
+    cite: "apps/service/src/ranking-presentation.ts:8"
+
+  - id: term.leaderboard.rank_movement
+    label: "rank movement"
+    definition: "Change in rank between comparable selections. Incompatible policies or gaps in coverage make movement unavailable."
+    upper: upper.Measurement
+    cite: "docs/metric-engine.md:96"
+
+  - id: term.leaderboard.physical_context
+    label: "physical context"
+    definition: "Raw, eligible and formatting-only counts of files, additions and deletions for a change. These quantities measure volume."
+    upper: upper.Measurement
+    cite: "packages/contracts/src/physical-context.ts:53"
+
+  - id: term.leaderboard.file_class
+    label: "physical file class"
+    alt_labels:
+      - "physicalFileClasses"
+    definition: "File grouping used to explain the totals, such as source, tests, docs, generated or vendor."
+    upper: upper.Classification
+    cite: "packages/contracts/src/physical-context.ts:6"
+
+  - id: term.leaderboard.physical_gap
+    label: "physical context gap"
+    alt_labels:
+      - "physicalContextUnknownReason"
+    definition: "A reason the selected change-size details cannot be established."
+    upper: upper.Classification
+    cite: "packages/contracts/src/physical-presentation.ts:37"
+
+  - id: term.data.synthetic
+    label: "synthetic record"
+    alt_labels:
+      - "is_synthetic"
+    definition: "The `is_synthetic` flag marks fixture data. Such a record can demonstrate behavior but cannot support a real contributor's result."
+    upper: upper.Status
+    cite: "infra/db/migrations/001_initial_schema.up.sql:5"
+
+  - id: term.leaderboard.repository
+    label: "repository record"
+    alt_labels:
+      - "projects table"
+    definition: "A row in the initial `projects` table with a name and repository URL. A GitHub Project is a different object."
+    upper: upper.Document
+    cite: "infra/db/migrations/001_initial_schema.up.sql:1"
+    not_to_confuse_with:
+      - term.leaderboard.artifact_kind
+
+  - id: term.leaderboard.inbox_delivery
+    label: "inbox delivery"
+    definition: "A stored webhook envelope keyed by delivery ID with a receipt time and queue state."
+    upper: upper.Document
+    cite: "packages/ingestion/sql/001_ingestion.up.sql:3"
+
+  - id: term.leaderboard.delivery_attempt
+    label: "delivery attempt"
+    definition: "One attempt to process an inbox delivery, identified by a lease and attempt number. The outcome records what happened on that attempt."
+    upper: upper.Activity
+    cite: "packages/ingestion/sql/001_ingestion.up.sql:18"
+
+  - id: term.leaderboard.replay_receipt
+    label: "replay receipt"
+    definition: "A dated record of replaying a delivery, including the preceding attempt count and reason."
+    upper: upper.Evidence
+    cite: "packages/ingestion/sql/001_ingestion.up.sql:28"
+
+  - id: term.leaderboard.stored_observation
+    label: "stored observation"
+    definition: "A normalized observation keyed by event and linked to one inbox delivery, with its normalization version."
+    upper: upper.Document
+    cite: "packages/ingestion/sql/001_ingestion.up.sql:36"
+
+  - id: term.leaderboard.outbox_entry
+    label: "outbox entry"
+    definition: "A dispatch record linked by event key to a stored observation."
+    upper: upper.Document
+    cite: "packages/ingestion/sql/001_ingestion.up.sql:44"
+
+  - id: term.leaderboard.repository_access
+    label: "repository access"
+    definition: "The collection state of a repository, one of public, unavailable, excluded or onboarding. This describes collection independently of contributor permissions."
+    upper: upper.Status
+    cite: "packages/ingestion/sql/003_collection.up.sql:10"
+
+  - id: term.leaderboard.collection_run
+    label: "collection run"
+    definition: "A backfill, reconciliation or audit pass. Its mode describes the job and its state tracks progress or failure."
+    upper: upper.Activity
+    cite: "packages/ingestion/sql/003_collection.up.sql:25"
+
+  - id: term.leaderboard.enrichment_job
+    label: "enrichment job"
+    definition: "A queued classification task whose lifecycle can end in classified, excluded or failed."
+    upper: upper.Activity
+    cite: "packages/ingestion/sql/003_collection.up.sql:74"
+
+  - id: term.leaderboard.suppression
+    label: "object suppression"
+    definition: "A recorded decision to suppress an object because it was deleted or is unavailable."
+    upper: upper.Rule
+    cite: "packages/ingestion/sql/003_collection.up.sql:3"
+
+  - id: term.leaderboard.snapshot_head
+    label: "snapshot head"
+    definition: "The current pointer from a scope key to a published snapshot ID and revision."
+    upper: upper.Document
+    cite: "packages/ingestion/sql/002_snapshots.up.sql:17"
+    not_to_confuse_with:
+      - term.leaderboard.snapshot
+
+  - id: term.leaderboard.snapshot_notice
+    label: "snapshot notice"
+    definition: "A publication record keyed by scope and revision, allowing readers to detect a change."
+    upper: upper.Document
+    cite: "packages/ingestion/sql/002_snapshots.up.sql:25"
+
+  - id: term.leaderboard.retirement
+    label: "repository retirement"
+    definition: "A tracked operation to retire collected state for one repository."
+    upper: upper.Activity
+    cite: "packages/ingestion/sql/005_collection_retirement.up.sql:3"
+
+  - id: term.leaderboard.erasure_batch
+    label: "erasure batch"
+    definition: "A batch of erasure work tracked separately from repository retirement."
+    upper: upper.Activity
+    cite: "packages/ingestion/sql/005_collection_retirement.up.sql:72"
+
+  - id: term.leaderboard.payload_expiry
+    label: "payload expiry"
+    definition: "An operation tracking expiry of stored webhook payloads."
+    upper: upper.Activity
+    cite: "packages/ingestion/sql/006_delivery_payload_expiry.up.sql:3"
+
+  - id: term.work.program
+    label: "program"
+    definition: "The top-level delivery effort containing the leaderboard epics."
+    upper: upper.WorkItem
+    cite: "docs/DELIVERY_PLAN.md:7"
+
+  - id: term.work.epic
+    label: "epic"
+    definition: "A Feature issue grouping related work packages under the program."
+    upper: upper.WorkItem
+    cite: "docs/DELIVERY_PLAN.md:7"
+
+  - id: term.work.work_package
+    label: "work package"
+    definition: "An independently reviewable Task issue within an epic, with its own acceptance criteria."
+    upper: upper.WorkItem
+    cite: "docs/DELIVERY_PLAN.md:7"
+
+  - id: term.work.checklist_task
+    label: "checklist task"
+    definition: "A step tracked inside a work package. Separate issues are reserved for independently reviewable or owned deliverables."
+    upper: upper.WorkItem
+    cite: "docs/DELIVERY_PLAN.md:7"
+
+  - id: term.meta.roadmap
+    label: "roadmap"
+    alt_labels:
+      - "repo roadmap"
+      - "org roadmap"
+    definition: "A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence."
+    upper: upper.Document
+    cite: "docs/DELIVERY_PLAN.md:3"
+
+  - id: term.meta.agents_md
+    label: "AGENTS.md"
+    alt_labels:
+      - "agent instructions"
+      - "repo agent guide"
+    definition: "The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules."
+    upper: upper.Document
+    cite: "AGENTS.md:1"
+
+  - id: term.meta.codeowners
+    label: "CODEOWNERS"
+    alt_labels:
+      - "code owners"
+      - "gate holders"
+    definition: "The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate."
+    upper: upper.Rule
+    cite: ".github/CODEOWNERS:1"
+roadmap: []
+
+freeze_request: []
+
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-contributor-leaderboard"
+
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+    - packages/github/test/research.test.mjs (PR title and body)
+    - tests/fixtures/comment-edit-inventory.mjs (comment body and edit diff)
+    - packages/github/test/normalizers.test.mjs (commit message and coauthor names)
+    - GitHub issue and pull request titles, bodies and comments read by the collectors
+    - Discussion text and authored release notes taken in as evidence
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+notes: >-
+  Draft hand-back for pick-your-ai-leaderboard issues #566 (index), #567
+  (glossary) and #570 (llms), grounded in leaderboard main
+  1e9399e18421879f15f9a8ca56c3debd03c4a2e9 and Knowledge-Base main
+  2cf0763. index lists only paths on that commit. terms mirror the 97
+  IDs proposed in open leaderboard PR #601 plus three reused term.meta.*
+  entries; term.meta.glossary is left out until GLOSSARY.md is on main.
+  Every proposed ID is a draft, not a frozen concept, so freeze_request
+  stays empty pending lead review (#569). INDEX.md (PR #595), GLOSSARY.md
+  (PR #601), llms.txt and docs/agent-reading.md (PR #606) are open and
+  unmerged. publishes_agent_readable is true because the repo carries a
+  static site deployment and a public read API contract; the README says
+  the public live service is still planned work, and llms.txt is a
+  repository file, not yet served. The fixture candidates are the
+  synthetic cases named in docs/agent-reading.md (PR #606).
+  inoculation_adopted and agents_md flags stay false: AGENTS.md on main
+  neither cites the Knowledge-Base dictionary nor adopts the shared
+  inoculation rule. roadmap is left empty; the delivery plan's 20 epics are
+  tracked in the leaderboard Project. codeowners (#568) is unchanged here.

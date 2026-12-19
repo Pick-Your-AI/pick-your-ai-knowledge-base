@@ -14,6 +14,16 @@ local_docs:
   roadmap: ROADMAP.md
 
 index:
+  - path: INDEX.md
+    what: Website source map for contracts, domain types, UI terms and governance
+  - path: GLOSSARY.md
+    what: Local draft definitions and upper-class mappings for Website vocabulary
+  - path: ROADMAP.md
+    what: Website milestones, delivery dependencies and receiving issues
+  - path: public/llms.txt
+    what: Static reader entry point with build metadata, contract, dictionary and source-use guidance
+  - path: public/llms-full.txt
+    what: Expanded guidance on fixture data, verification and handling untrusted text
   - path: contracts/PROVENANCE.json
     what: Pinned research commit SHA (d4bdca479f78439b3b98e7418b37acbaccbaa63c), contract version 1.0.0, and per-file SHA-256 manifest
   - path: contracts/v1/schemas/component-registry.json
@@ -129,7 +139,7 @@ index:
   - path: AGENTS.md
     what: Agent and contributor non-negotiables, ownership boundaries, and pre-PR checks
   - path: CODEOWNERS
-    what: Default review routing rules on main (*, /contracts/, /.github/workflows/)
+    what: Default review routing, operations and contract scopes, and lead-team ownership of the four vocabulary documents
   - path: scripts/contracts.mjs
     what: Contract and display-label provenance verification and upstream update script
   - path: scripts/version-plugin.ts
@@ -138,6 +148,10 @@ index:
     what: Static dist/ build contract validator
   - path: .github/workflows/ci.yml
     what: Required CI workflow (quality, unit, build, e2e, visual-performance, audit, dependency-review, ci-required)
+  - path: .github/workflows/deploy-production.yml
+    what: Production deployment triggers, verification and release terminology
+  - path: .github/workflows/e2e-live.yml
+    what: Live-site smoke checks and published verification artifacts
   - path: .github/workflows/pullfrog.yml
     what: Manual workflow_dispatch Pullfrog AI review workflow
 
@@ -201,7 +215,7 @@ terms:
     label: starter stack
     definition: Explicit, pre-populated synthetic demonstration BuildSnapshot offered on /templates (src/data/fixture/starters.ts); never auto-selected on first visit so an unconfigured builder starts blank.
     upper: upper.Configuration
-    cite: CHANGELOG.md:14
+    cite: CHANGELOG.md:18,38
 
   - id: term.website.kind_need
     label: kind need
@@ -319,79 +333,77 @@ terms:
     label: index
     definition: "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself."
     upper: upper.Document
-    cite: GLOSSARY.md:11
+    cite: GLOSSARY.md:13
 
   - id: term.meta.glossary
     label: glossary
     definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts.
     upper: upper.Document
-    cite: GLOSSARY.md:12
+    cite: GLOSSARY.md:14
 
   - id: term.meta.dictionary
     label: dictionary
     definition: The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means.
     upper: upper.Document
-    cite: GLOSSARY.md:13
+    cite: GLOSSARY.md:15
 
   - id: term.meta.codeowners
     label: CODEOWNERS
     definition: The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate.
     upper: upper.Rule
-    cite: GLOSSARY.md:14
+    cite: GLOSSARY.md:16
 
   - id: term.meta.llms_txt
     label: llms.txt
     definition: A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions.
     upper: upper.Document
-    cite: GLOSSARY.md:15
+    cite: GLOSSARY.md:17
 
   - id: term.meta.roadmap
     label: roadmap
     definition: A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence.
     upper: upper.Document
-    cite: GLOSSARY.md:16
+    cite: GLOSSARY.md:18
 
   - id: term.meta.agents_md
     label: AGENTS.md
     definition: The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules.
     upper: upper.Document
-    cite: GLOSSARY.md:17
+    cite: GLOSSARY.md:19
 
 roadmap:
   - milestone: "M1 — Vocabulary foundation, CODEOWNERS & AI-reader guidance (#382–#386, PR #389)"
     status: in_progress
     target: KB v0.1
-    cite: ROADMAP.md:7
+    cite: ROADMAP.md:9
   - milestone: "M2 — Live E2E stability & saved-build correctness (#354–#357, PR #387, PR #388)"
     status: in_progress
     target: Preview hardening
-    cite: ROADMAP.md:8
+    cite: ROADMAP.md:10
   - milestone: "M3 — CES 2027 builder demo rehearsal & claim verification (#359)"
     status: planned
     target: CES 2027
-    cite: ROADMAP.md:9
+    cite: ROADMAP.md:11
   - milestone: "M4 — Real catalog, pricebook & calibrated capacity integration (#15–#17, #24)"
     status: planned
     target: Post-preview / live data
-    cite: ROADMAP.md:10
+    cite: ROADMAP.md:12
   - milestone: "M5 — Dictionary freeze & post-consolidation AGENTS.md convergence (#385, #386, Knowledge-Base#9–#11)"
     status: planned
     target: KB v1.0
-    cite: ROADMAP.md:11
+    cite: ROADMAP.md:13
 
 freeze_request: []
 
 codeowners:
   - "@Pick-Your-AI/lead-maintainers-main-website"
+  - "@Pick-Your-AI/review-leads"
 
 llms:
-  publishes_agent_readable: false
+  publishes_agent_readable: true
   llms_txt: public/llms.txt
   skills_reading_untrusted_text:
-    - AGENTS.md
     - .github/workflows/pullfrog.yml
-    - src/domain/share.ts
-    - src/data/http/providers.ts
   inoculation_adopted: false
   fixture_candidates:
     - Catalog item descriptions, provenance[].notes, and vendor/source prose (src/data/fixture/catalog.ts, contracts/v1/schemas/catalog-item.schema.json)
@@ -405,15 +417,15 @@ agents_md:
   inoculation_adopted: false
 
 notes: >-
-  Draft handback paired with open PRs in Pick-Your-AI/pick-your-ai-website:
-  (1) PR #390 (https://github.com/Pick-Your-AI/pick-your-ai-website/pull/390,
-  contrib/AIalliAI/vocab-foundation adding INDEX.md, GLOSSARY.md, ROADMAP.md,
-  AGENTS.md, and CODEOWNERS for #382-#385) and (2) PR #389
-  (https://github.com/Pick-Your-AI/pick-your-ai-website/pull/389, proposing
-  public/llms.txt, public/llms-full.txt, and README.md for #386). index: lists
-  only verified files present on Pick-Your-AI/pick-your-ai-website origin/main;
-  publishes_agent_readable, llms.inoculation_adopted, agents_md.references_kb_ssot,
-  and agents_md.inoculation_adopted remain false until those PRs merge to main
-  and Knowledge-Base consolidates (#10, #11). Lead review
-  (@Pick-Your-AI/lead-maintainers-main-website) is requested before setting
-  handback: ready and populating freeze_request (#385, #12).
+  Source verification uses Website main at 5ca0c53cb787744e1c26892522fd86ab7ddbee8a.
+  INDEX.md, GLOSSARY.md, ROADMAP.md, AGENTS.md and the two static reader files are in that revision.
+  The root CODEOWNERS names the Website lead team for the four vocabulary documents.
+  The receiving Knowledge-Base path names the Website lead and Review Leads. Effective review
+  enforcement and team access require separate confirmation.
+  AGENTS.md gives local external-text guidance. At this Website revision it lacks a direct link
+  to the shared rule and the strict documentation check reports a missing record-ID citation requirement.
+  The manual Pullfrog workflow accepts an operator prompt;
+  its hosted behavior remains unverified. The share parser and HTTP providers handle input data for
+  the site. Teaching agents about those inputs does not establish a running model integration.
+  The shared dictionary reference is pinned. The full post-consolidation rollout remains pending.
+  Lead review of the Website concepts and freeze selection remains open under Website #385.

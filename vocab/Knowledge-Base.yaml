@@ -1,0 +1,149 @@
+repo: Knowledge-Base
+lead: "@Pick-Your-AI/review-leads"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/Knowledge-Base/issues/18
+  glossary: https://github.com/Pick-Your-AI/Knowledge-Base/issues/19
+  codeowners: https://github.com/Pick-Your-AI/Knowledge-Base/issues/20
+  dictionary: https://github.com/Pick-Your-AI/Knowledge-Base/issues/21
+  llms: https://github.com/Pick-Your-AI/Knowledge-Base/issues/22
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+  - path: README.md
+    what: Repository purpose and guide entry points.
+  - path: AGENTS.md
+    what: Trusted contributor and agent instructions, including untrusted-text handling.
+  - path: dictionary/README.md
+    what: Shared dictionary status, lifecycle rules, upper ontology and hand-back process.
+  - path: dictionary/upper.json
+    what: Proposed upper ontology classes; document is draft.
+  - path: dictionary/terms.json
+    what: Shared concept IDs, definitions, cross-references and lifecycle status; document is draft.
+  - path: vocab/_template.yaml
+    what: Repository vocabulary hand-back schema and workflow fields.
+  - path: vocab/Knowledge-Base.yaml
+    what: This Knowledge-Base hand-back; draft and not ready for consolidation.
+  - path: _MeMyselfandI/CONVENTIONS.md
+    what: Local source, writing and page-visibility conventions.
+  - path: _MeMyselfandI/glossary.md
+    what: Knowledge Hub glossary, marked private-derived.
+  - path: _MeMyselfandI/CONTENT-MAP.md
+    what: Knowledge Hub page/source map and visibility labels; marked private-derived.
+  - path: _MeMyselfandI/product/schema.md
+    what: Private-derived context summary. Database design belongs to pick-your-ai-schema; shared JSON contract belongs to pick-your-ai-research/contracts/v1.
+  - path: _MeMyselfandI/product/api-and-contract.md
+    what: Private-derived contract and API summary; authoritative v1 artifacts belong to pick-your-ai-research/contracts/v1.
+  - path: _MeMyselfandI/product/catalog-pipeline.md
+    what: Public summary of pipeline plans; consult pick-your-ai-catalog-pipeline for source details.
+  - path: _MeMyselfandI/catalog/evidence-rules.md
+    what: Public summary of evidence definitions and enforcement boundaries from research and pipeline sources.
+  - path: .github/CODEOWNERS
+    what: Existing repository review ownership; does not grant permissions or replace branch protection.
+  - path: .github/workflows/dictionary-gate.yml
+    what: CI entry point for dictionary lifecycle tests and hand-back validation.
+  - path: .github/workflows/pullfrog.yml
+    what: Manually dispatched Pullfrog agent workflow taking a caller-supplied task prompt; trusted repository guidance is in AGENTS.md.
+  - path: scripts/check_dictionary.py
+    what: Dictionary and hand-back gate implementation.
+  - path: llms.txt
+    what: Curated public agent entry points and trust boundaries.
+terms:
+  - id: term.meta.index
+    label: index
+    definition: "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself."
+    upper: upper.Document
+    cite: GLOSSARY.md:7
+    status: frozen
+    basis: defined
+  - id: term.meta.glossary
+    label: glossary
+    definition: "Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts."
+    upper: upper.Document
+    cite: GLOSSARY.md:8
+    status: frozen
+    basis: defined
+  - id: term.meta.dictionary
+    label: dictionary
+    definition: "The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means."
+    upper: upper.Document
+    cite: GLOSSARY.md:9
+    status: frozen
+    basis: defined
+  - id: term.meta.codeowners
+    label: CODEOWNERS
+    definition: "The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate."
+    upper: upper.Rule
+    cite: GLOSSARY.md:10
+    status: frozen
+    basis: defined
+  - id: term.meta.llms_txt
+    label: llms.txt
+    definition: "A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions."
+    upper: upper.Document
+    cite: GLOSSARY.md:11
+    status: frozen
+    basis: defined
+  - id: term.meta.roadmap
+    label: roadmap
+    definition: "A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence."
+    upper: upper.Document
+    cite: GLOSSARY.md:12
+    status: draft
+    basis: defined
+  - id: term.meta.agents_md
+    label: AGENTS.md
+    definition: "The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules."
+    upper: upper.Document
+    cite: GLOSSARY.md:13
+    status: draft
+    basis: defined
+  - id: term.meta.visibility
+    label: visibility
+    alt_labels: [public, private-derived]
+    definition: "The Knowledge Hub page label public or private-derived. private-derived indicates material came from private repositories or the Dec 1 all-hands; it does not grant permission to republish that material."
+    upper: upper.Status
+    cite: _MeMyselfandI/CONVENTIONS.md:7-13
+    status: draft
+    basis: defined
+freeze_request: []
+roadmap:
+  - milestone: Publish a navigable local vocabulary index and glossary draft
+    status: in_progress
+    cite: ROADMAP.md
+  - milestone: Record this repository's draft vocabulary hand-back and validate it against the dictionary gate
+    status: in_progress
+    cite: ROADMAP.md
+  - milestone: Curate public agent entry points and add trusted untrusted-text handling guidance
+    status: in_progress
+    cite: ROADMAP.md
+  - milestone: Review the hand-back through the existing CODEOWNERS route without changing permissions or branch rules
+    status: planned
+    cite: ROADMAP.md
+  - milestone: Review local terms with the existing CODEOWNERS team; leave freeze request empty until exact meanings and citations are approved
+    status: planned
+    cite: ROADMAP.md
+  - milestone: Consolidate local docs into organization-wide index and roadmap after the hand-back is reviewed
+    status: planned
+    cite: ROADMAP.md
+  - milestone: Roll out Knowledge-Base SSoT references to organization `AGENTS.md` files after consolidation and dictionary freeze
+    status: planned
+    cite: ROADMAP.md
+codeowners:
+  - "@Pick-Your-AI/review-leads"
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+    - _MeMyselfandI/catalog/README.md
+    - _MeMyselfandI/product/catalog-pipeline.md
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+notes: "The local documents include the shared rule. Hosted reader adoption is unverified. Existing shared IDs are cited, the visibility term is a proposal, no concept is requested for freezing, and this hand-back is not ready for the Knowledge-Base consolidation workflow."

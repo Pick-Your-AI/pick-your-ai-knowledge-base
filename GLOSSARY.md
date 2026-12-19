@@ -1,0 +1,18 @@
+# Knowledge-Base local glossary
+
+Draft confirmation of the repository's vocabulary for its local index, dictionary, hand-back and agent guidance. This is not a glossary for product contracts or catalog facts; those meanings belong to their source repositories. Existing dictionary concepts retain the exact IDs and lifecycle state in `dictionary/terms.json`. The `freeze_request` in the matching hand-back is intentionally empty.
+
+| Term | ID | Upper class | Definition used here | Status | Source |
+| --- | --- | --- | --- | --- | --- |
+| index | `term.meta.index` | `upper.Document` | A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself. | frozen | `dictionary/terms.json`; `INDEX.md` |
+| glossary | `term.meta.glossary` | `upper.Document` | Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts. | frozen | `dictionary/terms.json`; `GLOSSARY.md` |
+| dictionary | `term.meta.dictionary` | `upper.Document` | The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means. | frozen | `dictionary/terms.json`; `dictionary/README.md` |
+| CODEOWNERS | `term.meta.codeowners` | `upper.Rule` | The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate. | frozen | `dictionary/terms.json`; `.github/CODEOWNERS` |
+| llms.txt | `term.meta.llms_txt` | `upper.Document` | A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions. | frozen | `dictionary/terms.json`; `llms.txt` |
+| roadmap | `term.meta.roadmap` | `upper.Document` | A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence. | draft | `dictionary/terms.json`; `ROADMAP.md` |
+| AGENTS.md | `term.meta.agents_md` | `upper.Document` | The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules. | draft | `dictionary/terms.json`; `AGENTS.md` |
+| visibility | `term.meta.visibility` | `upper.Status` | The Knowledge Hub page label `public` or `private-derived`. `private-derived` indicates that material came from private repositories or the Dec 1 all-hands; the label does not grant permission to republish it. | draft, proposed | `_MeMyselfandI/CONVENTIONS.md:7-13` |
+
+The first seven IDs already exist in the shared dictionary; this hand-back does not request that any concept be frozen. `term.meta.visibility` is a new draft candidate for a distinct local convention. It is not a security clearance or publishing permission. Labels are not identifiers: use the `term.*` ID when a reference must be unambiguous.
+
+The frozen `CODEOWNERS` definition describes the intended review role; actual merge enforcement depends on GitHub repository access and branch protection. This proposal changes neither.

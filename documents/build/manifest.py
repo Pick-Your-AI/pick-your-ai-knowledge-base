@@ -52,3 +52,6 @@ add('operations',S,'docs/operations-and-reporting.md','sustainability-operations
 add('operations',R+'leaderboard','docs/DEPLOYMENT.md','leaderboard-deployment','Leaderboard deployment')
 add('operations',R+'leaderboard','docs/OPERATIONS_PLAN.md','leaderboard-operations-plan','Leaderboard release and operations plan')
 add('operations',R+'voice-builder','docs/DEPLOYMENT.md','voice-builder-deployment','Voice builder deployment')
+
+# Draft (proposal for the leads): AI stack layers, from pick-your-ai-research#581
+add('research-methods','Knowledge-Base','documents/build/sources/ai-stack-layers.md','ai-stack-layers','AI stack layers (L0–L16), draft')

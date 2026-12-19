@@ -1,0 +1,1417 @@
+repo: pick-your-ai-apple
+lead: "@Pick-Your-AI/lead-maintainers-apple-ios"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-apple/issues/471
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-apple/issues/472
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-apple/issues/473
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-apple/issues/474
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-apple/issues/475
+
+index:
+  # Repository scope, contributor vocabulary, and acceptance records.
+  - path: README.md
+    what: Apple/iOS repository purpose, application scope, and delivery references.
+  - path: AGENTS.md
+    what: Apple work-readiness labels, dependency rules, and delivery evidence stages.
+  - path: docs/REPOSITORY_SCOPE.md
+    what: Product and platform boundaries, tier scope, and frozen-v1 contract and evidence authorities.
+  - path: docs/decisions/issue-21-scope.md
+    what: Scope decision and core, conditional, and deferred Apple delivery slices.
+  - path: docs/decisions/issue-22-platform.md
+    what: Native platform, minimum OS, module boundaries, and SQLite storage decision.
+  - path: docs/decisions/issue-23-services.md
+    what: Canonical shared services, Apple consumer boundaries, and service placement decisions.
+  - path: docs/acceptance/issues.json
+    what: Dated delivery issue map with project fields and criterion dispositions.
+  - path: docs/acceptance/issue-33-draft-snapshot-boundary.md
+    what: Receiving evidence for the transition from an editable draft to a frozen-v1 build snapshot.
+  - path: docs/acceptance/issue-38-source-use-matrix.md
+    what: Operation-specific source rights, production promotion, and authority references.
+  - path: SUPPORT.md
+    what: Public support and evidence-correction intake boundaries.
+  - path: .github/ISSUE_TEMPLATE/apple-evidence-correction.yml
+    what: Public correction categories, source versions, claim evidence, and review requests.
+  - path: .github/ISSUE_TEMPLATE/apple-bug.yml
+    what: Apple bug report vocabulary for device, app version, and reproduction.
+
+  # Local copies of the canonical frozen-v1 wire schemas.
+  - path: Packages/PlannerTransfer/source-manifest.json
+    what: Upstream research revision, contract version, and SHA-256 pins for schemas and examples.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/common.schema.json
+    what: Shared wire identifiers, versions, temporal values, exact decimals, and money.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json
+    what: Catalog kinds, tiers, lifecycle and billing classes, per-kind specs, modalities, and hardware units.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-snapshot.schema.json
+    what: Catalog snapshot identity, revision, capture timestamp, and items.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/build.schema.json
+    what: Build identity, lifecycle, objectives, and revision locks.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/selection.schema.json
+    what: Selection identity, catalog kind and version pin, role, enabled state, and settings.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json
+    what: Ruleset revisions, expressions, operands, and rule metadata.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/dependency-graph.schema.json
+    what: Dependency graph edges, catalog kinds, relationships, and activation values.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/cost-estimate.schema.json
+    what: Estimate coverage, billing meters, methods, confidence, and item costs.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/resource-estimate.schema.json
+    what: Resource metrics, units, estimator identity, confidence, and source URI.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/quality-evaluation-run.schema.json
+    what: Recorded evaluation status, build and suite pins, and measured thresholds.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/deployment-manifest.schema.json
+    what: Manifest status, pinned build and deployment target, evidence references, and approvals.
+
+  # Swift client domain and presentation types.
+  - path: Packages/PlannerCore/README.md
+    what: Client boundary semantics for decimals, pricebooks, compatibility reports, and evidence.
+  - path: Packages/PlannerCore/Sources/PlannerCore/ContractDecimal.swift
+    what: Exact decimal-string representation, comparison, and addition.
+  - path: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift
+    what: Frozen-v1 pricebook, rate provenance, meter, price type, and verification status.
+  - path: Packages/PlannerCore/Sources/PlannerCore/CostCoverage.swift
+    what: Contract money, cost coverage, rate applicability, budget assessment, and typed unknown reasons.
+  - path: Packages/PlannerCore/Sources/PlannerCore/EvaluationReport.swift
+    what: Evaluation wire types, compatibility results, readiness, findings, severity, and evidence.
+  - path: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift
+    what: Evidence identity, original verification, inspection receipts, independent support, freshness, and presentation grade.
+  - path: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift
+    what: Source-use operations, rights dispositions, conditions, promotion receipts, and assessment.
+  - path: Packages/PlannerCore/Sources/PlannerCore/RuntimeConfiguration.swift
+    what: Client and response data environments, contract version, and runtime identity.
+  - path: Packages/PlannerCore/Sources/PlannerCore/AnalysisStore.swift
+    what: Async analysis state, result identity, and unavailable reasons.
+  - path: Packages/PlannerCore/Sources/PlannerCore/DependencyInvalidation.swift
+    what: Dependency participation, activation, and stale-result propagation.
+  - path: Packages/PlannerTransfer/README.md
+    what: Frozen-v1 decoding boundaries, transfer semantics, and local projections.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogItem.swift
+    what: Catalog item and catalog-kind discriminator used by Apple.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogSnapshot.swift
+    what: Immutable, versioned catalog envelope and ordered items.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/Ruleset.swift
+    what: Ruleset decoding and typed expressions and operands.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/DependencyGraph.swift
+    what: Typed directed dependency graph, relationship labels, and activation.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/BuildTransfer.swift
+    what: Frozen build snapshot, import preview and fork, and public export.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/BuildComparison.swift
+    what: Comparison of build identities, revisions, and selection or link changes.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/BuildConflictPreparation.swift
+    what: Private conflict pair, reviewed comparison, and candidate keep proposal.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/SharedBuildView.swift
+    what: Read-only shared build pin, availability, and revision notices.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/CostEstimateRecord.swift
+    what: Cost estimate record, item meters, coverage, method, and confidence.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/RecordedCostRateProvenance.swift
+    what: Local inspection of recorded cost-item rate references, pricebook identity, and provenance differences.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/ResourceEstimate.swift
+    what: External resource-estimate artifact, values, metrics, and source.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/QualityEvaluationRun.swift
+    what: Quality run status, comparators, measurements, suite selection, and evaluator version.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/HistoricalCostComparison.swift
+    what: Recorded cost comparison, coverage differences, and cautions.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/HistoricalQualityComparison.swift
+    what: Recorded quality comparison, measurement pairing, and cautions.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/HistoricalResourceComparison.swift
+    what: Recorded resource comparison, metric pairing, and cautions.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/DeploymentManifest.swift
+    what: Frozen deployment manifest, status, and pinned build and evidence identifiers.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/ProposedDeploymentPlan.swift
+    what: Local proposal binding a frozen manifest to the exact build and enabled deployment target.
+  - path: Packages/PlannerTransfer/Sources/PlannerTransfer/T6QualityGuidance.swift
+    what: Tier 6 guardrail and evaluation selections, reported records, cautions, and next steps.
+  - path: Packages/PlannerUI/Sources/PlannerUI/DraftLibraryModel.swift
+    what: Draft library, editing state, and storage interface used by the app.
+  - path: Packages/PlannerUI/EVIDENCE_RENDERING.md
+    what: Evidence grades, status and source actions, and accessible presentation wording.
+  - path: App/README.md
+    what: Native local-preview boundary and terminology for build, simulator launch, and delivery tooling.
+
+  # Local cache, storage schemas, and fixture data.
+  - path: Packages/PlannerCatalog/README.md
+    what: Synthetic-preview cache model, catalog and pricebook pins, activation, and currentness.
+  - path: Packages/PlannerCatalog/Sources/PlannerCatalog/CatalogCache.swift
+    what: Retained catalog and pricebook pair, artifact identity, digest pins, and manifest.
+  - path: Packages/PlannerCatalog/Sources/PlannerCatalog/RulesetCache.swift
+    what: Ruleset identity, digest pin, and cached ruleset state.
+  - path: Packages/PlannerCatalog/Sources/PlannerCatalog/OfflineReleaseStore.swift
+    what: Local selection of a retained catalog and pricebook pair with a ruleset.
+  - path: Packages/PlannerData/README.md
+    what: Transactional draft and immutable revision history semantics.
+  - path: Packages/PlannerData/Sources/PlannerData/DraftStore.swift
+    what: Draft API and SQLite schemas for drafts, revisions, and retired draft IDs.
+  - path: Packages/PlannerData/Sources/PlannerData/PendingBuildWriteStore.swift
+    what: Queue identity, generations and pending-write receipts, and SQLite schemas for queue sessions and writes.
+  - path: Packages/PlannerData/Tests/PlannerDataTests/Fixtures/migration-cases.json
+    what: Synthetic database migration cases, retired IDs, and draft versus snapshot dispositions.
+  - path: docs/validation/issue-31-fixture-inventory.md
+    what: Inventory and status of synthetic fixtures for the Apple catalog preview.
+  - path: tools/conformance/contract-lock.json
+    what: Pinned source and file identities for frozen contract inputs.
+  - path: Packages/PlannerConformance/Tests/PlannerConformanceTests/Fixtures/cross-client-v1.json
+    what: Pinned contract examples and synthetic counterexamples with expected cross-client dispositions.
+  - path: Packages/PlannerTransfer/Tests/PlannerTransferTests/Fixtures/catalog.json
+    what: Synthetic catalog examples with representative kinds and spec fields.
+  - path: Packages/PlannerTransfer/Tests/PlannerTransferTests/Fixtures/build.json
+    what: Synthetic build example with selections, links, and revision locks.
+
+  - path: Packages/PlannerTransfer/Tests/PlannerTransferTests/Fixtures/quality-evaluation-run.json
+    what: Synthetic quality run with measured metrics, comparators, thresholds, and optional notes.
+
+terms:
+  # Citations refer to Pick-Your-AI/pick-your-ai-apple at
+  # 67d8e0cf2cfc235f67dacc31ce18b446a5610ebf.
+  - id: term.apple.analysis_state
+    label: client analysis state
+    alt_labels: [AnalysisState, AnalysisUnavailableReason]
+    definition: >-
+      Current client state for one analysis identity, either unavailable with a reason, pending
+      with a request token, or current with a request token and result.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/AnalysisStore.swift:44-61
+
+  - id: term.apple.client_build_identity
+    label: Apple client build identity
+    alt_labels: [buildIdentity]
+    definition: >-
+      Nonblank identity describing the running client build in runtime diagnostics.
+    upper: upper.Identifier
+    cite: Packages/PlannerCore/Sources/PlannerCore/RuntimeConfiguration.swift:19-37
+    not_to_confuse_with:
+      - term.apple.build_snapshot
+
+  - id: term.apple.client_environment
+    label: Apple client environment
+    alt_labels: [ClientEnvironment]
+    definition: >-
+      Configured client mode of preview, staging or production.
+    upper: upper.Configuration
+    cite: Packages/PlannerCore/Sources/PlannerCore/RuntimeConfiguration.swift:3-11
+    not_to_confuse_with:
+      - term.apple.response_environment
+
+  - id: term.apple.evidence_correction
+    label: Apple evidence correction request
+    alt_labels: [Apple evidence correction]
+    definition: >-
+      Public issue requesting review of a claim, source, recorded price or evidence
+      presentation.
+    upper: upper.WorkItem
+    cite: .github/ISSUE_TEMPLATE/apple-evidence-correction.yml:1-3
+
+  - id: term.apple.offline_release
+    label: offline catalog release
+    alt_labels: [OfflineReleaseSelection, CachedOfflineRelease]
+    definition: >-
+      Retained synthetic catalog snapshot, pricebook and ruleset selected together for offline
+      use. This scope preserves the original artifact pins.
+    upper: upper.Document
+    cite: Packages/PlannerCatalog/Sources/PlannerCatalog/OfflineReleaseStore.swift:67-85
+    not_to_confuse_with:
+      - term.catalog.snapshot
+      - term.price.pricebook
+
+  - id: term.apple.proposed_deployment_plan
+    label: Apple proposed deployment plan
+    alt_labels: [ProposedDeploymentPlan]
+    definition: >-
+      Local pair of a proposed manifest and its exact retained build revision and enabled
+      target selection.
+    upper: upper.Document
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/ProposedDeploymentPlan.swift:8-31
+
+  - id: term.apple.response_environment
+    label: response data environment
+    alt_labels: [ResponseDataEnvironment]
+    definition: >-
+      Synthetic, staging or production data identity established by the receiving adapter and
+      checked against the configured client mode.
+    upper: upper.Scope
+    cite: Packages/PlannerCore/Sources/PlannerCore/RuntimeConfiguration.swift:7-11
+    not_to_confuse_with:
+      - term.apple.client_environment
+      - term.data.synthetic
+
+  - id: term.apple.source_promotion_receipt
+    label: Apple source promotion receipt
+    alt_labels: [SourcePromotionReceipt]
+    definition: >-
+      Separate approval bound to a request and exact rights row, carrying an acceptance,
+      rejection, pending review or revocation and a receipt reference.
+    upper: upper.Evidence
+    cite: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift:143-158
+    not_to_confuse_with:
+      - term.apple.source_rights_decision
+
+  - id: term.apple.source_rights_decision
+    label: Apple source-rights decision
+    alt_labels: [SourceRightsDecision]
+    definition: >-
+      A scoped source-use request and its rights row, disposition and recorded conditions.
+      Available dispositions are permitted, denied, unknown and revoked.
+    upper: upper.Rule
+    cite: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift:122-140
+    not_to_confuse_with:
+      - term.apple.source_promotion_receipt
+
+  - id: term.apple.source_use_assessment
+    label: Apple source-use assessment
+    alt_labels: [SourceUseAssessment]
+    definition: >-
+      Authorized, synthetic-only or denied result for an exact request. Authorization requires
+      a permitted decision, documented satisfaction of conditions and an accepted matching
+      promotion.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift:184-222
+
+  - id: term.apple.source_use_operation
+    label: Apple source-use operation
+    alt_labels: [SourceUseOperation]
+    definition: >-
+      One of four operations recognized by the Apple source-use gate, appleDisplay,
+      offlineCache, export or automatedRetrieval.
+    upper: upper.Rule
+    cite: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift:7-9
+
+  - id: term.apple.evaluation_suite_config
+    label: evaluation suite
+    alt_labels: [evaluation_suite]
+    definition: >-
+      Catalogued set of named metrics and optional datasets, declared in offline, online or
+      both modes, with an optional role in deployment gating.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:1386-1418
+    not_to_confuse_with:
+      - term.benchmark.suite
+
+  - id: term.apple.build_snapshot
+    label: build snapshot
+    alt_labels: [BuildSnapshot, build]
+    definition: >-
+      Immutable, validated wire configuration for an exact user build revision, carrying
+      selections and version locks.
+    upper: upper.Configuration
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/BuildTransfer.swift:3-19
+    not_to_confuse_with:
+      - term.build.build
+      - term.apple.client_build_identity
+      - term.build.local_draft
+      - term.catalog.snapshot
+
+  - id: term.build.comparison
+    label: build comparison
+    alt_labels: [BuildComparison]
+    definition: >-
+      Read-only, two-sided comparison of configuration differences tied to the original build
+      IDs and revisions.
+    upper: upper.Document
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/BuildComparison.swift:46-63
+    not_to_confuse_with:
+      - term.estimate.historical_comparison
+
+  - id: term.build.conflict_review
+    label: build conflict review
+    alt_labels: [BuildConflictSession]
+    definition: >-
+      Local review of a retained local and incoming build pair, with an explicit decision token
+      for preparation.
+    upper: upper.Activity
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/BuildConflictPreparation.swift:64-89
+
+  - id: term.build.local_draft
+    label: local build draft
+    alt_labels: [DraftRecord]
+    definition: >-
+      Editable local editor state with an ID, revision, title and payload. SQLite retains draft
+      history, including incomplete configurations.
+    upper: upper.Configuration
+    cite: Packages/PlannerData/Sources/PlannerData/DraftStore.swift:9-18
+    not_to_confuse_with:
+      - term.apple.build_snapshot
+
+  - id: term.build.revision
+    label: build revision
+    alt_labels: [revision, build_revision]
+    definition: >-
+      Positive integer identifying one revision of a build alongside its build ID.
+    upper: upper.Identifier
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/build.schema.json:8-14
+
+  - id: term.build.selection
+    label: build selection
+    alt_labels: [selection]
+    definition: >-
+      User's version-pinned catalog item choice within a build, carrying kind, role, enabled
+      state and settings.
+    upper: upper.Configuration
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/selection.schema.json:4-74
+    not_to_confuse_with:
+      - term.catalog.item
+      - term.apple.offline_release
+
+  - id: term.catalog.guardrail
+    label: guardrail
+    definition: >-
+      Catalogued policy specification declaring the operations it targets, configured policies
+      and how they are enforced.
+    upper: upper.Rule
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:1333-1383
+
+  - id: term.catalog.item
+    label: catalog item
+    alt_labels: [CatalogItem]
+    definition: >-
+      Immutable, schema-validated description of a catalog component, identified by ID and
+      version and carrying kind, tier and specification.
+    upper: upper.Document
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogItem.swift:37-55
+    not_to_confuse_with:
+      - term.build.selection
+
+  - id: term.catalog.item_spec
+    label: catalog item specification
+    alt_labels: [spec]
+    definition: >-
+      Object whose permitted fields and required values depend on the catalog item kind.
+    upper: upper.Document
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:84-86
+
+  - id: term.catalog.lifecycle
+    label: catalog lifecycle
+    alt_labels: [status]
+    definition: >-
+      Recorded catalog item lifecycle value of active, preview, deprecated or retired.
+    upper: upper.Status
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:66-74
+
+  - id: term.catalog.monitoring_stack
+    label: monitoring stack
+    alt_labels: [monitoring_stack]
+    definition: >-
+      Catalogued monitoring configuration declaring signals such as latency, errors and traces,
+      with optional retention, redaction and exporter settings.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:1456-1498
+
+  - id: term.catalog.snapshot
+    label: catalog snapshot
+    alt_labels: [CatalogSnapshot]
+    definition: >-
+      Immutable frozen-v1 collection of catalog items bound to a snapshot ID and capture time.
+    upper: upper.Document
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogSnapshot.swift:3-13
+    not_to_confuse_with:
+      - term.apple.build_snapshot
+
+  - id: term.component.kind
+    label: component kind
+    alt_labels: [CatalogKind, kind]
+    definition: >-
+      One of the 29 frozen-v1 identifiers that determines the catalog specification shape and
+      the selection's component kind.
+    upper: upper.Classification
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogItem.swift:5-35
+
+  - id: term.component.tier
+    label: component tier
+    alt_labels: [tier]
+    definition: >-
+      One of seven catalog groups T0 through T6. Apple delivery scope may defer optional T3–T5
+      selections while retaining core T6 requirements.
+    upper: upper.Classification
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:45-55
+
+  - id: term.compute.accelerator
+    label: accelerator
+    definition: >-
+      One physical compute device model (e.g. NVIDIA RTX 5090). Not a cloud instance.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:473-493
+
+  - id: term.compute.backend
+    label: compute backend
+    alt_labels: [backends]
+    definition: >-
+      The accelerator programming interface an engine targets, from a closed list (e.g. cuda,
+      rocm, metal, vulkan, cpu).
+    upper: upper.Classification
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:494-510
+
+  - id: term.compute.device_count
+    label: device count
+    alt_labels: [accelerator_count]
+    definition: >-
+      Number of accelerators present in a selection, whether or not they serve one model together.
+    unit: devices
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:566-569
+
+  - id: term.compute.region
+    label: geographic region
+    alt_labels: [region]
+    definition: >-
+      Optional geographic qualifier of a price rate. A compute profile or build objective can
+      also specify a region.
+    upper: upper.Scope
+    cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:54-65
+
+  - id: term.compute.sku
+    label: compute SKU
+    alt_labels: [compute_profile]
+    definition: >-
+      A rentable or buyable machine configuration: host plus accelerator model plus accelerator
+      count, in a region.
+    upper: upper.Offering
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:552-596
+
+  - id: term.context.policy
+    label: context policy
+    alt_labels: [context_policy]
+    definition: >-
+      Catalogued rule that constrains request token count and declares supported truncation
+      behavior.
+    upper: upper.Rule
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:408-425
+    not_to_confuse_with:
+      - term.context.window_tokens
+      - term.context.policy_max_tokens
+      - term.rule.activation_context
+
+  - id: term.context.policy_max_tokens
+    label: context policy limit
+    alt_labels: [max_allowed_tokens]
+    definition: >-
+      A ceiling on tokens per request imposed by the operator's own policy, independent of the
+      model's capability.
+    unit: tokens
+    upper: upper.Rule
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:412-415
+    not_to_confuse_with:
+      - term.context.window_tokens
+
+  - id: term.context.requested_tokens
+    label: requested tokens
+    alt_labels: [context.total_requested_tokens]
+    definition: >-
+      The total tokens a build plans to send and reserve for one request: prompt tokens plus
+      reserved output tokens.
+    unit: tokens
+    upper: upper.Configuration
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json:140-150
+
+  - id: term.context.reserved_output_tokens
+    label: reserved output tokens
+    alt_labels: [reserved_output_tokens]
+    definition: >-
+      Tokens a selection sets aside for the model's reply within one request.
+    unit: tokens
+    upper: upper.Configuration
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/selection.schema.json:188-191
+
+  - id: term.context.window_tokens
+    label: context window
+    alt_labels: [context_window_tokens]
+    definition: >-
+      The maximum number of tokens (prompt plus generated output) a model release accepts in a
+      single request, as published by the model provider.
+    unit: tokens
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:320-323
+
+  - id: term.contract.decimal
+    label: contract decimal
+    alt_labels: [ContractDecimal]
+    definition: >-
+      Nonnegative base-10 number encoded as a string with up to twelve fractional digits,
+      preserving its original spelling.
+    upper: upper.Measurement
+    cite: Packages/PlannerCore/Sources/PlannerCore/ContractDecimal.swift:1-24
+
+  - id: term.contract.schema_version
+    label: contract schema version
+    alt_labels: [schema_version, contractVersion, frozen v1]
+    definition: >-
+      Version string identifying the wire contract consumed by the Apple client. Its frozen v1
+      contract value is 1.0.0.
+    upper: upper.Identifier
+    cite: Packages/PlannerCore/Sources/PlannerCore/RuntimeConfiguration.swift:19-39
+
+  - id: term.cost.budget_assessment
+    label: budget assessment
+    alt_labels: [BudgetAssessment, BudgetUnknownReason]
+    definition: >-
+      Client comparison result of satisfied, exceeded or unknown with a reason. Requires a
+      complete current 30-day estimate for the exact build revision in the budget currency.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/CostCoverage.swift:38-47
+
+  - id: term.cost.coverage
+    label: cost coverage
+    alt_labels: [CostCoverage, CostEstimateCoverage]
+    definition: >-
+      Completeness status of cost estimates, with values complete, partial and unknown. A
+      partial subtotal cannot establish a budget result.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/CostCoverage.swift:38
+
+  - id: term.cost.estimate
+    label: cost estimate
+    alt_labels: [CostEstimateRecord]
+    definition: >-
+      Recorded estimate of spend for an exact build revision, currency and period, carrying
+      line items, reported coverage and unpriced selections.
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CostEstimateRecord.swift:63-94
+    not_to_confuse_with:
+      - term.price.rate
+      - term.estimate.resource
+
+  - id: term.cost.estimate_confidence
+    label: cost estimate confidence
+    alt_labels: [CostEstimateConfidence]
+    definition: >-
+      Reported high, medium or low confidence of a cost estimate line.
+    upper: upper.Status
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CostEstimateRecord.swift:32-34
+    not_to_confuse_with:
+      - term.estimate.resource_confidence
+      - term.evidence.verification_status
+
+  - id: term.cost.estimate_method
+    label: cost estimate method
+    alt_labels: [CostEstimateMethod]
+    definition: >-
+      Recorded basis of a cost line, with values measured, workload_projection, vendor_quote
+      and manual_override.
+    upper: upper.Classification
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CostEstimateRecord.swift:25-30
+
+  - id: term.cost.monthly_budget
+    label: monthly budget
+    alt_labels: [monthly_budget_amount]
+    definition: >-
+      The user's spend cap per calendar month, in a stated currency.
+    unit: currency/month
+    upper: upper.Configuration
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/build.schema.json:48-54
+
+  - id: term.cost.monthly_total
+    label: estimated monthly cost
+    alt_labels: [cost.monthly_total_amount]
+    definition: >-
+      Estimated total spend per month for a build from the pricebook, in a stated currency.
+    unit: currency/month
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json:144-151
+
+  - id: term.cost.policy
+    label: cost policy
+    alt_labels: [cost_policy]
+    definition: >-
+      Build selection settings that carry budget and hard-cap configuration.
+    upper: upper.Rule
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/selection.schema.json:734-754
+    not_to_confuse_with:
+      - term.cost.budget_assessment
+
+  - id: term.cost.summary
+    label: client cost summary
+    alt_labels: [CostSummary]
+    definition: >-
+      Client projection of a canonical estimate with build identity and revision, period,
+      optional total, coverage, omissions and recorded rate applicability.
+    upper: upper.Measurement
+    cite: Packages/PlannerCore/Sources/PlannerCore/CostCoverage.swift:49-62
+    not_to_confuse_with:
+      - term.cost.estimate
+
+  - id: term.data.knowledge_base
+    label: retrieval knowledge base
+    alt_labels: [knowledge_base]
+    definition: >-
+      Catalogued retrieval collection referencing one or more data source components.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:755-792
+    not_to_confuse_with:
+      - term.data.source_component
+
+  - id: term.data.source_component
+    label: data source component
+    alt_labels: [data_source]
+    definition: >-
+      Catalogued source of data used by a build or knowledge base.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:703-716
+    not_to_confuse_with:
+      - term.evidence.source
+      - term.rights.source_identity
+      - term.data.knowledge_base
+
+  - id: term.data.synthetic
+    label: synthetic fixture
+    alt_labels: [syntheticFixture]
+    definition: >-
+      Material identity restricted to synthetic preview or testing. The gate classifies it as
+      synthetic-only and it cannot count as product evidence.
+    upper: upper.Status
+    cite: docs/REPOSITORY_SCOPE.md:13
+
+  - id: term.data.training_dataset
+    label: training dataset
+    alt_labels: [training_dataset]
+    definition: >-
+      Selectable catalog specification for training data that points to data sources and
+      declares a data classification.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:1239-1279
+
+  - id: term.deployment.hosting_platform
+    label: hosting platform
+    alt_labels: [hosting_platform]
+    definition: >-
+      Hosting option such as cloud, managed API or on-premises, with supported regions and
+      accelerators where specified.
+    upper: upper.Offering
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:432-467
+    not_to_confuse_with:
+      - term.provider.model_publisher
+      - term.deployment.target
+
+  - id: term.deployment.manifest
+    label: deployment manifest
+    alt_labels: [DeploymentManifest]
+    definition: >-
+      Immutable frozen-v1 declaration with reported approval, evidence, status and deployment
+      references.
+    upper: upper.Document
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/DeploymentManifest.swift:3-19
+
+  - id: term.deployment.mode
+    label: deployment mode
+    alt_labels: [deployment_mode]
+    definition: >-
+      Frozen-v1 classification of how a build runs, with the values api, managed, self_hosted
+      and hybrid.
+    upper: upper.Classification
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:216-238
+    not_to_confuse_with:
+      - term.model.access_mode
+      - term.deployment.target
+
+  - id: term.deployment.target
+    label: deployment target
+    alt_labels: [deployment_target]
+    definition: >-
+      The component kind selected to identify the intended deployment destination in a build.
+    upper: upper.Configuration
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:1424-1453
+    not_to_confuse_with:
+      - term.deployment.mode
+
+  - id: term.embedding.dimensions
+    label: embedding dimensions
+    alt_labels: [embedding_dimensions]
+    definition: >-
+      Length of the vector an embedding model outputs; must equal the vector index dimension.
+    unit: dimensions
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:803-806
+
+  - id: term.embedding.model
+    label: embedding model
+    alt_labels: [embedding_model]
+    definition: >-
+      Catalog component that turns input into a vector of a declared length.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:794-810
+
+  - id: term.embedding.similarity_metric
+    label: similarity metric
+    alt_labels: [similarity_metrics]
+    definition: >-
+      Function comparing vectors, from a closed list (cosine, dot, l2). 'Metric' here never means
+      an evaluation score.
+    upper: upper.Classification
+    # Frozen Apple wire spelling: euclidean is the L2 metric; this hand-back does not change serialized values.
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:811-823
+
+  - id: term.engine.inference_engine
+    label: inference engine
+    alt_labels: [inference_engine]
+    definition: >-
+      Software that loads an artifact and serves generation (e.g. llama.cpp, vLLM, MLX).
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogItem.swift:12-15
+
+  - id: term.estimate.historical_comparison
+    label: historical analysis comparison
+    alt_labels: [HistoricalCostComparison, HistoricalQualityComparison, HistoricalResourceComparison]
+    definition: >-
+      Side-by-side comparison of recorded analyses bound to their respective builds, preserving
+      original values and cautions about comparability and currentness.
+    upper: upper.Document
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/HistoricalCostComparison.swift:74-81
+    not_to_confuse_with:
+      - term.build.comparison
+
+  - id: term.estimate.inference_throughput
+    label: estimated inference throughput
+    alt_labels: [inference.estimated_tokens_per_second]
+    definition: >-
+      Estimated token rate for inference under the supplied assumptions.
+    unit: tokens_per_second
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/resource-estimate.schema.json:27-47
+
+  - id: term.estimate.resource
+    label: resource estimate
+    alt_labels: [ResourceEstimate]
+    definition: >-
+      External, immutable estimate of capacity, throughput, power or training compute,
+      retaining units, assumptions and selections.
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/ResourceEstimate.swift:3-19
+
+  - id: term.estimate.resource_confidence
+    label: resource estimate confidence
+    alt_labels: [confidence]
+    definition: >-
+      Reported resource metric confidence of verified, calibrated, estimated or unverified.
+    upper: upper.Status
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/resource-estimate.schema.json:57-65
+    not_to_confuse_with:
+      - term.cost.estimate_confidence
+      - term.evidence.verification_status
+
+  - id: term.estimate.training_gpu_hours
+    label: estimated training GPU hours
+    alt_labels: [training.estimated_gpu_hours]
+    definition: >-
+      Estimated GPU time consumed by training under the supplied assumptions.
+    unit: gpu_hour
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/resource-estimate.schema.json:27-47
+
+  - id: term.eval.evaluator_version
+    label: quality evaluator version
+    alt_labels: [evaluator_version]
+    definition: >-
+      Version string recorded for the evaluator that produced a quality run.
+    upper: upper.Identifier
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/QualityEvaluationRun.swift:39-48
+
+  - id: term.eval.quality_measurement
+    label: quality measurement
+    alt_labels: [QualityMeasurement]
+    definition: >-
+      One recorded metric value and optional unit with a comparator, threshold and reported
+      pass flag.
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/QualityEvaluationRun.swift:9-26
+
+  - id: term.eval.quality_run
+    label: quality evaluation run
+    alt_labels: [QualityEvaluationRun]
+    definition: >-
+      Recorded assessment of a build revision against an evaluation suite, with status,
+      measurements and an evaluator version.
+    upper: upper.Activity
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/QualityEvaluationRun.swift:28-55
+
+  - id: term.eval.quality_status
+    label: quality evaluation status
+    alt_labels: [QualityEvaluationStatus]
+    definition: >-
+      Reported outcome for one quality run, with values passed, failed and incomplete.
+    upper: upper.Status
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/QualityEvaluationRun.swift:3-6
+    not_to_confuse_with:
+      - term.rule.outcome
+
+  - id: term.evidence.change_event
+    label: evidence change event
+    alt_labels: [EvidenceChangeEvent]
+    definition: >-
+      A newer release, newer snapshot, correction or retraction that changes the review needs
+      of retained evidence.
+    upper: upper.Activity
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:118-123
+
+  - id: term.evidence.display_grade
+    label: evidence display grade
+    alt_labels: [EvidenceDisplayGrade]
+    definition: >-
+      Apple presentation grade based on source availability, the original verification status
+      and accepted independent support. Values include independentlyVerified, sourceChecked,
+      userSupplied, estimated, unverified and unavailable.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:147-163
+    not_to_confuse_with:
+      - term.evidence.verification_status
+
+  - id: term.evidence.independent_support
+    label: accepted independent support
+    alt_labels: [AcceptedIndependentSupport]
+    definition: >-
+      An independent corroboration or reproduction evidence reference paired with the receiving
+      review's acceptance reference.
+    upper: upper.Evidence
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:68-85
+
+  - id: term.evidence.presentation
+    label: evidence presentation
+    alt_labels: [EvidencePresentation]
+    definition: >-
+      Display projection retaining precise claim identity, source state, recorded status,
+      accepted independent support, freshness and review requirement.
+    upper: upper.Document
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:128-135
+
+  - id: term.evidence.provenance
+    label: price provenance
+    alt_labels: [PriceProvenance]
+    definition: >-
+      A rate's source URI, check timestamp, recorded verification status and optional notes.
+    upper: upper.Evidence
+    cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:100-109
+
+  - id: term.apple.claim_inspection_receipt
+    label: source inspection receipt
+    alt_labels: [SourceInspectionReceipt]
+    definition: >-
+      Record that the cited claim text was read, including the source reference, inspection
+      reference and retrieval method.
+    upper: upper.Evidence
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:44-65
+    not_to_confuse_with:
+      - term.evidence.receipt
+
+  - id: term.evidence.retained_identity
+    label: retained evidence identity
+    alt_labels: [RetainedEvidenceIdentity]
+    definition: >-
+      Exact tuple of component ID, component version and catalog snapshot ID used to retain the
+      historical identity through updates and corrections.
+    upper: upper.Identifier
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:18-37
+
+  - id: term.evidence.review_requirement
+    label: evidence review requirement
+    alt_labels: [EvidenceReviewRequirement]
+    definition: >-
+      Presentation state requiring no action, a newer-version notice, review of selected
+      evidence or an evidence recheck.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:118-126
+
+  - id: term.evidence.source
+    label: evidence source
+    alt_labels: [sourceReference, source_uri]
+    definition: >-
+      A cited artifact or locator supporting a claim. Source references may be stored as URLs or
+      structured records; the locator alone does not establish verification or rights.
+    upper: upper.Evidence
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:44-49
+    not_to_confuse_with:
+      - term.data.source_component
+      - term.rights.source_identity
+
+  - id: term.evidence.verification_status
+    label: recorded verification status
+    alt_labels: [OriginalVerificationStatus, PriceVerification]
+    definition: >-
+      Source-reported status of verified, user_supplied, estimated or unverified, retained for
+      presentation and rate provenance.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:3-8
+    not_to_confuse_with:
+      - term.evidence.display_grade
+      - term.cost.estimate_confidence
+      - term.estimate.resource_confidence
+
+  - id: term.memory.agent_store
+    label: agent memory store
+    alt_labels: [memory_store]
+    definition: >-
+      Catalogued software component for retaining agent state or memory.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogItem.swift:22-25
+    not_to_confuse_with:
+      - term.memory.system_ram_gb
+      - term.memory.device_vram_gb
+
+  - id: term.memory.device_vram_gb
+    label: device VRAM
+    alt_labels: [vram_gb]
+    definition: >-
+      Dedicated memory on one accelerator device.
+    unit: GB (10^9 bytes)
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:490-493
+    not_to_confuse_with:
+      - term.memory.weights_min_vram_gb
+      - term.memory.required_vram_gb
+      - term.memory.peak_per_device_vram_gb
+      - term.memory.system_ram_gb
+
+  - id: term.memory.peak_per_device_vram_gb
+    label: estimated peak per-device VRAM
+    alt_labels: [inference.estimated_peak_per_device_vram_gb]
+    definition: >-
+      Estimated peak VRAM required on one accelerator under the reported inference
+      configuration.
+    unit: GB
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/resource-estimate.schema.json:27-47
+    not_to_confuse_with:
+      - term.memory.required_vram_gb
+      - term.memory.device_vram_gb
+
+  - id: term.memory.required_vram_gb
+    label: estimated required VRAM
+    alt_labels: [inference.estimated_required_vram_gb]
+    definition: >-
+      Estimated accelerator memory to serve an artifact: weights plus KV cache plus engine
+      overhead, under stated settings.
+    unit: GB
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/resource-estimate.schema.json:27-47
+    not_to_confuse_with:
+      - term.memory.peak_per_device_vram_gb
+      - term.memory.weights_min_vram_gb
+      - term.memory.device_vram_gb
+
+  - id: term.memory.system_ram_gb
+    label: system RAM
+    alt_labels: [ram_gb]
+    definition: >-
+      Host main memory not on an accelerator.
+    unit: GB
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:574-577
+    not_to_confuse_with:
+      - term.memory.device_vram_gb
+      - term.memory.agent_store
+
+  - id: term.memory.total_selected_vram_gb
+    label: total selected VRAM
+    alt_labels: [compute.total_selected_vram_gb]
+    definition: >-
+      Sum of device VRAM across all accelerators in a selection. Usable as one pool only with
+      tensor/pipeline parallelism.
+    unit: GB
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json:140-150
+
+  - id: term.memory.weights_min_vram_gb
+    label: minimum weights VRAM
+    alt_labels: [min_weights_vram_gb]
+    definition: >-
+      Minimum VRAM specified for holding a model's weights alone.
+    unit: GB
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:389-392
+    not_to_confuse_with:
+      - term.memory.required_vram_gb
+      - term.memory.device_vram_gb
+
+  - id: term.model.access_mode
+    label: model access mode
+    alt_labels: [access_modes]
+    definition: >-
+      Supported way to access one model, via a provider API or as weights.
+    upper: upper.Classification
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:337-348
+    not_to_confuse_with:
+      - term.deployment.mode
+
+  - id: term.model.artifact
+    label: model artifact
+    alt_labels: [downloadable model weights]
+    definition: >-
+      A concrete downloadable file set of a release in one format and precision (e.g. Qwen3-32B
+      Q4_K_M GGUF). Size and VRAM need are properties of the artifact, not the release.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:337-371
+
+  - id: term.model.fine_tuned
+    label: fine-tuned model
+    alt_labels: [fine_tuned_model]
+    definition: >-
+      Catalog component describing a model derived from a base model by fine-tuning.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:1281-1293
+
+  - id: term.model.format
+    label: model format
+    alt_labels: [model_formats]
+    definition: >-
+      The serialization of an artifact's weights, from a closed list (e.g. gguf, safetensors, mlx,
+      onnx).
+    upper: upper.Classification
+    # The Apple wire values api_only and other classify entries; they are not additional weight serialization formats.
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:357-372
+
+  - id: term.model.max_output_tokens
+    label: max output tokens
+    alt_labels: [max_output_tokens]
+    definition: >-
+      The largest number of tokens a model release will generate in one response, as published by
+      the provider.
+    unit: tokens
+    upper: upper.Measurement
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:324-327
+
+  - id: term.model.release
+    label: model release
+    alt_labels: [model]
+    definition: >-
+      One specific published model within a family, with fixed parameter count and context window
+      (e.g. Qwen3-32B). Capabilities such as context window belong here.
+    upper: upper.Artifact
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:272-327
+    not_to_confuse_with:
+      - term.model.artifact
+      - term.embedding.model
+
+  - id: term.precision.weight
+    label: weight precision
+    alt_labels: [supported_precisions]
+    definition: >-
+      The numeric type used to store weights, named by scheme (e.g. fp16, bf16, int8, q4_k_m).
+      '4-bit' alone is ambiguous and must resolve to a named scheme.
+    upper: upper.Classification
+    # Apple int4 is a precision bucket; a concrete quantization scheme such as q4_k_m is more specific.
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:373-388
+
+  - id: term.price.billing_class
+    label: billing class
+    alt_labels: [billing_class]
+    definition: >-
+      Catalog classification of how offering charges are handled, with values free, included,
+      metered and unknown.
+    upper: upper.Classification
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:75-83
+
+  - id: term.price.meter
+    label: billing meter
+    alt_labels: [PriceMeter, CostEstimateMeter]
+    definition: >-
+      Closed billing basis shared by rates and cost records, such as per million input tokens,
+      per GPU hour or a one-time charge.
+    upper: upper.Measurement
+    cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:3-9
+
+  - id: term.price.money
+    label: money amount
+    alt_labels: [ContractMoney, CostEstimateMoney]
+    definition: >-
+      Exact decimal amount paired with a three-letter uppercase ASCII currency code.
+    upper: upper.Measurement
+    cite: Packages/PlannerCore/Sources/PlannerCore/CostCoverage.swift:1-15
+
+  - id: term.price.price_type
+    label: price type
+    alt_labels: [PriceType]
+    definition: >-
+      Classifies the recorded rate as list, contract or estimate.
+    upper: upper.Classification
+    cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:10
+    not_to_confuse_with:
+      - term.evidence.verification_status
+      - term.cost.estimate
+
+  - id: term.price.pricebook
+    label: pricebook
+    alt_labels: [Pricebook]
+    definition: >-
+      Frozen-v1 record with ID, revision, capture time and rates.
+    upper: upper.Document
+    cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:124-132
+    not_to_confuse_with:
+      - term.price.rate
+      - term.cost.estimate
+
+  - id: term.price.rate
+    label: price rate
+    alt_labels: [PriceRate]
+    definition: >-
+      Recorded unit price for a versioned catalog item and billing meter, with optional
+      geographic scope or end date and source provenance.
+    upper: upper.Offering
+    cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:54-65
+
+  - id: term.price.rate_applicability
+    label: rate applicability
+    alt_labels: [RateApplicability]
+    definition: >-
+      Upstream determination of whether rates for an estimate are current, expired or unknown.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/CostCoverage.swift:38-52
+
+  - id: term.price.recorded_rate_provenance
+    label: recorded rate provenance comparison
+    alt_labels: [RecordedCostRateProvenance]
+    definition: >-
+      Read-only comparison of a retained estimate's rate references with the supplied build and
+      pricebook, reporting matching candidates, differences and limitations.
+    upper: upper.Evidence
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/RecordedCostRateProvenance.swift:66-79
+
+  - id: term.price.validity_window
+    label: rate validity window
+    alt_labels: [valid_from, valid_until]
+    definition: >-
+      Recorded timestamps delimiting applicability of a rate, with required start and optional
+      end.
+    upper: upper.Scope
+    cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:61-62
+
+  - id: term.provider.model_publisher
+    label: model provider
+    alt_labels: [model_provider]
+    definition: >-
+      Organization or service identified by provider_ref for a model, with provider features
+      such as an API base URL or fine-tuning support.
+    upper: upper.Agent
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:240-250
+    not_to_confuse_with:
+      - term.deployment.hosting_platform
+      - term.evidence.source
+
+  - id: term.report.compatibility
+    label: compatibility report
+    alt_labels: [EvaluationReport]
+    definition: >-
+      Report of compatibility findings, their summary, a result, and deployment readiness for
+      an identified build, catalog snapshot, ruleset and dependency graph.
+    upper: upper.Document
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvaluationReport.swift:139-153
+
+  - id: term.report.compatibility_result
+    label: compatibility result
+    alt_labels: [EvaluationResult]
+    definition: >-
+      Report-level result of valid, invalid or indeterminate.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvaluationReport.swift:6-12
+    not_to_confuse_with:
+      - term.rule.outcome
+      - term.report.deployment_readiness
+
+  - id: term.report.deployment_readiness
+    label: deployment readiness
+    alt_labels: [EvaluationReadiness]
+    definition: >-
+      Reported deployment readiness of ready, blocked or needs_review.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvaluationReport.swift:6-12
+    not_to_confuse_with:
+      - term.report.compatibility_result
+
+  - id: term.rights.conditions_review
+    label: source-use conditions review
+    alt_labels: [SourceUseConditions]
+    definition: >-
+      Recorded conditions state of satisfied with a receipt, unsatisfied or unknown for an
+      exact source-use request.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift:123-128
+
+  - id: term.rights.source_identity
+    label: source-use identity
+    alt_labels: [sourceID]
+    definition: >-
+      Stable source identifier in an exact source-use request bound to specific material and
+      artifact provenance.
+    upper: upper.Identifier
+    cite: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift:27-41
+    not_to_confuse_with:
+      - term.evidence.source
+      - term.data.source_component
+
+  - id: term.rights.terms_check
+    label: rights terms check
+    alt_labels: [termsCheckedDate, termsReference]
+    definition: >-
+      Dated reference to the source terms consulted for a rights row, retained alongside the
+      row identity.
+    upper: upper.Evidence
+    cite: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift:76-96
+
+  - id: term.rule.activation_context
+    label: dependency activation context
+    alt_labels: [Context]
+    definition: >-
+      Before or after selection state, deployment mode and production flag supplied for a
+      dependency-graph check.
+    upper: upper.Configuration
+    cite: Packages/PlannerCore/Sources/PlannerCore/DependencyInvalidation.swift:55-68
+    not_to_confuse_with:
+      - term.context.policy
+      - term.context.window_tokens
+
+  - id: term.rule.compatibility_rule
+    label: compatibility rule
+    alt_labels: [rule]
+    definition: >-
+      Versioned ruleset entry with a condition for applicability, an assertion and explicit
+      handling for unknown outcomes.
+    upper: upper.Rule
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json:18-48
+
+  - id: term.rule.dependency_edge
+    label: dependency edge
+    definition: >-
+      Declared relationship from a dependent kind to the kind it depends on, with a condition
+      controlling participation.
+    upper: upper.Rule
+    cite: Packages/PlannerCore/Sources/PlannerCore/DependencyInvalidation.swift:71-83
+
+  - id: term.rule.dependency_invalidation
+    label: dependency invalidation
+    alt_labels: [DependencyInvalidation]
+    definition: >-
+      Computes participating edges and affected selection IDs for an explicitly supplied
+      configuration change, so consumers can mark dependent results stale.
+    upper: upper.Activity
+    cite: Packages/PlannerCore/Sources/PlannerCore/DependencyInvalidation.swift:138-165
+
+  - id: term.rule.evaluation_evidence
+    label: rule finding evidence
+    alt_labels: [EvaluationEvidence]
+    definition: >-
+      Structured finding detail carrying the evaluated path, observed and expected values, and
+      an optional source version.
+    upper: upper.Evidence
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvaluationReport.swift:227-236
+    not_to_confuse_with:
+      - term.evidence.presentation
+      - term.evidence.source
+
+  - id: term.rule.finding
+    label: evaluation finding
+    alt_labels: [EvaluationFinding]
+    definition: >-
+      One rule result in a compatibility report with outcome, severity, diagnostic code,
+      affected selections and supporting evidence.
+    upper: upper.Evidence
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvaluationReport.swift:188-205
+
+  - id: term.rule.on_unknown
+    label: on-unknown policy
+    alt_labels: [on_unknown]
+    definition: >-
+      Rule instruction to block, review or defer when an assertion cannot be determined.
+    upper: upper.Rule
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json:37-47
+
+  - id: term.rule.outcome
+    label: rule outcome
+    alt_labels: [EvaluationOutcome]
+    definition: >-
+      One finding's reported outcome of pass, fail, unknown or skipped.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvaluationReport.swift:11
+    not_to_confuse_with:
+      - term.report.compatibility_result
+      - term.rule.severity
+
+  - id: term.rule.ruleset
+    label: ruleset
+    alt_labels: [Ruleset]
+    definition: >-
+      Immutable frozen-v1 container of ordered compatibility rules with its own ID and version.
+    upper: upper.Document
+    cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Ruleset.swift:3-18
+
+  - id: term.rule.ruleset_pin
+    label: ruleset pin
+    alt_labels: [RulesetPin]
+    definition: >-
+      Exact cached ruleset identity and digest used to reopen a particular retained artifact.
+    upper: upper.Scope
+    cite: Packages/PlannerCatalog/Sources/PlannerCatalog/RulesetCache.swift:48-65
+
+  - id: term.rule.severity
+    label: rule severity
+    alt_labels: [EvaluationSeverity]
+    definition: >-
+      One finding's separate impact classification of error, warning or info.
+    upper: upper.Status
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvaluationReport.swift:12
+    not_to_confuse_with:
+      - term.rule.outcome
+
+  - id: term.status.unknown
+    label: unknown
+    definition: >-
+      Explicit state when there is insufficient basis for an applicable determination.
+      Consumers preserve it instead of treating it as success or a zero price.
+    upper: upper.Status
+    cite: docs/REPOSITORY_SCOPE.md:13
+
+  - id: term.time.checked_at
+    label: source check time
+    alt_labels: [checked_at]
+    definition: >-
+      Recorded timestamp when the cited price source was checked.
+    upper: upper.Scope
+    cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:100-109
+    not_to_confuse_with:
+      - term.time.evidence_capture_date
+
+  - id: term.time.evidence_capture_date
+    label: evidence capture date
+    alt_labels: [EvidenceCaptureDate]
+    definition: >-
+      Gregorian date in YYYY-MM-DD bounding an unversioned current-state claim to a retained
+      capture.
+    upper: upper.Scope
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:94-116
+    not_to_confuse_with:
+      - term.time.checked_at
+
+  - id: term.time.temporal_scope
+    label: evidence freshness scope
+    alt_labels: [EvidenceFreshness]
+    definition: >-
+      Evidence bound to a retained version or to a current-state capture date.
+    upper: upper.Scope
+    cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:111-117
+
+freeze_request: []
+
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-apple-ios"
+  - "@Pick-Your-AI/review-leads"
+
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - AGENTS.md
+    - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+    - GitHub issue and pull request bodies and comments, including correction and public-basis text from .github/ISSUE_TEMPLATE/apple-evidence-correction.yml
+    - Catalog item provenance notes and optional description fields in synthetic copies of Packages/PlannerTransfer/Tests/PlannerTransferTests/Fixtures/catalog.json
+    - Imported build names and objectives in Packages/PlannerTransfer/Tests/PlannerTransferTests/Fixtures/build.json
+    - Retained evaluation notes in Packages/PlannerTransfer/Tests/PlannerTransferTests/Fixtures/quality-evaluation-run.json
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+# Draft cross-repository terminology proposal: https://github.com/Pick-Your-AI/Knowledge-Base/issues/62
+notes: >-
+  Index and glossary sources are pinned to Apple main
+  67d8e0cf2cfc235f67dacc31ce18b446a5610ebf. Apple leads still need to
+  confirm the local Index, Glossary, and Roadmap and select any freeze
+  requests. The existing Apple CODEOWNERS rule covers .brand-check.yml.
+  The planned root llms.txt will curate public Apple scope and contract
+  docs, link the canonical frozen-v1 contract and the Knowledge-Base
+  dictionary after publication, and identify synthetic examples. Apple
+  agent instructions and hosted Pullfrog still need adoption and
+  fixture-based verification of the shared untrusted-data guidance.

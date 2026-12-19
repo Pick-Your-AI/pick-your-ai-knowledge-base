@@ -316,6 +316,42 @@ class HandbackAlignmentTests(unittest.TestCase):
         (self.root / "vocab/example.yaml").write_text("repo: [unclosed\n", encoding="utf-8")
         self.assertEqual(self.codes(self.run_check()), [("error", "handback_unreadable")])
 
+    def test_malformed_or_traversal_local_docs_paths_rejected_without_api_call(self):
+        for bad_path in ("../secret.md", "/INDEX.md", "docs//GLOSSARY.md", "docs/GLOSSARY.md?ref=x", "docs\\GLOSSARY.md"):
+            with self.subTest(bad_path=bad_path):
+                self.vocab(stage="ready", docs={**DOCS, "glossary": bad_path})
+                findings = self.run_check()
+                self.assertEqual(self.codes(findings), [("error", "handback_doc_missing")])
+                self.assertIn("not a clean repo-relative path", findings[0].detail)
+                self.assertFalse(any("secret.md" in c or "ref=x" in c or "//" in c for c in self.calls))
+
+    def test_tick_checklist_row_ignores_html_comments_and_handles_uppercase_x(self):
+        # Commented-out unticked row + live unticked row: ticks ONLY the live row, preserves comment verbatim.
+        body = "<!--\n- [ ] `example`: archived\n-->\n- [ ] `example`: lead @x\n- [ ] `other`: lead @y\n"
+        status, updated, count = align.tick_checklist_row(body, "example")
+        self.assertEqual((status, count), ("ticked", 1))
+        self.assertIn("<!--\n- [ ] `example`: archived\n-->", updated)
+        self.assertIn("\n- [x] `example`: lead @x\n", updated)
+
+        # Commented-out unticked row + live already-ticked row (lowercase or uppercase X): never edits comment.
+        for mark in ("x", "X"):
+            already = f"<!--\n- [ ] `example`: archived\n-->\n- [{mark}] `example`: lead @x\n"
+            st, out, cnt = align.tick_checklist_row(already, "example")
+            self.assertEqual((st, cnt), ("already_ticked", 1))
+            self.assertEqual(out, already)
+
+        # Two live rows -> duplicate, body unchanged.
+        dup = "- [ ] `example`: one\n- [x] `example`: two\n"
+        st_dup, out_dup, cnt_dup = align.tick_checklist_row(dup, "example")
+        self.assertEqual((st_dup, cnt_dup), ("duplicate", 2))
+        self.assertEqual(out_dup, dup)
+
+        # Only commented-out row -> missing.
+        only_comment = "<!--\n- [ ] `example`: archived\n-->\n- [ ] `other`: lead @y\n"
+        st_miss, out_miss, cnt_miss = align.tick_checklist_row(only_comment, "example")
+        self.assertEqual((st_miss, cnt_miss), ("missing", 0))
+        self.assertEqual(out_miss, only_comment)
+
 
 if __name__ == "__main__":
     unittest.main()

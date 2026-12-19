@@ -115,6 +115,44 @@ def checklist_rows(body):
     return Counter(m.group(1) for m in re.finditer(r"(?m)^- \[[ xX]\] `([^`]+)`", text))
 
 
+def is_repo_relative_path(val):
+    """True when `val` is a clean repo-relative POSIX path with no traversal or URL fragments."""
+    if not isinstance(val, str):
+        return False
+    s = val.strip()
+    if not s or "://" in s or "\\" in s or s.startswith("/"):
+        return False
+    if re.match(r"^[A-Za-z]:", s):
+        return False
+    if any(ch in s for ch in ("?", "#", "\x00", "\r", "\n")):
+        return False
+    return not any(part in ("", ".", "..") for part in s.split("/"))
+
+
+def tick_checklist_row(body, key):
+    """Tick the single live checklist row for `key` outside HTML comments.
+
+    Returns `(status, updated_body, count)` where status is one of:
+    `ticked`, `already_ticked`, `missing`, or `duplicate`.
+    """
+    text = body or ""
+    spans = [(m.start(), m.end()) for m in COMMENT.finditer(text)]
+    row_re = re.compile(rf"(?m)^- \[([ xX])\] `{re.escape(key)}`")
+    matches = [
+        m for m in row_re.finditer(text)
+        if not any(start <= m.start() < end for start, end in spans)
+    ]
+    if len(matches) > 1:
+        return "duplicate", text, len(matches)
+    if not matches:
+        return "missing", text, 0
+    m = matches[0]
+    if m.group(1) in ("x", "X"):
+        return "already_ticked", text, 1
+    updated = text[:m.start()] + f"- [x] `{key}`" + text[m.end():]
+    return "ticked", updated, 1
+
+
 def checklist_issues(root):
     data = json.loads((root / "dictionary" / "epics.json").read_text(encoding="utf-8"))
     issues = [data["tracker"], *data.get("epics", [])]
@@ -227,6 +265,11 @@ class Checker:
             self.notes.append(f"NOTE {where}: resolved by ID {repo_id} to {full_name}")
         severity = "error" if stage == "ready" else "warning"
         for k, path in declared:
+            if not is_repo_relative_path(path):
+                self.add(severity, "handback_doc_missing", where,
+                         f"local_docs.{k} = {path!r} is not a clean repo-relative path "
+                         f"(handback: {stage or 'unset'})")
+                continue
             quoted = urllib.parse.quote(path)
             ref = urllib.parse.quote(branch, safe="")
             status, item = self.gh.get(f"/repositories/{repo_id}/contents/{quoted}?ref={ref}")
@@ -276,7 +319,7 @@ def vocab_files(root, names=None, changed_from=None):
                             f"{changed_from}...HEAD", "--", "vocab/*.yaml"], capture_output=True, text=True)
         if r.returncode != 0:
             raise SystemExit(f"git diff against {changed_from} failed: {r.stderr.strip()}")
-        names = r.stdout.split()
+        names = [line.strip() for line in r.stdout.splitlines() if line.strip()]
     if names is None:
         candidates = sorted((root / "vocab").glob("*.yaml"))
     else:
@@ -339,7 +382,7 @@ def main(argv=None):
         files = vocab_files(ROOT, a.files or None, a.changed_from)
         changed = None
         if a.blocking_from:
-            changed = {str(p.relative_to(ROOT)) for p in vocab_files(ROOT, changed_from=a.blocking_from)}
+            changed = {p.relative_to(ROOT).as_posix() for p in vocab_files(ROOT, changed_from=a.blocking_from)}
     except SystemExit as e:
         print(f"ERROR {e}", file=sys.stderr)
         return 2

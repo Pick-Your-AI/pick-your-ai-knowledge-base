@@ -1,0 +1,498 @@
+# Draft hand-back paired with Applications PR #200. See notes for the source revision.
+repo: pick-your-ai-applications
+lead: '@Pick-Your-AI/lead-maintainers-ai-applications'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/183
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/184
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/185
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/186
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/187
+
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+
+index:
+  - path: schemas/application.schema.json
+    what: 'Application research record 0.1.0: record_id, entity_type, identity, classification, entities, sources,
+      claims, rights decisions, relationships, publication'
+  - path: schemas/claim.schema.json
+    what: 'Standalone claim shape: fact_type, value_status, source_status, verification_status, evidence_grade,
+      temporal_scope'
+  - path: schemas/source.schema.json
+    what: 'Standalone source shape: authority (primary/independent/secondary), state'
+  - path: schemas/observation.schema.json
+    what: Proposed observation sidecar including outcome, status and scope
+  - path: schemas/application-identity.schema.json
+    what: 'Identity decisions: distinct_products / merged / split, normalized_name'
+  - path: schemas/pricing.schema.json
+    what: 'Dated offering pricing observation: amount_status, billing_period, meter, tax_treatment'
+  - path: schemas/pricing-record.schema.json
+    what: Standalone pricing observation record envelope
+  - path: schemas/product-profile.schema.json
+    what: 'Product comparison field values (proposal 0.1.0): platform, distribution, entitlement, enterprise, privacy,
+      support, BYOK enums'
+  - path: schemas/coverage-ledger.schema.json
+    what: Coverage counter envelope with semantic membership validation
+  - path: schemas/application-export.schema.json
+    what: Proposed eligible application projection 0.1.0 (export shape)
+  - path: taxonomy/taxonomy.json
+    what: 'Proposed research scope (status: proposed_research_scope): 8 groups, 48 categories (APP-C01-APP-C48),
+      subcategories, 15 facets, exclusions, boundary cases'
+  - path: taxonomy/README.md
+    what: How groups, categories, subcategories and facets are used
+  - path: docs/TAXONOMY_AND_COVERAGE.md
+    what: Taxonomy and coverage method
+  - path: docs/COVERAGE.md
+    what: Coverage from actual record membership
+  - path: coverage/ledger.json
+    what: Per-category research status and counts of recorded evidence
+  - path: coverage/README.md
+    what: Coverage ledger reading rules
+  - path: docs/APPLICATION_CONTRACT.md
+    what: 'Application research contract, proposal 0.1.0: entity namespaces (app:, family:, release:, offering:,
+      feature:, integration:, model:, vendor:), claim semantics, dates, pricing, source use, publication'
+  - path: contracts/applications/v0/README.md
+    what: Application export contract, proposal 0.1.0
+  - path: docs/CONSUMER_CONTRACT.md
+    what: Proposed application consumer contract
+  - path: docs/ADMISSION_POLICY.md
+    what: Admission and publication gates for source checks, review, verification, eligibility and publication
+  - path: docs/SCOPE.md
+    what: 'Application scope: what counts as an application product'
+  - path: docs/RESEARCH_METHOD.md
+    what: Application research method and evidence criteria
+  - path: docs/RESEARCH_WORKFLOW.md
+    what: Research steps from discovery through consumer handoff and maintenance
+  - path: docs/DISCOVERY_PLAYBOOK.md
+    what: Discovery, deduplication and candidate handling
+  - path: docs/REVIEW_POLICY.md
+    what: Reviewer duties and conflicts of interest
+  - path: docs/HANDOFFS.md
+    what: Handoff process and receiving receipts
+  - path: docs/OWNERSHIP_HANDOFFS.md
+    what: Boundaries between Applications and other research or consumer owners
+  - path: docs/WEBSITE_HANDOFF.md
+    what: Requirements for the website receiving handoff
+  - path: docs/ORGANIZATION_ALIGNMENT.md
+    what: Organization and research alignment, ownership and existing handoffs
+  - path: docs/VALIDATION_HARDENING.md
+    what: Research-integrity validation hardening
+  - path: docs/PROVISIONING.md
+    what: Resumable GitHub bootstrap (dry-run first)
+  - path: AGENTS.md
+    what: Contributor and agent instructions
+  - path: CONTRIBUTING.md
+    what: Contributor branch, review and decision routing
+  - path: README.md
+    what: Repository scope, status and validation commands
+  - path: THIRD_PARTY_RIGHTS.md
+    what: Boundaries on the use and redistribution of third-party materials
+  - path: SECURITY.md
+    what: Security reporting instructions
+  - path: SUPPORT.md
+    what: Support and decision routing
+  - path: data/applications/
+    what: Application intake records in JSON
+  - path: data/pricing/
+    what: Standalone pricing observation records
+  - path: research/foundations/
+    what: 'Decision records: application identity, scope, pricing, claim attribution, provenance, trust evidence,
+      product field guide'
+  - path: research/candidates/
+    what: Candidate sightings and discovery dispositions
+  - path: research/notes/
+    what: Application research notes
+  - path: research/pilot/
+    what: Pilot acceptance and validation material
+  - path: planning/BACKLOG.md
+    what: Authored delivery plan with program, epic and work-package IDs
+  - path: planning/LIVE_BACKLOG.md
+    what: Mapping from authored work packages to live issues
+  - path: planning/project-config.json
+    what: Planning fields including Status, Priority, Readiness, Workstream, Work Type, Research Confidence and
+      Dependency Status
+  - path: planning/handoffs.json
+    what: Consumer handoffs and receipt fields
+  - path: planning/consumer-requirements.json
+    what: Consumer requirements for Applications deliverables
+  - path: planning/backlog.json
+    what: Machine-readable research backlog
+  - path: planning/foundation-backlog.json
+    what: Machine-readable foundation backlog
+  - path: planning/issue-bodies/
+    what: Authored GitHub issue bodies
+  - path: evidence/
+    what: Validation receipt and source/taxonomy inspection manifests
+  - path: templates/
+    what: Conflict record, discovery log, research note, trust assessment templates
+  - path: .github/ISSUE_TEMPLATE/
+    what: Correction and research issue forms
+  - path: .github/pull_request_template.md
+    what: Pull request checklist
+  - path: scripts/validate_applications.py
+    what: Application research validation and record integrity checks
+  - path: scripts/validate_planning.py
+    what: Planning and coverage validation
+  - path: scripts/validate_application_export.py
+    what: Application export contract validation
+  - path: scripts/coverage_membership.py
+    what: Membership for rollups in the coverage ledger
+  - path: scripts/coverage_dates.py
+    what: Date handling for coverage records
+  - path: scripts/application_export_json.py
+    what: JSON parsing for the application export contract
+  - path: scripts/render_backlog.py
+    what: Render the authored backlog
+  - path: scripts/provision_github.py
+    what: Provision GitHub planning records
+  - path: tests/
+    what: Regression checks for contracts, planning and coverage
+  - path: tests/fixtures/
+    what: Synthetic fixtures marked synthetic and using reserved example hosts
+  - path: .github/workflows/validate.yml
+    what: 'CI: application validation, planning/coverage validation, unit tests'
+  - path: .github/CODEOWNERS
+    what: 'Review gate for this repo (see #185)'
+
+terms:
+  - id: term.application.product
+    label: application product
+    alt_labels:
+      - 'app:'
+    definition: Durable consumer or enterprise software product with a recognizable workflow across versions and
+      plans.
+    upper: upper.Artifact
+    cite: GLOSSARY.md:17
+    not_to_confuse_with:
+      - term.model.release
+      - term.application.feature
+  - id: term.application.family
+    label: product family
+    alt_labels:
+      - 'family:'
+    definition: Grouping of related products marketed together. Each product keeps its own identity.
+    upper: upper.Artifact
+    cite: GLOSSARY.md:18
+    not_to_confuse_with:
+      - term.model.family
+  - id: term.application.release
+    label: application release
+    alt_labels:
+      - 'release:'
+    definition: A specific, explicitly pinned version of an application.
+    upper: upper.Artifact
+    cite: GLOSSARY.md:19
+    not_to_confuse_with:
+      - term.model.release
+  - id: term.application.offering
+    label: application offering
+    alt_labels:
+      - 'offering:'
+    definition: A separately purchasable or available plan, distribution or regional offering of a product.
+    upper: upper.Offering
+    cite: GLOSSARY.md:20
+  - id: term.application.feature
+    label: application feature
+    alt_labels:
+      - 'feature:'
+    definition: A capability within a product. Establishing independent product identity requires a separate scope
+      decision.
+    upper: upper.Artifact
+    cite: GLOSSARY.md:21
+    not_to_confuse_with:
+      - term.application.product
+  - id: term.application.integration
+    label: integration
+    alt_labels:
+      - 'integration:'
+    definition: A linked adapter or interoperability entity owned by the relevant research stream.
+    upper: upper.Artifact
+    cite: GLOSSARY.md:22
+    not_to_confuse_with:
+      - term.application.fact_type
+      - term.application.relation
+  - id: term.application.model_link
+    label: model link
+    alt_labels:
+      - 'model:'
+    definition: Informational link from an application to underlying model research. Compatibility requires separate
+      evidence.
+    upper: upper.Artifact
+    cite: GLOSSARY.md:23
+    not_to_confuse_with:
+      - term.model.family
+      - term.model.release
+      - term.model.artifact
+  - id: term.application.vendor
+    label: vendor
+    alt_labels:
+      - 'vendor:'
+    definition: Publisher or responsible business identity for the application.
+    upper: upper.Agent
+    cite: GLOSSARY.md:24
+  - id: term.application.entity_type
+    label: entity_type
+    definition: Discriminator over the eight application entity classes.
+    upper: upper.Classification
+    cite: GLOSSARY.md:25
+  - id: term.application.record_id
+    label: record_id
+    alt_labels:
+      - product_id
+    definition: Namespaced prefix:slug identifier. Retired IDs remain reserved and aliases stay on the canonical
+      identity.
+    upper: upper.Identifier
+    cite: GLOSSARY.md:26
+  - id: term.application.identity_decision
+    label: identity decision
+    definition: Reviewed identity outcome with one of three values (distinct_products, merged, split).
+    upper: upper.Activity
+    cite: GLOSSARY.md:27
+  - id: term.application.claim
+    label: claim
+    definition: One scoped assertion with a subject, field path, value status, scope, sources, dates, evidence grade,
+      review and limitations.
+    upper: upper.Claim
+    cite: GLOSSARY.md:36
+  - id: term.application.fact_type
+    label: fact_type
+    definition: Claim topic from the contract enum (identity, classification, capability, availability, pricing,
+      privacy, security, compliance, accessibility, terms, support, integration, performance, lifecycle).
+    upper: upper.Classification
+    cite: GLOSSARY.md:37
+  - id: term.application.value_status
+    label: value_status
+    definition: Claim value state (known, unknown, not_disclosed, not_applicable, disputed, unsupported). Every
+      non-known state carries JSON null. The unsupported state requires explicit negative evidence.
+    upper: upper.Status
+    cite: GLOSSARY.md:38
+    not_to_confuse_with:
+      - term.application.source_status
+      - term.application.verification_status
+  - id: term.application.source_status
+    label: source_status
+    definition: Source check state (unchecked, checked). The checked state records that a researcher inspected eligible
+      primary evidence on the stated date.
+    upper: upper.Status
+    cite: GLOSSARY.md:39
+    not_to_confuse_with:
+      - term.application.verification_status
+      - term.application.review
+  - id: term.application.verification_status
+    label: verification_status
+    definition: Independent verification state (unverified, verified). The verified state requires an independent
+      verifier and either a pinned reproducible-test protocol and receipt or a cited independent second source.
+    upper: upper.Status
+    cite: docs/APPLICATION_CONTRACT.md:39
+    not_to_confuse_with:
+      - term.application.source_status
+      - term.application.review
+  - id: term.application.evidence_grade
+    label: evidence_grade
+    definition: Classification of the claim evidence (primary_documentation, vendor_claim, independent_measurement,
+      estimate).
+    upper: upper.Evidence
+    cite: GLOSSARY.md:41
+    not_to_confuse_with:
+      - term.application.evidence_state
+  - id: term.application.evidence_state
+    label: evidence_state
+    definition: Lifecycle of the claim evidence (active, recheck_required, withdrawn, superseded).
+    upper: upper.Status
+    cite: GLOSSARY.md:42
+    not_to_confuse_with:
+      - term.application.evidence_grade
+  - id: term.application.review
+    label: review
+    definition: Review with a state of pending, approved or rejected. Approval requires a named reviewer distinct
+      from the researcher, a date and a receipt.
+    upper: upper.Activity
+    cite: GLOSSARY.md:43
+  - id: term.application.source
+    label: source
+    definition: Public HTTP(S) evidence locator with a publisher, access date, authority (primary, independent,
+      secondary) and state (active, withdrawn, superseded, unavailable). Reuse depends on its rights decision.
+    upper: upper.Evidence
+    cite: GLOSSARY.md:44
+    not_to_confuse_with:
+      - term.application.rights_decision
+  - id: term.application.observation
+    label: observation
+    definition: Dated record of a source check with an outcome (checked, failed_access) and a state (active, disputed,
+      superseded, withdrawn).
+    upper: upper.Evidence
+    cite: GLOSSARY.md:45
+  - id: term.application.rights_decision
+    label: rights decision
+    definition: Source-use decision for exact field paths and intended uses (display, cache, export, api, commercial).
+      Records allowed, denied, unknown or unclear, with reviewer, receipt, conditions and expiry.
+    upper: upper.Rule
+    cite: GLOSSARY.md:46
+    not_to_confuse_with:
+      - term.rights.decision
+  - id: term.application.publication_state
+    label: publication state
+    definition: Manually advanced state (notes, proposed, eligible, published). The published state requires a release
+      receipt and a consumer acceptance receipt.
+    upper: upper.Status
+    cite: GLOSSARY.md:47
+    not_to_confuse_with:
+      - term.publication.state
+  - id: term.application.temporal_scope
+    label: temporal_scope
+    definition: Time qualifier for a claim. The current_state qualifier carries as_of, and version_pinned requires
+      an exact version. The contract sets no automatic TTL.
+    upper: upper.Scope
+    cite: docs/APPLICATION_CONTRACT.md:43
+  - id: term.application.lifecycle
+    label: lifecycle
+    definition: Product lifecycle state (unknown, active, preview, waitlist, deprecated, discontinued, acquired).
+    upper: upper.Status
+    cite: GLOSSARY.md:49
+    not_to_confuse_with:
+      - term.application.publication_state
+  - id: term.application.relation
+    label: relation
+    definition: Entity link of a specified type (renamed_from, replaces, replaced_by, fork_of, member_of, sold_by,
+      integrates_with, uses_model, discontinued_successor).
+    upper: upper.Classification
+    cite: GLOSSARY.md:50
+  - id: term.application.category
+    label: category
+    definition: One of 48 user-workflow categories (APP-C01 through APP-C48) in eight proposed research groups.
+      Membership permits one primary category and secondary categories.
+    upper: upper.Classification
+    cite: GLOSSARY.md:56
+  - id: term.application.subcategory
+    label: subcategory
+    definition: Research territory under a category. Claims about product coverage require evidence.
+    upper: upper.Classification
+    cite: GLOSSARY.md:57
+  - id: term.application.facet
+    label: facet
+    definition: One of 15 cross-cutting attributes, scoped to an evidenced offering or claim. Examples include audience,
+      product form, modality, geography and enterprise controls.
+    upper: upper.Classification
+    cite: GLOSSARY.md:58
+  - id: term.application.pricing_observation
+    label: pricing observation
+    definition: Dated price for one exact application offering under the local pricing schema. Amount is a decimal
+      string when known. The unknown, contact_sales and custom amount states carry null.
+    upper: upper.Offering
+    cite: GLOSSARY.md:59
+  - id: term.application.product_profile
+    label: product profile
+    definition: Structured claim-value shapes for platform, install, runtime, entitlements, enterprise, privacy,
+      support and BYOK in proposal 0.1.0.
+    upper: upper.Document
+    cite: GLOSSARY.md:60
+  - id: term.application.client_platform
+    label: client platform
+    definition: Operating system or client (windows, macos, linux, ios, ipados, android, chromeos, web_browser,
+      other).
+    upper: upper.Scope
+    cite: GLOSSARY.md:61
+  - id: term.application.architecture
+    label: architecture
+    definition: CPU architecture in the product profile (x86_64, arm64, other).
+    upper: upper.Classification
+    cite: GLOSSARY.md:62
+  - id: term.application.coverage
+    label: coverage
+    definition: Recorded research coverage per category in the coverage ledger. A zero count means zero recorded.
+    upper: upper.Status
+    cite: GLOSSARY.md:63
+  - id: term.application.candidate_sighting
+    label: candidate sighting
+    definition: Discovery lead with a disposition and reason in the candidate directory. Admission to intake requires
+      a separate record.
+    upper: upper.Evidence
+    cite: GLOSSARY.md:64
+  - id: term.application.synthetic
+    label: synthetic
+    definition: Test fixture flag. Only fixtures under tests/fixtures/ can set synthetic to true.
+    upper: upper.Status
+    cite: GLOSSARY.md:65
+  - id: term.application.handoff_receipt
+    label: handoff receipt
+    alt_labels:
+      - handoff
+      - receipt
+    definition: Per-consumer acceptance entry in planning/handoffs.json. The handoff stays pending until acceptance
+      is recorded.
+    upper: upper.Document
+    cite: GLOSSARY.md:66
+
+roadmap:
+  - milestone: Establish the backlog, Project and program link
+    status: done
+    cite: ROADMAP.md:29
+  - milestone: Publish the local Index, Glossary, Roadmap and agent entry point with CODEOWNERS review
+    status: in_progress
+    cite: ROADMAP.md:30
+  - milestone: Submit the ready Knowledge-Base vocabulary hand-back
+    status: planned
+    cite: ROADMAP.md:31
+  - milestone: Lead decision on which core dictionary terms to freeze
+    status: planned
+    cite: ROADMAP.md:32
+  - milestone: Governance, scope and review foundations (APP-F01)
+    status: planned
+    cite: ROADMAP.md:33
+  - milestone: Identity and application data contracts (APP-F02)
+    status: planned
+    cite: ROADMAP.md:34
+  - milestone: Source rights, commercial terms and trust evidence (APP-F03)
+    status: planned
+    cite: ROADMAP.md:35
+  - milestone: Coverage, discovery and maintenance (APP-F04)
+    status: planned
+    cite: ROADMAP.md:36
+  - milestone: Comparison, evaluation and user suitability (APP-F05)
+    status: planned
+    cite: ROADMAP.md:37
+  - milestone: Consumer contracts and publication handoff (APP-F06)
+    status: planned
+    cite: ROADMAP.md:38
+  - milestone: Category research across the eight domain epics (APP-D01–APP-D08)
+    status: planned
+    cite: ROADMAP.md:39
+  - milestone: Reference the consolidated Knowledge-Base in root AGENTS.md and adopt the shared inoculation rule
+    status: planned
+    cite: ROADMAP.md:40
+
+# Freeze candidates are recorded in notes pending the Applications lead decision.
+freeze_request: []
+codeowners:
+  - '@Pick-Your-AI/lead-maintainers-ai-applications'
+  - '@Pick-Your-AI/review-leads'
+
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+    - data/applications/immaculate-sdk-agent-builder.json
+    - research/candidates/immaculate-sdk-agent-builder-app-c09.json
+    - research/candidates/immaculate-sdk-agent-builder-app-c14.json
+    - research/notes/immaculate-sdk-agent-builder.md
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+# Draft cross-repository terminology proposal: https://github.com/Pick-Your-AI/Knowledge-Base/issues/62
+notes: 'Source proposal is Applications PR #200 at a6444d98f021fd5be23b477dd3c36242e7e9da20. Review the local documents
+  at https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/200. The glossary proposes these freeze candidates
+  for lead review: term.application.product, term.application.family, term.application.release, term.application.offering,
+  term.application.feature, term.application.integration, term.application.model_link, term.application.vendor,
+  term.application.claim, term.application.value_status, term.application.source_status, term.application.verification_status,
+  term.application.evidence_grade, term.application.rights_decision and term.application.publication_state. The
+  draft llms.txt carries the shared untrusted-text guidance for record, pricing, candidate, note and vendor material.
+  Workflow adoption, adversarial fixtures and the post-consolidation AGENTS.md update remain pending.'

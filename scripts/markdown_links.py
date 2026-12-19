@@ -1078,6 +1078,28 @@ def _check_script_reference(
     )
 
 
+def _iter_prose_chunks(
+    stripped_prose: list[tuple[int, str]],
+    def_lines: set[int],
+) -> list[list[tuple[int, str]]]:
+    """Group non-definition, non-blank prose lines into contiguous line chunks."""
+    chunks: list[list[tuple[int, str]]] = []
+    cur_chunk: list[tuple[int, str]] = []
+    for lineno, line in stripped_prose:
+        if lineno in def_lines or not line.strip():
+            if cur_chunk:
+                chunks.append(cur_chunk)
+                cur_chunk = []
+            continue
+        if cur_chunk and lineno != cur_chunk[-1][0] + 1:
+            chunks.append(cur_chunk)
+            cur_chunk = []
+        cur_chunk.append((lineno, line))
+    if cur_chunk:
+        chunks.append(cur_chunk)
+    return chunks
+
+
 def validate_file(
     *,
     root: Path,
@@ -1113,20 +1135,7 @@ def validate_file(
 
     inline_spans_by_line: dict[int, list[tuple[int, int]]] = defaultdict(list)
     # Scan inline links per contiguous non-blank prose chunk so hard-wrapped links are checked.
-    chunks: list[list[tuple[int, str]]] = []
-    cur_chunk: list[tuple[int, str]] = []
-    for lineno, line in stripped_prose:
-        if lineno in def_lines or not line.strip():
-            if cur_chunk:
-                chunks.append(cur_chunk)
-                cur_chunk = []
-            continue
-        if cur_chunk and lineno != cur_chunk[-1][0] + 1:
-            chunks.append(cur_chunk)
-            cur_chunk = []
-        cur_chunk.append((lineno, line))
-    if cur_chunk:
-        chunks.append(cur_chunk)
+    chunks = _iter_prose_chunks(stripped_prose, def_lines)
 
     for chunk in chunks:
         line_ranges: list[tuple[int, int, int]] = []
@@ -1228,10 +1237,14 @@ def select_pilot_files(root: Path, tree: RepoTree) -> list[str]:
             # Confirm an actual non-code link resolves into prompts/.
             prose, _ = iter_prose_and_code(content)
             stripped = strip_inline_code_spans(prose)
-            defs, _ = extract_reference_definitions(stripped)
+            defs, def_lines = extract_reference_definitions(stripped)
             candidates: list[str] = [dest for dest, _ in defs.values()]
-            for _, line in stripped:
-                candidates.extend(d for _, _, d, _, _ in _iter_inline_links(line))
+            for chunk in _iter_prose_chunks(stripped, def_lines):
+                chunk_text = "\n".join(line for _, line in chunk)
+                candidates.extend(d for _, _, d, _, _ in _iter_inline_links(chunk_text))
+            for lineno, line in stripped:
+                if lineno in def_lines:
+                    continue
                 candidates.extend(
                     (m.group(1) if m.group(1) is not None else m.group(2)) or ""
                     for m in A_HREF_RE.finditer(line)

@@ -268,6 +268,23 @@ class MarkdownLinksTests(unittest.TestCase):
             self.assertEqual(report.exit_code, 0, markdown_links.format_report(report))
             self.assertEqual(report.verified_count, 1)
 
+    def test_default_scope_selects_multiline_link_into_prompts(self):
+        (self.root / "docs").mkdir(exist_ok=True)
+        (self.root / "docs/extra-guide.md").write_text(
+            "# Extra Guide\n\n"
+            "See [the\n"
+            "triage prompt](../prompts/triage.md) and [broken\n"
+            "prompt](../prompts/missing.md).\n",
+            encoding="utf-8",
+        )
+        report = markdown_links.validate_markdown_links(self.root)
+        self.assertIn("docs/extra-guide.md", report.checked_files)
+        self.assertEqual(report.exit_code, 1)
+        self.assertEqual(
+            [(f.file, f.line, f.target, f.rule) for f in report.broken],
+            [("docs/extra-guide.md", 4, "../prompts/missing.md", "missing_target")],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

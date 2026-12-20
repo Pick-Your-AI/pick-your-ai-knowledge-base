@@ -123,6 +123,30 @@ class DictionaryLifecycleTests(unittest.TestCase):
             self.assertIn('deprecation may only set status and deprecated_by', self.run_gate(1))
             self.write_concepts(filename, original)
 
+    def test_replacement_cannot_point_back_to_a_concept_it_replaced(self):
+        for filename, original in self.documents.items():
+            with self.subTest(filename=filename):
+                concepts = copy.deepcopy(original)
+                # The old concept already points at the frozen one.
+                concepts[1].update(status='deprecated', deprecated_by=concepts[2]['id'])
+                self.write_concepts(filename, concepts)
+                self.assertIn('deprecated_by cycle', self.run_gate(1))
+            self.write_concepts(filename, original)
+
+    def test_draft_cannot_retire_to_itself(self):
+        upper = self.documents['upper.json']
+        upper[0].update(status='deprecated', deprecated_by=upper[0]['id'])
+        self.write_concepts('upper.json', upper)
+        self.assertIn('deprecated_by cycle: upper.Draft -> upper.Draft', self.run_gate(1))
+
+    def test_deprecation_rejects_cross_file_cycles(self):
+        upper, terms = self.documents['upper.json'], self.documents['terms.json']
+        upper[0].update(status='deprecated', deprecated_by=terms[0]['id'])
+        terms[0].update(status='deprecated', deprecated_by=upper[0]['id'])
+        self.write_concepts('upper.json', upper)
+        self.write_concepts('terms.json', terms)
+        self.assertIn('deprecated_by cycle', self.run_gate(1))
+
     def test_deprecated_history_rejects_edits_removal_resurrection_and_retargeting(self):
         for filename, original in self.documents.items():
             for field, value in (('definition', 'Changed history'), ('pref_label', 'Changed label'),

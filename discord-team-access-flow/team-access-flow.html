@@ -471,6 +471,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 .sel summary:focus-visible,.sel .opts button:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .eph{margin-top:12px;background:var(--color-surface-3);border-radius:4px;padding:10px 12px;font-size:14px}
 .eph .small{display:block;margin-top:4px}
+.eph .btn{cursor:pointer}.eph .btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .note{font-size:13px;color:var(--soft);margin-top:8px}
 .ask{border-left:4px solid var(--amber);background:var(--panel);padding:14px 18px;border-radius:0 8px 8px 0}
 @media(max-width:820px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}}
@@ -640,11 +641,22 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
       <li>After accepting your GitHub organization invitation, open <a href="https://discord.com/channels/1571261716690637011/1578497560686100542">#opt-in-channels in Discord</a>.</li>
       <li>Find the area you want, such as <b>Mobile Apps</b>. Open <b>🙋 Ask to join a team (contribute)</b> and choose one team, such as <b>#android</b>.</li>
       <li>To request another team, reopen the picker or use another area’s post. You can request <b>#apple-ios</b> while Android is still pending. Each team gets its own decision.</li>
+      <li>If the team has sub-teams, such as Android’s <b>UI/UX</b>, a second picker lets you ask for one of them. It’s optional: choose <b>Join Android only</b> to skip it. Already on the team? Pick it again to ask for a sub-team you aren’t on yet.</li>
     </ol>
     <p><b>Repository access comes through the GitHub team.</b> Approval gives you the permissions that team has on its repositories. The picker lists teams by their Discord channel names. Following a channel gives you Discord access only.</p>
+    <h3 id="subteams">Sub-teams and their threads</h3>
+    <p>The sub-team steps take effect when the bridge’s sub-team update is deployed. Teams in Research, Mobile Apps, Websites and Education have GitHub sub-teams, named like <b>Android - UI/UX</b>.</p>
+    <ul class="rules">
+      <li><b>Voting:</b> a sub-team request goes to the parent team’s leads and maintainers, with the same three-voter quorum, reporting-line fallbacks and owners review. Approval adds you to the sub-team on GitHub and syncs its Discord role.</li>
+      <li><b>Threads:</b> each sub-team has a public thread in its parent team’s channel, named after the part after “ - ”: <b>UI/UX</b> in <code>#android</code>. Education’s sub-teams are in <code>#education</code>.</li>
+      <li><b>Index:</b> each parent channel with sub-teams has one pinned <b>Sub-team threads</b> message that the bot keeps up to date.</li>
+      <li><b>Archiving:</b> threads archive after seven days without activity, and the bot unarchives them on its next sync. Deleting a sub-team archives and locks its thread without deleting messages.</li>
+      <li><b>Unchanged:</b> the <b>Maintainers - &lt;Team&gt;</b> teams. Sub-teams aren’t tracked separately for activity, <b>@pickyour.ai</b> mailboxes or team page profiles.</li>
+    </ul>
     <h3 id="follow">Follow more than one channel</h3>
     <p>In <a href="https://discord.com/channels/1571261716690637011/1578497560686100542">#opt-in-channels</a>, open <b>Follow a channel</b> on an area’s post and pick one channel. To add another, reopen the same menu and pick a different channel, or use another area’s post. Your earlier follows stay active.</p>
     <p>For example, on the <b>Mobile Apps</b> post, pick <b>#android</b>, then reopen the menu and pick <b>#apple-ios</b>. Picking a channel you already follow removes that follow. Use <code>/leave-team</code> to see your followed channels.</p>
+    <p>Sub-teams aren’t in <b>Follow a channel</b>. Following or belonging to a team already lets you see its channel and the public <a href="#subteams">sub-team threads</a> in it.</p>
     <p>The board counts contributors and followers separately. Staffing badges count GitHub contributors.</p>
     <div class="scroll">
     <table class="stack">
@@ -673,7 +685,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
       <details class="sel" data-picker="volunteer"><summary>⭐ Volunteer to maintain or lead<span aria-hidden="true">▾</span></summary><ul class="opts"></ul></details>
       <div class="eph" id="pick-reply" aria-live="polite" hidden></div>
     </div>
-    <figcaption>One area's post in #opt-in-channels. Example counts. Open a picker and choose an option to see the private reply; nothing is sent to Discord.</figcaption>
+    <figcaption>One area's post in #opt-in-channels. Example counts. Open a picker and choose an option to see the private reply; nothing is sent to Discord. The sub-team step for Android and Apple/iOS arrives with the bridge’s sub-team update.</figcaption>
   </figure>
 </div></section>
 
@@ -693,7 +705,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 <section class="band" id="team"><div class="wrap two">
   <div>
     <h2>Stage 2: three voters at the same level</h2>
-    <p>The contributor voting rule in <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/70">bridge PR #70</a> takes effect when deployed. Three distinct eligible reviewers must vote at the active level. Changing a vote still counts as one voter.</p>
+    <p>The contributor voting rule takes effect when the bridge quorum update is deployed. Three distinct eligible reviewers must vote at the active level. Changing a vote still counts as one voter.</p>
     <ul class="rules">
       <li>After quorum, approval requires more than half of the eligible roster to vote yes. A request is declined when a yes majority becomes impossible.</li>
       <li>For Android, review goes from Android to Mobile Apps to organization owners. Each escalation starts a fresh ballot. Earlier votes remain in the history.</li>
@@ -810,7 +822,8 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     <p>Anyone can run <code>/leave-team</code>. It lists only their own roles: lead and maintainer roles, teams and channels they follow. Picking one and confirming removes it straight away, on GitHub and in Discord. No vote, no approval, no form.</p>
     <ul class="rules">
       <li><b>Stepping down</b> goes one level down: a lead stays on as a maintainer, a maintainer as a contributor. They can step down further, or leave the team, in the same list.</li>
-      <li><b>Leaving a team</b> also ends any maintainer or lead role on that team.</li>
+      <li><b>Leaving a team</b> also ends any maintainer or lead role on that team, and removes you from its sub-teams.</li>
+      <li><b>Sub-teams</b> are listed one by one once the bridge’s sub-team update is deployed. Leaving one removes only that sub-team, on GitHub and in Discord, and keeps you on its parent team.</li>
       <li><b>Unfollowing</b> works from <code>/leave-team</code> or by picking the channel again on the board.</li>
       <li><b>A step-down opens a call for volunteers.</b> The bot posts in that team's channel, where every follower and contributor sees it, with <b>🛠 Volunteer to maintain</b> and <b>⭐ Volunteer to lead</b> buttons (the role that opened first). Both open the same "why would you be a good fit" form and the usual approval chain. It doesn't say who left.</li>
       <li>If nobody volunteers within 7 days and nobody holds the role any more, the call is posted once more; the role keeps its ⭐ <i>wanted</i> marker on the board until it's filled.</li>
@@ -1115,13 +1128,17 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 
 <section class="band" id="setup"><div class="wrap">
 <h2>Repository status · 14 December 2026</h2>
-<p>This guide describes the bridge at <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/tree/bb899240b95f49d8cb4020e5ec82e6ecfaf5cc5e">main, revision bb89924</a>.</p>
+<p>This guide describes the bridge as of 14 December 2026.</p>
   <h3>Implemented on main</h3>
   <ul class="rules">
-    <li><b>Mailbox requests</b> — Team members request an address with <code>/mail-request</code>. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/34" aria-label="Pull request 34">#34</a></li>
-    <li><b>Meetings</b> — Owner-created Discord events drive reminders and starting notices. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/33" aria-label="Pull request 33">#33</a> · <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/39" aria-label="Pull request 39">#39</a></li>
-    <li><b>Team profiles</b> — Members use <code>/profile edit</code>. Approved profiles appear in <code>/team.json</code>. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/37" aria-label="Pull request 37">#37</a> · <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/47" aria-label="Pull request 47">#47</a></li>
-    <li><b>Onboarding DMs</b> — <code>/join-org</code> starts sign-in. The bot sends one step at a time. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/36" aria-label="Pull request 36">#36</a></li>
+    <li><b>Mailbox requests</b> — Team members request an address with <code>/mail-request</code>.</li>
+    <li><b>Meetings</b> — Owner-created Discord events drive reminders and starting notices.</li>
+    <li><b>Team profiles</b> — Members use <code>/profile edit</code>. Approved profiles appear in <code>/team.json</code>.</li>
+    <li><b>Onboarding DMs</b> — <code>/join-org</code> starts sign-in. The bot sends one step at a time.</li>
+  </ul>
+  <h3>Upcoming</h3>
+  <ul class="rules">
+    <li><b>Sub-teams</b> — Public threads for GitHub sub-teams, an optional sub-team picker in <b>Ask to join a team</b>, and sub-teams in <code>/leave-team</code>. Not yet deployed on 16 December 2026.</li>
   </ul>
   <h3>Related features</h3>
   <ul class="rules">
@@ -1130,7 +1147,6 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     <li>Qualifying moderator actions create a private check-in DM and a card in <code>#moderator-only</code>.</li>
     <li>Mail sent to the same username at <code>@pickyour.si</code> or <code>@pickyoursi.com</code> reaches the primary mailbox. Members send from <code>@pickyour.ai</code>.</li>
   </ul>
-  <p><a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/blob/main/README.md">Current setup and operator instructions</a></p>
 
 </div></section>
 
@@ -1150,6 +1166,9 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
   const teams=[['🔥','#android',0,3],['⚠️','#apple-ios ⭐',1,1],['⚠️','#cross-platform',2,4],['✅','#mobile-design',3,2]];
   // Example pickers: open, choose, see the private reply, and the picker returns to its placeholder.
   const pickTeams=[['🔥','#android','Android','Highly wanted',0,3],['⚠️','#apple-ios','Apple/iOS','Needs people',1,1],['⚠️','#cross-platform','Cross-Platform','Needs people',2,4],['✅','#mobile-design','Mobile Design','Staffed',3,2]];
+  // Sub-teams offered in the optional second step of Ask to join a team.
+  const subTeams={'Android':['UI/UX','Backend & Integrations','Platform & Quality'],'Apple/iOS':['UI/UX','Backend & Integrations','Platform & Quality']};
+  const sent=(name,sub)=>`Request${sub?` for <b>${esc(name)} - ${esc(sub)}</b>`:''} sent to the <b>${esc(name)}</b> leads and maintainers. You'll get a DM once they decide.`;
   const followed=new Set();
   const counts=(c,f)=>`${c} contributor${c===1?'':'s'} · ${f} following`;
   const esc=(s)=>s.replace(/[&<>"]/g,(ch)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -1157,11 +1176,20 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     follow:pickTeams.map(([b,ch,name,word,c,f])=>({icon:b,label:ch,desc:`${word} · ${counts(c,f)}`,reply:()=>followed.has(name)
       ?(followed.delete(name),`You've unfollowed <b>${name}</b>. To follow it again, open <b>Follow a channel</b> and choose it.`)
       :(followed.add(name),`You're following <b>${name}</b>. To follow another channel, open <b>Follow a channel</b> again and choose it. Choosing <b>${name}</b> again unfollows it.`)})),
-    join:pickTeams.map(([b,ch,name,word,c,f])=>({icon:b,label:ch,desc:`${word} · ${counts(c,f)}`,reply:()=>`Request sent to the <b>${name}</b> leads and maintainers. You'll get a DM once they decide.`})),
+    join:pickTeams.map(([b,ch,name,word,c,f])=>({icon:b,label:ch,desc:`${word} · ${counts(c,f)}`,reply:()=>subTeams[name]
+      ?`<b>${esc(name)}</b> has sub-teams. Pick one to ask for it, or join ${esc(name)} on its own.<span class="btns">${subTeams[name].map((sub)=>`<button class="btn" type="button" data-team="${esc(name)}" data-sub="${esc(sub)}">${esc(sub)}</button>`).join('')}<button class="btn g" type="button" data-team="${esc(name)}" data-sub="">Join ${esc(name)} only</button><button class="btn" type="button" data-team="">Cancel</button></span>`
+      :sent(name)})),
     volunteer:[['⭐','Lead Maintainers - Apple/iOS ⭐','⭐ Lead wanted · 0 leads','Lead Maintainers - Apple/iOS'],['⭐','Maintainers - Apple/iOS ⭐','⭐ Maintainer wanted · 0 maintainers','Maintainers - Apple/iOS'],['','Lead Maintainers - Android','1 lead','Lead Maintainers - Android'],['🛠️','Maintainers - Mobile Design','2 maintainers','Maintainers - Mobile Design']]
       .map(([icon,label,desc,name])=>({icon,label,desc,reply:()=>`In Discord this opens a form: <b>Why would you be a good fit?</b> (50–1,000 characters). After you send it: Volunteer request sent for <b>${name}</b>. You'll get a DM when a final decision is made.`})),
   };
   const pickReply=document.getElementById('pick-reply');
+  pickReply.addEventListener('click',(e)=>{
+    const btn=e.target.closest('button[data-team]');
+    if(!btn)return;
+    const {team,sub}=btn.dataset;
+    pickReply.innerHTML=`${team?sent(team,sub):'Cancelled. Nothing was sent.'}<span class="small">👁 Only you can see this</span>`;
+    document.querySelector('details.sel[data-picker="join"] summary').focus();
+  });
   document.querySelectorAll('details.sel[data-picker]').forEach((menu)=>{
     const list=menu.querySelector('.opts');
     pickOpts[menu.dataset.picker].forEach((o)=>{
@@ -1171,7 +1199,8 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
       btn.addEventListener('click',()=>{
         pickReply.innerHTML=`${o.reply()}<span class="small">👁 Only you can see this</span>`;
         pickReply.hidden=false;
-        menu.open=false;menu.querySelector('summary').focus();
+        menu.open=false;
+        (pickReply.querySelector('button')||menu.querySelector('summary')).focus();
       });
       li.append(btn);list.append(li);
     });

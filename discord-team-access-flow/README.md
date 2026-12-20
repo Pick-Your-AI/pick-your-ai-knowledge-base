@@ -42,6 +42,8 @@ flowchart TD
 
 Following never changes anything on GitHub, and you don't need to follow a team before asking to join it.
 
+Sub-teams aren't in **Follow a channel**. Following or belonging to a team already lets you see its channel, and that includes its public [sub-team threads](#sub-team-threads).
+
 ## Joining the organization
 
 1. Run `/join-org` in our Discord and select **Sign in with GitHub**.
@@ -61,6 +63,23 @@ In `#opt-in-channels`, choose **Ask to join a team**. The new contributor voting
 - **Fewer than three eligible reviewers:** skip that level and follow its reporting line. Earlier votes stay in the history.
 
 Owners vote only at the final level. With fewer than three owner votes, the request stays open. You get a DM with the result and the reasons, but not who voted which way.
+
+Some teams have sub-teams, named like **Android - UI/UX**. The sub-team steps take effect when the bridge's sub-team update is deployed.
+
+- **Picking a team with sub-teams:** a second picker lets you ask for one of its sub-teams. It's optional: submit the team on its own to skip it.
+- **Already on the team:** pick it again in **Ask to join a team** to ask for one of its sub-teams that you aren't on yet.
+- **Who decides:** a sub-team request goes to the same voters as its parent team, the parent team's leads and maintainers, with the same quorum, reporting-line fallbacks and owners review.
+- **Approval** adds you to the sub-team on GitHub and syncs its Discord role.
+
+## Sub-team threads
+
+Teams in Research, Mobile Apps, Websites and Education have GitHub sub-teams. Each sub-team gets a public thread in its parent team's channel, named after the part after " - ". For example, **Android - UI/UX** gets a **UI/UX** thread in `#android`. Education's sub-teams have their threads in `#education`. Like the sub-team picker, the threads arrive when the bridge's sub-team update is deployed.
+
+- Each parent channel with sub-teams has one pinned **Sub-team threads** message, which the bot keeps up to date.
+- Threads archive after seven days without activity. The bot unarchives them on its next sync, so they stay visible.
+- When a sub-team is deleted, the bot archives and locks its thread. The messages stay.
+
+The `Maintainers - <Team>` teams aren't sub-teams and don't change. Sub-teams aren't tracked separately for activity, `@pickyour.ai` mailboxes or team page profiles.
 
 ## Volunteering to maintain or lead
 
@@ -82,6 +101,11 @@ Choose **Volunteer to maintain or lead** and say why you'd be a good fit. Your r
 Run `/leave-team`, pick a role, team or channel, and confirm. It takes effect right away.
 
 Stepping down moves you one level: lead to maintainer, or maintainer to contributor. The bot then asks the team for volunteers, without saying who left.
+
+Once the sub-team update is deployed, `/leave-team` also lists each sub-team you're on.
+
+- Leaving a sub-team removes only that sub-team, on GitHub and in Discord. You stay on its parent team.
+- Leaving a parent team still removes you from its sub-teams too.
 
 ## If you go quiet
 
@@ -132,4 +156,4 @@ Leaving the organization turns the mailbox off.
 
 Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
 
-*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough.*
+*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough. The sub-team sections describe the bridge's sub-team update as of December 16, 2026, before it was deployed.*

@@ -26,7 +26,7 @@
 
 ## Guides
 
-Each guide is also available as PDF, Word and a web page.
+Each guide is also available as PDF, Word and a web page. To change one, edit its `README.md`, then rebuild the downloads with `uv run scripts/build_guides.py <folder>`.
 
 - [Best practices](best-practices/README.md): for everyone.
 - [Maintainer guide](best-practices/maintainers.md): for people who review and merge.

@@ -30,13 +30,15 @@ Run locally: `pip install pyyaml && python3 scripts/check_dictionary.py --base o
 
 ## Review index coverage
 
-From the repository root, run the read-only report to compare public repositories' source indexes with their hand-backs and open proposals. You need Python 3.11 or later, `uv` and an authenticated `gh` CLI with access to public GitHub.
+Run this read-only report from the repository root with `uv`, Python 3.11 or later and an authenticated GitHub CLI (`gh`) with access to public repositories.
 
 ```sh
 uv run scripts/report_index_coverage.py
 ```
 
-The report uses the public register's repository IDs and original submission paths, including names retained after a rename. It pins the source and receiving revisions and compares each receiving revision separately. Use `--source ID@SHA` and `--receiving SHA` with full 40-character lowercase commit IDs. Use `--pr NUMBER` to limit the comparison to the baseline and one open Knowledge Base proposal. The proposal uses its live head. For example, to check the [website sample in #133](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/133) while #54 is open, run
+The report matches repository IDs from the public register to their original submission paths, including paths retained after a rename. It checks the default branch and each open Knowledge Base proposal independently. Never add their counts together.
+
+To reproduce the [website comparison in #133](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/133), pin the source and baseline with full lowercase commit IDs. The optional `--pr` filter reads the current head of one open Knowledge Base PR. Check its printed revision before comparing results with an earlier run.
 
 ```sh
 uv run scripts/report_index_coverage.py \
@@ -44,13 +46,15 @@ uv run scripts/report_index_coverage.py \
   --receiving ead3791e22ce730290c30b6f020502c186b9ce38 --pr 54
 ```
 
-The report lists covered paths, declared paths missing from the source tree, existing source links without individual hand-back entries and source links missing from the tree. It shows matching open PRs where available. Check GitHub's review decision for the inspected head separately from YAML readiness. Do not add findings from different receiving revisions together.
+| Finding | What to check |
+| --- | --- |
+| An existing source link has no individual entry | Check the listed Knowledge Base proposals and any parent directory entry before adding a row. |
+| A declared path or source link is missing from the tree | Check the listed source PRs. If none restores the path, correct the declaration or source link. |
+| A result or additional matches are unknown | Check GitHub access, the pinned revision, unsupported Markdown and duplicate YAML keys. An incomplete read cannot rule out an existing fix. |
 
-The comparison supports literal repository-relative links in single-link bullets and in the first column of tables headed `Path`, `Source`, `Definition source` or `Location`. It removes fragments, deduplicates paths and recognizes directories. Review grouped and navigation links separately. They are excluded from the count. An individual file under a listed directory may already be covered by that grouping. Unsupported formats and incomplete reads yield `unknown` for affected results.
+Counts cover literal repository-relative Markdown links in single-link bullets and the first column of tables headed `Path`, `Source`, `Definition source` or `Location`. The report removes fragments, deduplicates paths and recognizes directories. Review grouped links, navigation and unlinked file lists separately. They fall outside the individual link count.
 
-To clear a missing entry, add an individual `index` entry to the hand-back or correct the source index link. To clear a broken declaration, correct the hand-back path or restore the source path. Re-run the report against the updated revisions.
-
-This report is advisory and does not change files or block merges. `dictionary-gate` continues to validate dictionary and hand-back rules, but does not compare source index links with hand-back entries.
+A matching PR indicates proposed work. Check its current review and merge status before relying on it. GitHub's review decision applies to the inspected Knowledge Base PR head. YAML readiness and freeze requests are separate decisions. Run the report again after corrections. It is advisory and leaves `dictionary-gate` and merge requirements unchanged.
 
 ## Flow
 

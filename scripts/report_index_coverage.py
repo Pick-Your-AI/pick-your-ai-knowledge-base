@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["PyYAML==6.0.2"]
+# dependencies = ["PyYAML==6.0.5"]
 # ///
 """Advisory, read-only comparison of public repository indexes and KB handbacks."""
 
@@ -10,6 +10,7 @@ import json
 import posixpath
 import re
 import subprocess
+from functools import cache
 from urllib.parse import quote, urlsplit
 
 import yaml
@@ -18,7 +19,17 @@ ORG = "Pick-Your-AI"
 KB = "pick-your-ai-knowledge-base"
 REGISTER = "governance/repository-register.json"
 TABLE_HEADERS = {"path", "source", "definition source", "location"}
-LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^\s()]+)\)")
+FILE_STATUSES = {
+    "added",
+    "modified",
+    "removed",
+    "renamed",
+    "copied",
+    "changed",
+    "unchanged",
+}
+LINK = re.compile(r"(?<![!`\\])\[([^\]]+)\]\(([^\s()]+)\)")
+LINK_START = re.compile(r"(?<!!)\[[^\]]+\]\s*[\[(]")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -30,7 +41,7 @@ def local_path(target, index_path):
     if (
         url.query
         or not url.path
-        or any(c in url.path for c in "%`\\")
+        or any(c in url.path for c in "%`\\<>")
         or not url.path.isprintable()
     ):
         raise ValueError("unsupported link destination")
@@ -42,14 +53,21 @@ def local_path(target, index_path):
 
 def parse_index(text, index_path):
     """Return unique supported paths and review notices, without guessing syntax."""
-    paths, notices = set(), []
-    heading, fenced, table = "", False, False
+    paths, flagged = set(), {}
+
+    def flag(reason, number):
+        flagged.setdefault(reason, []).append(str(number))
+
+    heading, fence, table = "", "", False
     for number, line in enumerate(text.splitlines(), 1):
         stripped = line.strip()
-        if re.match(r"^(```|~~~)", stripped):
-            fenced = not fenced
+        if fence:
+            if stripped.startswith(fence) and not stripped.strip(fence[0]):
+                fence = ""
             continue
-        if fenced:
+        opener = re.match(r"^(`{3,}|~{3,})", stripped)
+        if opener:
+            fence, table = opener.group(), False
             continue
         if not stripped:
             table = False
@@ -59,59 +77,63 @@ def parse_index(text, index_path):
             heading = h.group(1).lower()
             table = False
             continue
+        if re.match(r"^:?-+:?\s*\|", stripped):
+            flag("unsupported table without leading pipe", number)
+            continue
+        bullet = re.match(r"^[-*+]\s+", stripped)
         if stripped.startswith("|"):
-            cells = [c.strip() for c in stripped.strip("|").split("|")]
-            if cells and cells[0].lower() in TABLE_HEADERS:
+            content = stripped[1:].split("|", 1)[0].strip()
+            if content.lower() in TABLE_HEADERS:
                 table = True
                 continue
             if re.fullmatch(r"[| :\-]+", stripped):
                 continue
             if not table:
-                notices.append(f"line {number}: unsupported table")
+                flag("unsupported table", number)
                 continue
-            content = cells[0] if cells else ""
-            # Only a literal link occupying the first column is supported.
-            if len(LINK.findall(content)) > 1:
-                notices.append(f"line {number}: grouped links in table for review")
-                continue
-            if not LINK.fullmatch(content):
-                notices.append(f"line {number}: unsupported table row")
-                continue
-        elif re.match(r"^[-*+]\s+", stripped):
-            content = re.sub(r"^[-*+]\s+", "", stripped)
         else:
+            table = False
+            content = stripped[bullet.end() :] if bullet else stripped
+        # A valid link can share a line with a reference, title or other
+        # unsupported destination. Do not silently count only the first.
+        if LINK_START.search(LINK.sub("", content)):
+            flag("unsupported link syntax", number)
+            continue
+        if not table and not bullet:
             # Inline links in prose are not individual index entries.
             if re.match(r"^\d+[.)]\s+", stripped) and (
                 LINK.search(stripped) or "[" in stripped
             ):
-                notices.append(f"line {number}: unsupported numbered entry")
+                flag("unsupported numbered entry", number)
             elif LINK.search(stripped) and not stripped.startswith(">"):
-                notices.append(f"line {number}: navigation/prose link for review")
-            elif re.search(r"\[[^\]]+\]\s*\[", stripped):
-                notices.append(f"line {number}: unsupported reference link")
+                flag("navigation/prose link for review", number)
             continue
         links = LINK.findall(content)
-        if re.search(r"\[[^\]]+\]\s*\[[^\]]*\]", content):
-            notices.append(f"line {number}: unsupported reference link")
-            continue
         if len(links) > 1:
-            notices.append(f"line {number}: grouped links for review")
+            flag("grouped links for review", number)
+            continue
+        if table and not LINK.fullmatch(content):
+            flag("unsupported table row", number)
             continue
         if not links:
             if "[" in content:
-                notices.append(f"line {number}: unsupported link syntax")
+                flag("unsupported link syntax", number)
             continue
         if re.search(r"\b(nav|navigation|contents|quick links)\b", heading):
-            notices.append(f"line {number}: navigation link for review")
+            flag("navigation link for review", number)
             continue
         try:
             path = local_path(links[0][1], index_path)
         except ValueError:
-            notices.append(f"line {number}: unsupported link destination")
+            flag("unsupported link destination", number)
             continue
         if path:
             paths.add(path)
-    if fenced:
+    notices = [
+        f"{reason} (line{'s' if len(lines) > 1 else ''} {', '.join(lines)})"
+        for reason, lines in flagged.items()
+    ]
+    if fence:
         notices.append("unterminated code fence")
     if not paths:
         notices.append("unsupported index: no recognizable entries")
@@ -242,8 +264,8 @@ def gh_errors():
         ValueError,
         KeyError,
         TypeError,
-        UnicodeError,
-        json.JSONDecodeError,
+        RecursionError,
+        OverflowError,
         yaml.YAMLError,
     )
 
@@ -255,18 +277,45 @@ def safe(call, default=None):
         return default
 
 
+def open_prs(api, repo):
+    prs = api.prs(repo)
+    if (
+        not isinstance(prs, list)
+        or any(
+            not isinstance(pr, dict)
+            or type(pr.get("number")) is not int
+            or pr["number"] < 1
+            for pr in prs
+        )
+        or len({pr["number"] for pr in prs}) != len(prs)
+    ):
+        raise ValueError("invalid or duplicate PR number")
+    return prs
+
+
 def checked_files(api, repo, pr):
     """Reject capped, stale or incomplete file lists instead of assuming no match."""
     files = api.files(repo, pr["number"])
     detail = api.get(f"repos/{ORG}/{repo}/pulls/{pr['number']}")
     if (
         not isinstance(files, list)
+        or not isinstance(detail, dict)
         or detail.get("state") != "open"
-        or not isinstance(detail.get("changed_files"), int)
+        or type(detail.get("changed_files")) is not int
         or detail["changed_files"] != len(files)
-        or not (pr.get("head") or {}).get("sha")
-        or (detail.get("head") or {}).get("sha") != pr["head"]["sha"]
-        or any(not f.get("filename") or not f.get("status") for f in files)
+        or not isinstance(pr.get("head"), dict)
+        or not isinstance(pr["head"].get("sha"), str)
+        or not pr["head"]["sha"]
+        or not isinstance(detail.get("head"), dict)
+        or detail["head"].get("sha") != pr["head"]["sha"]
+        or any(
+            not isinstance(f, dict)
+            or not isinstance(f.get("filename"), str)
+            or not f["filename"]
+            or f.get("status") not in FILE_STATUSES
+            or (f["status"] == "renamed" and not f.get("previous_filename"))
+            for f in files
+        )
         or len({f["filename"] for f in files}) != len(files)
     ):
         raise ValueError("incomplete or stale PR file list")
@@ -275,22 +324,51 @@ def checked_files(api, repo, pr):
 
 def resolve_targets(register, repos, source=None):
     """Match immutable IDs; retain register's legacy submission path."""
-    by_id = {r["id"]: r for r in repos if r.get("private") is False}
+    rows = register.get("repositories")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("incomplete register")
+    by_id = {
+        r["id"]: r
+        for r in repos
+        if isinstance(r, dict)
+        and r.get("private") is False
+        and type(r.get("id")) is int
+        and isinstance(r.get("name"), str)
+        and r["name"]
+    }
     targets = []
-    for row in register.get("repositories", []):
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("visibility"), str):
+            raise TypeError("invalid register row")
+        if row["visibility"] != "public":
+            continue
+        vocab = row.get("vocabulary")
         if (
-            row.get("visibility") != "public"
-            or (row.get("vocabulary") or {}).get("state") != "handback"
+            type(row.get("id")) is not int
+            or not isinstance(vocab, dict)
+            or not vocab.get("state")
         ):
+            raise ValueError("incomplete public register row")
+        if vocab["state"] != "handback":
             continue
-        if source and row.get("id") != source[0]:
+        if source and row["id"] != source[0]:
             continue
-        path = (row.get("vocabulary") or {}).get("path")
+        path = vocab.get("path")
         if not isinstance(path, str) or not re.fullmatch(r"vocab/[\w.-]+\.yaml", path):
             targets.append((row, None, None))
         else:
-            targets.append((row, by_id.get(row.get("id")), path))
+            targets.append((row, by_id.get(row["id"]), path))
     return targets
+
+
+class SubmissionLoader(yaml.SafeLoader):
+    """Reject duplicate mapping keys before an index or path silently disappears."""
+
+    def construct_mapping(self, node, deep=False):
+        mapping = super().construct_mapping(node, deep=deep)
+        if len(mapping) != len(node.value):
+            raise yaml.YAMLError("duplicate key in submission")
+        return mapping
 
 
 def submission(api, sha, path, kb_tree):
@@ -302,7 +380,7 @@ def submission(api, sha, path, kb_tree):
     if text is None:
         return None, "unknown: submission unreadable"
     try:
-        doc = yaml.safe_load(text)
+        doc = yaml.load(text, Loader=SubmissionLoader)
         if not isinstance(doc, dict) or not isinstance(doc.get("index"), list):
             raise TypeError("missing index list")
         if any(
@@ -331,22 +409,59 @@ def fmt_paths(paths):
 def source_proposals(api, name, all_prs, known_files, selected_pr):
     """List candidate source changes, reusing the KB inventory when KB is the source."""
     reuse = name == KB and selected_pr is None
-    prs = all_prs if reuse else api.prs(name)
+    prs = all_prs if reuse else open_prs(api, name)
     changes = []
     for pr in prs:
-        files = known_files[pr["number"]] if reuse else checked_files(api, name, pr)
-        if files is None:
-            return None
-        changes.append((pr, {f["filename"] for f in files if f["status"] != "removed"}))
+        files = (
+            known_files[pr["number"]]
+            if reuse
+            else safe(lambda pr=pr: checked_files(api, name, pr))
+        )
+        paths = (
+            None
+            if files is None
+            else {f["filename"] for f in files if f["status"] != "removed"}
+        )
+        changes.append((pr, paths))
+    if changes and all(paths is None for _, paths in changes):
+        return None
     return changes
+
+
+def fmt_matches(matches, incomplete, selected=False):
+    if matches:
+        return ", ".join(matches) + (
+            " (additional matches unknown)" if incomplete else ""
+        )
+    if incomplete:
+        return "unknown"
+    return "none in selected PR" if selected else "none"
+
+
+def source_matches(name, missing, changes):
+    incomplete = changes is None or any(files is None for _, files in changes)
+    matches = [
+        f"[#{pr['number']}](https://github.com/{ORG}/{name}/pull/{pr['number']})"
+        for pr, files in changes or []
+        if files
+        and (missing in files or any(f.startswith(missing + "/") for f in files))
+    ]
+    return f"  - `{missing}` source PRs: {fmt_matches(matches, incomplete)}"
 
 
 def build_report(api, source=None, receiving=None, pr_number=None):
     """Build a report from an injectable GitHub client; source is (repository ID, SHA)."""
+
+    @cache
+    def read_index(name, index_path, head):
+        text = safe(lambda: api.blob(name, index_path, head))
+        return parse_index(text, index_path) if text is not None else None
+
     out = [
         "# Source index coverage",
         "",
         "This advisory report compares each receiving revision independently.",
+        "Counts cover supported individual links only. Review grouped and navigation links separately.",
         "",
     ]
     repos = safe(
@@ -377,17 +492,17 @@ def build_report(api, source=None, receiving=None, pr_number=None):
         not isinstance(register, dict)
         or register.get("schema_version") != 1
         or register.get("organization_id") != 343423069
+        or (targets := safe(lambda: resolve_targets(register, repos, source))) is None
     ):
         return "\n".join(
             out + ["Unknown: public register unavailable or unsupported.", ""]
         )
     out += [f"Register `{hub_sha}` · Knowledge Base `{kb_sha}`", ""]
-    targets = resolve_targets(register, repos, source)
     if source and not targets:
         return "\n".join(
             out + ["Unknown: source ID is not registered for a public handback.", ""]
         )
-    prs = safe(lambda: api.prs(KB))
+    prs = safe(lambda: open_prs(api, KB))
     prs_incomplete = prs is None
     if prs is None:
         out += ["Unknown: open Knowledge Base proposals could not be listed.", ""]
@@ -410,6 +525,13 @@ def build_report(api, source=None, receiving=None, pr_number=None):
             ]
     main_tree = safe(lambda: api.tree(KB, kb_sha))
     tree_cache = {kb_sha: main_tree}
+
+    @cache
+    def source_changes(name):
+        if name == KB and prs_incomplete and pr_number is None:
+            return None
+        return safe(lambda: source_proposals(api, name, prs, pr_files, pr_number))
+
     for record, repo, path in targets:
         if not repo or not path:
             out += [
@@ -447,9 +569,8 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                 for f in files
             ):
                 continue
-            sha = pr["head"][
-                "sha"
-            ]  # checked_files verified the head and changed files.
+            # checked_files verified the head and changed files.
+            sha = pr["head"]["sha"]
             if sha not in tree_cache:
                 tree_cache[sha] = safe(lambda sha=sha: api.tree(KB, sha))
             snapshots.append(
@@ -464,18 +585,6 @@ def build_report(api, source=None, receiving=None, pr_number=None):
             (label, sha, pr, *submission(api, sha, path, tr))
             for label, sha, pr, tr in snapshots
         ]
-        needs_source_prs = tree is not None and any(
-            doc
-            and compare(set(), {row["path"] for row in doc["index"]}, tree)["broken"]
-            for _, _, _, doc, _ in docs
-        )
-        source_changes = None
-        if needs_source_prs and not (
-            name == KB and prs_incomplete and pr_number is None
-        ):
-            source_changes = safe(
-                lambda name=name: source_proposals(api, name, prs, pr_files, pr_number)
-            )
         for label, sha, pr, doc, error in docs:
             out += [f"### {label} · `{sha}`", ""]
             if pr:
@@ -502,22 +611,7 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                 f"- Declared paths absent from source ({len(broken) if broken is not None else 'unknown'}): {fmt_paths(broken)}"
             ]
             for missing in sorted(broken or set()):
-                matches = (
-                    None
-                    if source_changes is None
-                    else [
-                        f"[#{p['number']}](https://github.com/{ORG}/{name}/pull/{p['number']})"
-                        for p, files in source_changes
-                        if missing in files
-                        or any(
-                            isinstance(f, str) and f.startswith(missing + "/")
-                            for f in files
-                        )
-                    ]
-                )
-                out += [
-                    f"  - `{missing}` source PRs: {', '.join(matches) if matches else ('unknown' if matches is None else 'none')}"
-                ]
+                out.append(source_matches(name, missing, source_changes(name)))
             index_path = (
                 (doc.get("local_docs") or {}).get("index")
                 if isinstance(doc.get("local_docs"), dict)
@@ -529,27 +623,21 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                     "",
                 ]
                 continue
-            index = (
-                safe(
-                    lambda name=name, index_path=index_path, head=head: api.blob(
-                        name, index_path, head
-                    )
-                )
-                if index_path in tree
-                else None
-            )
+            index = read_index(name, index_path, head) if index_path in tree else None
             if index is None:
                 out += [
                     "- Source index coverage: unknown (source index unavailable at pinned revision).",
                     "",
                 ]
                 continue
-            linked, notices = parse_index(index, index_path)
+            linked, notices = index
             # Grouped/navigation links are excluded deliberately. Unsupported syntax makes completeness unknown.
             unsupported = any(
                 "unsupported" in n or "unterminated" in n for n in notices
             )
             result = compare(linked, declared, tree, not unsupported)
+            if notices:
+                out += ["- Review index syntax: " + "; ".join(notices)]
             covered = result["covered"]
             out += [f"- Covered: {len(covered) if covered is not None else 'unknown'}"]
             if covered:
@@ -562,6 +650,9 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                 out += [
                     f"- {title} ({len(value) if value is not None else 'unknown'}): {fmt_paths(value)}"
                 ]
+                if key == "source_absent" and value:
+                    for missing in sorted(value - broken):
+                        out.append(source_matches(name, missing, source_changes(name)))
             # Group paths by matching proposal to keep large indexes readable.
             groups = {}
             nested = set()
@@ -586,25 +677,13 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                 )
             )
             for matches, paths in groups.items():
-                match_text = (
-                    ", ".join(matches)
-                    if matches
-                    else (
-                        "unknown"
-                        if unknown_prs
-                        else ("none in selected PR" if pr_number else "none")
-                    )
-                )
-                if matches and unknown_prs:
-                    match_text += " (additional matches unknown)"
+                match_text = fmt_matches(matches, unknown_prs, pr_number)
                 affected = fmt_paths(paths) if len(groups) > 1 else "all paths above"
                 out += [f"  - KB proposals {match_text}: {affected}"]
             if nested:
                 out += [
                     f"- Review possible grouping under a declared directory: {fmt_paths(nested)}"
                 ]
-            if notices:
-                out += ["- Review index syntax: " + "; ".join(notices)]
             out.append("")
     return "\n".join(out)
 

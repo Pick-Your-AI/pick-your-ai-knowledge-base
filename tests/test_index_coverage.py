@@ -23,6 +23,14 @@ class IndexParsingTests(unittest.TestCase):
                 _, notices = report.parse_index(text, "INDEX.md")
                 self.assertTrue(any("unsupported" in n for n in notices))
 
+    def test_shorter_fence_inside_example_does_not_expose_sample_links(self):
+        paths, notices = report.parse_index(
+            "````markdown\n```\n- [Example](example.md)\n```\n````\n- [Guide](guide.md)\n",
+            "INDEX.md",
+        )
+        self.assertEqual(paths, {"guide.md"})
+        self.assertFalse(notices)
+
     def test_repeated_links_and_fragments_are_one_path(self):
         paths, notices = report.parse_index(
             "- [Guide](docs/guide.md#intro)\n"
@@ -66,24 +74,6 @@ class IndexParsingTests(unittest.TestCase):
 
 
 class IndexComparisonTests(unittest.TestCase):
-    def test_website_sized_snapshots_are_independent(self):
-        # Same cardinalities as the pinned website example, without network reads.
-        source = {f"docs/{i:03}.md" for i in range(122)}
-        markdown = "".join(
-            f"- [Document {i}]({path})\n" for i, path in enumerate(sorted(source))
-        )
-        parsed, notices = report.parse_index(markdown, "INDEX.md")
-        self.assertEqual(parsed, source)
-        self.assertFalse(notices)
-        ordered = sorted(source)
-        for covered_count, missing_count in ((63, 59), (70, 52)):
-            with self.subTest(covered_count=covered_count):
-                result = report.compare(parsed, set(ordered[:covered_count]), source)
-                self.assertEqual(len(result["covered"]), covered_count)
-                self.assertEqual(len(result["unlisted"]), missing_count)
-                self.assertEqual(result["broken"], set())
-                self.assertEqual(result["unlisted"], set(ordered[covered_count:]))
-
     def test_broken_declarations_are_distinct_from_existing_unlisted_links(self):
         result = report.compare(
             {"docs/listed.md", "docs/unlisted.md"},
@@ -142,9 +132,9 @@ class FakeGitHub:
             "proposal": self.document(["docs/a.md", "docs/b.md", "docs/deleted.md"]),
         }
         self.fail_tree = False
-        self.fail_files = False
+        self.fail_files_for = set()
         self.fail_blob = False
-        self.no_index = False
+        self.source_paths = {"INDEX.md", "docs", "docs/a.md", "docs/b.md"}
         self.no_pr_head = False
         self.partial_files = False
         self.review_calls = []
@@ -152,7 +142,7 @@ class FakeGitHub:
     @staticmethod
     def document(paths):
         return (
-            "handback: draft\nfreeze_request: false\nlocal_docs:\n  index: INDEX.md\nindex:\n"
+            "handback: draft\nfreeze_request: []\nlocal_docs:\n  index: INDEX.md\nindex:\n"
             + "".join(f"  - path: {path}\n" for path in paths)
         )
 
@@ -196,11 +186,7 @@ class FakeGitHub:
         if repo == "new-name":
             if self.fail_tree:
                 raise PermissionError("truncated or denied")
-            return (
-                {"docs", "docs/a.md", "docs/b.md"}
-                if self.no_index
-                else {"INDEX.md", "docs", "docs/a.md", "docs/b.md"}
-            )
+            return self.source_paths
         return {self.path} if sha in self.docs else set()
 
     def prs(self, repo):
@@ -219,7 +205,7 @@ class FakeGitHub:
         ]
 
     def files(self, repo, number):
-        if self.fail_files:
+        if number in self.fail_files_for:
             raise PermissionError("incomplete changed files")
         if repo == "new-name":
             return [
@@ -300,7 +286,37 @@ class OfflineReportTests(unittest.TestCase):
     def run_report(self):
         return report.build_report(self.api, source=(123, "source"), receiving="base")
 
+    def test_website_sized_snapshots_are_independent(self):
+        # Reproduce #133's bullet format, external references and path counts offline.
+        links = [f"docs/{i:03}.md" for i in range(121)] + ["scripts/deploy/"]
+        paths = [link.rstrip("/") for link in links]
+        self.api.source_paths = {"INDEX.md", "docs", "scripts", *paths}
+        self.api.index = "- [Dictionary](https://example.org/terms.json)\n" + "".join(
+            f"- [`{path}`]({path}): Document.\n" for path in links
+        )
+        self.api.docs["base"] = self.api.document(paths[:63])
+        self.api.docs["proposal"] = self.api.document(paths[:70])
+        result = report.build_report(
+            self.api, source=(123, "source"), receiving="base", pr_number=54
+        )
+        main, proposal = result.split("### [PR #54]")
+        for section, count, gap in ((main, 63, 59), (proposal, 70, 52)):
+            with self.subTest(covered=count):
+                self.assertIn(f"Covered: {count}", section)
+                self.assertIn("Declared paths absent from source (0)", section)
+                self.assertIn("Source links absent from source tree (0)", section)
+                unlisted = ", ".join(f"`{p}`" for p in paths[count:])
+                self.assertIn(
+                    f"Existing source links without individual entries ({gap}): {unlisted}",
+                    section,
+                )
+        self.assertIn("KB proposals [#54]", main)
+        self.assertNotIn("### [PR #55]", result)
+        self.assertNotIn("without individual entries (111)", result)
+
     def test_rename_independent_proposals_dedup_and_pending_deletion(self):
+        # The register can predate the rename. Only the repository ID still matches.
+        self.api.register["repositories"][0].update(name="old-name", aliases=[])
         result = self.run_report()
         self.assertIn("new-name", result)
         self.assertIn("vocab/old-name.yaml", result)
@@ -319,8 +335,22 @@ class OfflineReportTests(unittest.TestCase):
         self.assertIn("Existing source links without individual entries (0)", proposal)
         self.assertIn("GitHub review: draft; APPROVED", proposal)
         self.assertIn((report.KB, 54, "proposal"), self.api.review_calls)
-        self.assertIn("YAML readiness: handback=draft", proposal)
+        self.assertIn("YAML readiness: handback=draft, requested freezes=0", proposal)
         self.assertIn("Submission: absent", deleted)
+
+    def test_unsupported_entries_mixed_with_valid_links_are_unknown(self):
+        for entry in (
+            '- [A](docs/a.md) and [B](docs/b.md "description")',
+            'See [B](docs/b.md "description") for details.',
+            "Path | Notes\n--- | ---\n[B](docs/b.md) | Second",
+        ):
+            with self.subTest(entry=entry):
+                self.api.index = f"- [A](docs/a.md)\n{entry}\n"
+                result = self.run_report()
+                self.assertIn("Covered: unknown", result)
+                self.assertIn(
+                    "Existing source links without individual entries (unknown)", result
+                )
 
     def test_table_results_are_unknown_not_complete(self):
         self.api.index = (
@@ -342,15 +372,34 @@ class OfflineReportTests(unittest.TestCase):
                 if attr == "fail_tree":
                     self.assertIn("Declared paths absent from source (unknown)", result)
         self.api = FakeGitHub()
-        self.api.fail_files = True
+        self.api.fail_files_for = {54, 55}
         result = self.run_report()
         self.assertIn("Unknown: changed files", result)
         self.assertIn("KB proposals unknown", result)
 
+    def test_source_pr_can_restore_an_undeclared_missing_link(self):
+        self.api.index += "- [Missing](docs/deleted.md)\n"
+        self.api.docs["base"] = self.api.docs["proposal"] = self.api.document(
+            ["docs/a.md", "docs/b.md"]
+        )
+        main = self.run_report().split("### [PR #54]")[0]
+        self.assertIn("Declared paths absent from source (0)", main)
+        self.assertIn(
+            "Source links absent from source tree (1): `docs/deleted.md`", main
+        )
+        self.assertIn("source PRs: [#9]", main)
+        self.assertNotIn("[#8]", main)
+
+    def test_source_pr_match_survives_another_incomplete_pr(self):
+        self.api.fail_files_for.add(8)
+        main = self.run_report().split("### [PR #54]")[0]
+        self.assertIn("source PRs: [#9]", main)
+        self.assertIn("(additional matches unknown)", main)
+
     def test_absent_source_index_still_reports_broken_paths_and_proposed_additions(
         self,
     ):
-        self.api.no_index = True
+        self.api.source_paths.remove("INDEX.md")
         result = self.run_report()
         self.assertIn("unknown", result.lower())
         self.assertIn(
@@ -376,6 +425,18 @@ class OfflineReportTests(unittest.TestCase):
         self.assertIn("docs/a.md", main)
         self.assertIn("docs/b.md", main)
 
+    def test_duplicate_yaml_keys_cannot_hide_a_missing_path(self):
+        for document in (
+            "index:\n  - path: gone.md\nindex:\n  - path: docs/a.md\n",
+            "index:\n  - path: gone.md\n    path: docs/a.md\n",
+        ):
+            with self.subTest(document=document):
+                self.api.docs["base"] = document
+                main, proposal = self.run_report().split("### [PR #54]")
+                self.assertIn("unknown: unsupported submission", main)
+                self.assertNotIn("Declared paths absent from source (0)", main)
+                self.assertIn("Covered: 2", proposal)
+
     def test_escaping_handback_path_is_unsupported(self):
         self.api.docs["base"] = self.api.document(["../outside.md"])
         result = self.run_report()
@@ -396,6 +457,21 @@ class OfflineReportTests(unittest.TestCase):
         self.assertIn("Unknown: changed files for Knowledge Base PR #54", result)
         self.assertIn("KB proposals unknown", result)
         self.assertIn("source PRs: unknown", result)
+
+    def test_incomplete_register_is_unknown(self):
+        for rows in (None, [None]):
+            with self.subTest(rows=rows):
+                self.api.register["repositories"] = rows
+                self.assertIn(
+                    "Unknown: public register unavailable or unsupported.",
+                    self.run_report(),
+                )
+
+    def test_missing_pr_number_is_unknown(self):
+        with mock.patch.object(self.api, "prs", return_value=[{"head": {}}]):
+            result = self.run_report()
+        self.assertIn("Unknown: open Knowledge Base proposals", result)
+        self.assertIn("KB proposals unknown", result)
 
     def test_missing_proposal_head_is_unknown(self):
         self.api.no_pr_head = True

@@ -69,6 +69,21 @@ class DictionaryLifecycleTests(unittest.TestCase):
     def test_unchanged_draft_frozen_and_deprecated_concepts_pass(self):
         self.run_gate(0)
 
+    def test_unavailable_base_cannot_skip_a_frozen_edit(self):
+        terms = self.documents['terms.json']
+        terms[1]['definition'] = 'Changed frozen meaning'
+        self.write_concepts('terms.json', terms)
+        for ref in ('origin/not-fetched', ''):
+            with self.subTest(ref=ref):
+                self.base = ref
+                self.assertIn(f"FREEZE: cannot read base {ref!r}", self.run_gate(1))
+
+    def test_dictionary_files_can_be_added_to_an_existing_tree(self):
+        self.base = subprocess.check_output(
+            ['git', '-C', str(self.root), 'mktree'], input='', text=True,
+        ).strip()
+        self.run_gate(0)
+
     def test_drafts_can_be_edited_removed_or_frozen(self):
         for filename, original in self.documents.items():
             for operation in ('edit', 'remove', 'freeze'):

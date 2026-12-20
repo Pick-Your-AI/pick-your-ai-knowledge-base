@@ -65,10 +65,21 @@ def load_head(path):
     return load_json_text(p.read_text(encoding="utf-8"), path)
 
 
+def base_paths(ref):
+    # Only a successful listing can establish that a dictionary file is new.
+    r = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "--name-only", ref, "--", UPPER, TERMS],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        err(f"FREEZE: cannot read base {ref!r}. Check the ref and fetch it if needed.")
+        return set()
+    return set(r.stdout.splitlines())
+
+
 def load_base(ref, path):
     r = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:{path}"], capture_output=True, text=True)
     if r.returncode != 0:
-        return {"concepts": []}  # file is new on this branch
+        err(f"FREEZE: cannot read {ref}:{path}")
+        return {"concepts": []}
     return load_json_text(r.stdout, f"{ref}:{path}")
 
 
@@ -326,9 +337,11 @@ def main():
     check_refs(all_ids, te, TERMS)
     check_deprecation_cycles(concepts)
     files = check_vocab(all_ids)
-    if a.base:
-        check_freeze(a.base, UPPER, up)
-        check_freeze(a.base, TERMS, te)
+    if a.base is not None:
+        paths = base_paths(a.base)
+        for path, head in ((UPPER, up), (TERMS, te)):
+            if path in paths:
+                check_freeze(a.base, path, head)
     report(concepts)
     report_ambiguous(te)
     frozen = sum(1 for c in concepts.values() if c.get("status") == "frozen")

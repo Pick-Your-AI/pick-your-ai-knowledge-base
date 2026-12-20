@@ -496,9 +496,12 @@ notes: >-
   Volunteers ruleset 26186265 sets require_code_owner_review to false. Enforcement is configured separately.
   llms.inoculation_adopted, agents_md.references_kb_ssot and agents_md.inoculation_adopted remain false
   pending merge, Knowledge-Base#10/#11 consolidation and runtime fixture verification.
-  For Knowledge-Base#135, the shared pin remains 24ae6aa. Compared with Volunteers 5e93095b0d2155880e610bcc917b9951ef4c39cf,
-  volunteer now describes contribution and onboarding without inferring eligibility (README.md:40,56 and docs/volunteer-guide.md:13).
-  public_safe_intake now cites the guide for the public form and private repository guidance (README.md:41,54 and docs/volunteer-guide.md:5,7).
-  planned_nonprofit and legal_status_unverified retain historical citations to 24ae6aa README.md:15.
-  The README index entry also describes that revision. The 5e93095 README.md:34 disclaimer omits the specific US tax designation.
+  For Knowledge-Base#135, the shared pin remains 24ae6aa. The comparison revision is Volunteers 5e93095b0d2155880e610bcc917b9951ef4c39cf.
+  At 5e93095, README.md:31,40,56 and docs/volunteer-guide.md:13 support the volunteer wording on contributions,
+  what an application promises and onboarding. They do not define eligibility.
+  README.md:41,54 and docs/volunteer-guide.md:5,7 support public_safe_intake, including the exclusion of private repositories.
+  The README index entry and both legal terms still describe 24ae6aa. Both terms cite README.md:15 at that revision.
+  For planned_nonprofit, the 5e93095 disclaimer (README.md:34) omits US 501(c)(3) intent.
+  For legal_status_unverified, it refers to formal nonprofit recognition and charitable donation eligibility
+  where the earlier text referred to tax-exempt recognition and tax-deductible donation eligibility.
   Volunteers leads need to confirm the intended wording or provide a current source before those terms are treated as current.

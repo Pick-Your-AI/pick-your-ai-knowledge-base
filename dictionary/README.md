@@ -28,6 +28,24 @@ The consolidated vocabulary, index, and roadmap of Pick Your AI. Future agents a
 
 Run locally: `pip install pyyaml && python3 scripts/check_dictionary.py --base origin/main`
 
+## Review index coverage
+
+From the repository root, run the read-only report to compare public repositories' source indexes with their hand-backs and open proposals. You need Python 3.11 or later, `uv` and an authenticated `gh` CLI with access to public GitHub.
+
+```sh
+uv run scripts/report_index_coverage.py
+```
+
+The report pins the source and receiving revisions and compares each receiving revision separately. Use `--source ID@SHA` and `--receiving SHA` to reproduce particular commits, and `--pr NUMBER` to limit proposals to one open PR. The SHAs must be full 40-character lowercase commit IDs.
+
+The report counts covered paths and lists declared paths missing from the source tree, existing source links without individual hand-back entries and source links missing from the tree. It shows matching open PRs where available. GitHub submitted reviews and YAML readiness are separate, and the review summary is not a branch protection decision. Do not add findings from different receiving revisions together.
+
+The comparison supports literal repository-relative links in single-link bullets and in the first column of tables headed `Path`. It removes fragments, deduplicates paths and recognizes directories. Grouped and navigation links are flagged for review. Unsupported syntax and incomplete reads can make results unknown.
+
+To clear a missing entry, add an individual `index` entry to the hand-back or correct the source index link. To clear a broken declaration, correct the hand-back path or restore the source path. Re-run the report against the updated revisions.
+
+This report is advisory and does not change files or block merges. `dictionary-gate` continues to validate dictionary and hand-back rules, but does not compare source index links with hand-back entries.
+
 ## Flow
 
 1. Each repo has hand-off issues linked from the matching epics here (#6 index, #7 glossary, #8 CODEOWNERS, #9 dictionary, #11 llms.txt + `AGENTS.md`, roadmap #10).

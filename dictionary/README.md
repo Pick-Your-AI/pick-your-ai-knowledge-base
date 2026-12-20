@@ -28,6 +28,16 @@ The consolidated vocabulary, index, and roadmap of Pick Your AI. Future agents a
 
 Run locally: `pip install pyyaml && python3 scripts/check_dictionary.py --base origin/main`
 
+## Audit the tracker offline
+
+Run the [reconciliation script](../scripts/reconcile_handbacks.py) from a Knowledge Base checkout with PyYAML installed. Supply a local default-branch revision, an exported inventory of repositories, and one JSON export per issue listed under `tracker` and `epics` in [epics.json](epics.json). Each export needs `number` and `body`. The inventory is an array of records with `name` and optional `isArchived`. For a confirmed rename, pass `--renames` with a JSON object mapping the former name to the current name.
+
+```sh
+python3 scripts/reconcile_handbacks.py --ref origin/main --inventory inventory.json issues/*.json
+```
+
+The JSON report compares checked rows with ready files at that commit and flags missing rows, duplicates and name changes. Inventory-only repositories are listed separately for scope review. A checked row with a missing or draft file needs review. The current snapshot alone cannot establish when or why the state changed. Keep exports and reports containing private repository names local. The command writes its report to stdout. It ignores example rows inside fenced code blocks and HTML comments. It requires Git with `--no-lazy-fetch` support and all input Git objects already present locally. Missing objects produce an input error.
+
 ## Flow
 
 1. Each repo has hand-off issues linked from the matching epics here (#6 index, #7 glossary, #8 CODEOWNERS, #9 dictionary, #11 llms.txt + `AGENTS.md`, roadmap #10).

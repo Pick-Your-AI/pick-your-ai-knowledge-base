@@ -334,4 +334,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Draft. terms now hold all 41 entries of the bridge GLOSSARY.md (bridge #10 and #12); none reuses an existing term.* ID because none has the same meaning. Before handback: ready, the bridge needs a local roadmap (local_docs.roadmap), CODEOWNERS for its lead (bridge #11) and the llms block (bridge #13)."
+notes: "Draft. terms now hold all 43 entries of the bridge GLOSSARY.md (bridge #10 and #12); none reuses an existing term.* ID because none has the same meaning. Before handback: ready, the bridge needs a local roadmap (local_docs.roadmap), CODEOWNERS for its lead (bridge #11) and the llms block (bridge #13)."

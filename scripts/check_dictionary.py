@@ -2,7 +2,8 @@
 """Gate for the Pick Your AI dictionary (Knowledge-Base).
 
 Checks
-  1. dictionary/upper.json and dictionary/terms.json: shape, unique IDs, references resolve.
+  1. dictionary/upper.json and dictionary/terms.json: shape, unique IDs, references resolve,
+     and replacement chains have no cycles.
   2. vocab/<repo>.yaml hand-back files: shape, required issue links, attachments resolve, and a
      CODEOWNERS entry for the exact path that names the file's lead (so a renamed or new hand-back
      path cannot merge without its lead's review or miss its tracker row silently).
@@ -21,6 +22,7 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path, PurePosixPath
 
 try:
@@ -63,10 +65,21 @@ def load_head(path):
     return load_json_text(p.read_text(encoding="utf-8"), path)
 
 
+def base_paths(ref):
+    # Only a successful listing can establish that a dictionary file is new.
+    r = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "--name-only", ref, "--", UPPER, TERMS],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        err(f"FREEZE: cannot read base {ref!r}. Check the ref and fetch it if needed.")
+        return set()
+    return set(r.stdout.splitlines())
+
+
 def load_base(ref, path):
     r = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:{path}"], capture_output=True, text=True)
     if r.returncode != 0:
-        return {"concepts": []}  # file is new on this branch
+        err(f"FREEZE: cannot read {ref}:{path}")
+        return {"concepts": []}
     return load_json_text(r.stdout, f"{ref}:{path}")
 
 
@@ -101,6 +114,18 @@ def check_refs(all_ids, concepts, path):
         d = c.get("deprecated_by")
         if d and d not in all_ids:
             err(f"{path} {cid}: deprecated_by -> unknown {d}")
+
+
+def check_deprecation_cycles(concepts):
+    # A replacement can itself be retired later, but the chain must end.
+    replacements = TopologicalSorter()
+    for cid, concept in concepts.items():
+        if concept.get("status") == "deprecated" and concept.get("deprecated_by"):
+            replacements.add(concept["deprecated_by"], cid)
+    try:
+        replacements.prepare()
+    except CycleError as e:
+        err("deprecated_by cycle: " + " -> ".join(e.args[1]))
 
 
 def is_repo_relative_path(val):
@@ -144,8 +169,6 @@ def check_freeze(ref, path, head):
             rest_c = {k: v for k, v in c.items() if k not in ("status", "deprecated_by")}
             if rest_h != rest_c:
                 err(f"FREEZE {path} {cid}: deprecation may only set status and deprecated_by")
-            elif h.get("deprecated_by") == cid:
-                err(f"FREEZE {path} {cid}: deprecated_by cannot reference itself")
         else:
             err(f"FREEZE {path} {cid}: frozen concept moved back to {h.get('status')}")
 
@@ -308,16 +331,20 @@ def main():
     a = ap.parse_args()
     up = check_concepts(load_head(UPPER), UPPER, ID_UPPER)
     te = check_concepts(load_head(TERMS), TERMS, ID_TERM)
-    all_ids = set(up) | set(te)
+    concepts = {**up, **te}
+    all_ids = set(concepts)
     check_refs(all_ids, up, UPPER)
     check_refs(all_ids, te, TERMS)
+    check_deprecation_cycles(concepts)
     files = check_vocab(all_ids)
-    if a.base:
-        check_freeze(a.base, UPPER, up)
-        check_freeze(a.base, TERMS, te)
-    report({**up, **te})
+    if a.base is not None:
+        paths = base_paths(a.base)
+        for path, head in ((UPPER, up), (TERMS, te)):
+            if path in paths:
+                check_freeze(a.base, path, head)
+    report(concepts)
     report_ambiguous(te)
-    frozen = sum(1 for c in {**up, **te}.values() if c.get("status") == "frozen")
+    frozen = sum(1 for c in concepts.values() if c.get("status") == "frozen")
     print(f"upper: {len(up)}  terms: {len(te)}  frozen: {frozen}  vocab files: {len(files)}")
     for n in notes:
         print(n)

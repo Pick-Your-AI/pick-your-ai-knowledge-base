@@ -10,13 +10,14 @@ import json
 import posixpath
 import re
 import subprocess
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import yaml
 
 ORG = "Pick-Your-AI"
 KB = "pick-your-ai-knowledge-base"
 REGISTER = "governance/repository-register.json"
+TABLE_HEADERS = {"path", "source", "definition source", "location"}
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^\s()]+)\)")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 
@@ -26,7 +27,12 @@ def local_path(target, index_path):
     url = urlsplit(target)
     if url.scheme or url.netloc or target.startswith(("/", "#")):
         return None
-    if url.query or not url.path or "%" in url.path or "\\" in url.path:
+    if (
+        url.query
+        or not url.path
+        or any(c in url.path for c in "%`\\")
+        or not url.path.isprintable()
+    ):
         raise ValueError("unsupported link destination")
     path = posixpath.normpath(posixpath.join(posixpath.dirname(index_path), url.path))
     if path in (".", "..") or path.startswith("../"):
@@ -43,7 +49,10 @@ def parse_index(text, index_path):
         if re.match(r"^(```|~~~)", stripped):
             fenced = not fenced
             continue
-        if fenced or not stripped:
+        if fenced:
+            continue
+        if not stripped:
+            table = False
             continue
         h = re.match(r"^#{1,6}\s+(.+)$", stripped)
         if h:
@@ -52,7 +61,7 @@ def parse_index(text, index_path):
             continue
         if stripped.startswith("|"):
             cells = [c.strip() for c in stripped.strip("|").split("|")]
-            if cells and cells[0].lower() == "path":
+            if cells and cells[0].lower() in TABLE_HEADERS:
                 table = True
                 continue
             if re.fullmatch(r"[| :\-]+", stripped):
@@ -62,7 +71,10 @@ def parse_index(text, index_path):
                 continue
             content = cells[0] if cells else ""
             # Only a literal link occupying the first column is supported.
-            if not re.fullmatch(r"\[[^\]]+\]\([^\s()]+\)", content):
+            if len(LINK.findall(content)) > 1:
+                notices.append(f"line {number}: grouped links in table for review")
+                continue
+            if not LINK.fullmatch(content):
                 notices.append(f"line {number}: unsupported table row")
                 continue
         elif re.match(r"^[-*+]\s+", stripped):
@@ -82,11 +94,12 @@ def parse_index(text, index_path):
         if re.search(r"\[[^\]]+\]\s*\[[^\]]*\]", content):
             notices.append(f"line {number}: unsupported reference link")
             continue
-        if len(links) != 1:
-            if links or "[" in content:
-                notices.append(
-                    f"line {number}: grouped or unsupported links for review"
-                )
+        if len(links) > 1:
+            notices.append(f"line {number}: grouped links for review")
+            continue
+        if not links:
+            if "[" in content:
+                notices.append(f"line {number}: unsupported link syntax")
             continue
         if re.search(r"\b(nav|navigation|contents|quick links)\b", heading):
             notices.append(f"line {number}: navigation link for review")
@@ -100,18 +113,21 @@ def parse_index(text, index_path):
             paths.add(path)
     if fenced:
         notices.append("unterminated code fence")
-    if not paths and not notices:
+    if not paths:
         notices.append("unsupported index: no recognizable entries")
     return paths, notices
 
 
 def compare(source_paths, declared_paths, tree_paths, complete=True):
     """Independent set comparison; unknown observations are None, never empty sets."""
-    norm = lambda values: {p.rstrip("/") for p in values}
+
+    def norm(values):
+        return {p.rstrip("/") for p in values}
+
     source, declared = norm(source_paths), norm(declared_paths)
     tree = norm(tree_paths) if tree_paths is not None else None
     return {
-        "covered": source & declared if complete else None,
+        "covered": source & declared & tree if complete and tree is not None else None,
         "unlisted": (source & tree) - declared
         if complete and tree is not None
         else None,
@@ -132,18 +148,30 @@ class GitHub:
         )
         data = json.loads(raw)
         if pages:
-            if not isinstance(data, list) or any(not isinstance(p, list) for p in data):
+            if (
+                not isinstance(data, list)
+                or not data
+                or any(not isinstance(p, list) for p in data)
+            ):
                 raise ValueError("incomplete paginated result")
-            return [row for page in data for row in page]
+            rows = [row for page in data for row in page]
+            if any(not isinstance(row, dict) for row in rows):
+                raise ValueError("invalid row in paginated result")
+            return rows
+        if not isinstance(data, dict):
+            raise TypeError("expected a GitHub object")
         return data
 
     def blob(self, repo, path, sha):
-        result = self.get(f"repos/{ORG}/{repo}/contents/{path}?ref={sha}")
+        result = self.get(f"repos/{ORG}/{repo}/contents/{quote(path)}?ref={sha}")
         if result.get("encoding") != "base64" or not isinstance(
             result.get("content"), str
         ):
             raise ValueError("unreadable blob")
-        return base64.b64decode(result["content"], validate=False).decode("utf-8")
+        data = base64.b64decode("".join(result["content"].split()), validate=True)
+        if result.get("size") != len(data):
+            raise ValueError("incomplete blob")
+        return data.decode("utf-8")
 
     def tree(self, repo, sha):
         result = self.get(f"repos/{ORG}/{repo}/git/trees/{sha}?recursive=1")
@@ -151,7 +179,12 @@ class GitHub:
             result.get("tree"), list
         ):
             raise ValueError("incomplete tree")
-        if any(item.get("type") not in ("tree", "blob") for item in result["tree"]):
+        if any(
+            not isinstance(item, dict)
+            or item.get("type") not in ("tree", "blob")
+            or not isinstance(item.get("path"), str)
+            for item in result["tree"]
+        ):
             raise ValueError("unsupported source tree entry")
         return {item["path"] for item in result["tree"]}
 
@@ -163,19 +196,43 @@ class GitHub:
             f"repos/{ORG}/{repo}/pulls/{number}/files?per_page=100", pages=True
         )
 
-    def review(self, repo, number):
-        reviews = self.get(
-            f"repos/{ORG}/{repo}/pulls/{number}/reviews?per_page=100", pages=True
+    def review(self, repo, number, expected_head):
+        """Read GitHub's review decision for the specific proposal head."""
+        query = """
+        query($owner: String!, $name: String!, $number: Int!) {
+          repository(owner: $owner, name: $name) {
+            pullRequest(number: $number) { headRefOid state reviewDecision }
+          }
+        }"""
+        raw = subprocess.check_output(
+            [
+                "gh",
+                "api",
+                "--hostname",
+                "github.com",
+                "graphql",
+                "-f",
+                f"query={query}",
+                "-f",
+                f"owner={ORG}",
+                "-f",
+                f"name={repo}",
+                "-F",
+                f"number={number}",
+            ],
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=90,
         )
-        # This is a summary of submitted reviews, not branch-protection approval.
-        states = sorted(
-            {
-                r.get("state", "UNKNOWN")
-                for r in reviews
-                if r.get("state") != "COMMENTED"
-            }
-        )
-        return ", ".join(states) if states else "no submitted review decision"
+        response = json.loads(raw)
+        pr = response["data"]["repository"]["pullRequest"]
+        if (
+            response.get("errors")
+            or pr["headRefOid"] != expected_head
+            or pr["state"] != "OPEN"
+        ):
+            return "unknown"
+        return pr["reviewDecision"] or "no review decision"
 
 
 def gh_errors():
@@ -207,8 +264,10 @@ def checked_files(api, repo, pr):
         or detail.get("state") != "open"
         or not isinstance(detail.get("changed_files"), int)
         or detail["changed_files"] != len(files)
-        or not pr.get("head", {}).get("sha")
-        or detail.get("head", {}).get("sha") != pr["head"]["sha"]
+        or not (pr.get("head") or {}).get("sha")
+        or (detail.get("head") or {}).get("sha") != pr["head"]["sha"]
+        or any(not f.get("filename") or not f.get("status") for f in files)
+        or len({f["filename"] for f in files}) != len(files)
     ):
         raise ValueError("incomplete or stale PR file list")
     return files
@@ -251,8 +310,10 @@ def submission(api, sha, path, kb_tree):
             or not isinstance(r.get("path"), str)
             or not r["path"]
             or r["path"].startswith("/")
+            or any(part in (".", "..") for part in r["path"].split("/"))
+            or not r["path"].isprintable()
             or posixpath.normpath(r["path"].rstrip("/")) != r["path"].rstrip("/")
-            or any(c in r["path"] for c in "?#%\\")
+            or any(c in r["path"] for c in "?#%`\\")
             for r in doc["index"]
         ):
             raise ValueError("invalid index rows")
@@ -264,9 +325,20 @@ def submission(api, sha, path, kb_tree):
 def fmt_paths(paths):
     if paths is None:
         return "unknown"
-    return (
-        ", ".join(f"`{p.replace('`', '')}`" for p in sorted(paths)) if paths else "none"
-    )
+    return ", ".join(f"`{p}`" for p in sorted(paths)) if paths else "none"
+
+
+def source_proposals(api, name, all_prs, known_files, selected_pr):
+    """List candidate source changes, reusing the KB inventory when KB is the source."""
+    reuse = name == KB and selected_pr is None
+    prs = all_prs if reuse else api.prs(name)
+    changes = []
+    for pr in prs:
+        files = known_files[pr["number"]] if reuse else checked_files(api, name, pr)
+        if files is None:
+            return None
+        changes.append((pr, {f["filename"] for f in files if f["status"] != "removed"}))
+    return changes
 
 
 def build_report(api, source=None, receiving=None, pr_number=None):
@@ -274,7 +346,7 @@ def build_report(api, source=None, receiving=None, pr_number=None):
     out = [
         "# Source index coverage",
         "",
-        "Advisory only; each receiving revision is compared independently.",
+        "This advisory report compares each receiving revision independently.",
         "",
     ]
     repos = safe(
@@ -368,7 +440,6 @@ def build_report(api, source=None, receiving=None, pr_number=None):
             continue
         tree = safe(lambda name=name, head=head: api.tree(name, head))
         snapshots = [("main", kb_sha, None, main_tree)]
-        missing_pr_head = False
         for pr in prs:
             files = pr_files[pr["number"]]
             if files is None or not any(
@@ -376,11 +447,9 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                 for f in files
             ):
                 continue
-            sha = pr.get("head", {}).get("sha")
-            if not sha:
-                missing_pr_head = True
-                out += [f"Unknown: PR #{pr['number']} head unavailable.", ""]
-                continue
+            sha = pr["head"][
+                "sha"
+            ]  # checked_files verified the head and changed files.
             if sha not in tree_cache:
                 tree_cache[sha] = safe(lambda sha=sha: api.tree(KB, sha))
             snapshots.append(
@@ -400,38 +469,33 @@ def build_report(api, source=None, receiving=None, pr_number=None):
             and compare(set(), {row["path"] for row in doc["index"]}, tree)["broken"]
             for _, _, _, doc, _ in docs
         )
-        source_prs = safe(lambda name=name: api.prs(name)) if needs_source_prs else []
         source_changes = None
-        if source_prs is not None:
-            source_changes = []
-            for p in source_prs:
-                files = safe(lambda name=name, p=p: checked_files(api, name, p))
-                if files is None:
-                    source_changes = None
-                    break
-                source_changes.append(
-                    (
-                        p,
-                        {
-                            f.get("filename")
-                            for f in files
-                            if f.get("status") != "removed"
-                        },
-                    )
-                )
+        if needs_source_prs and not (
+            name == KB and prs_incomplete and pr_number is None
+        ):
+            source_changes = safe(
+                lambda name=name: source_proposals(api, name, prs, pr_files, pr_number)
+            )
         for label, sha, pr, doc, error in docs:
             out += [f"### {label} · `{sha}`", ""]
+            if pr:
+                review = safe(
+                    lambda pr=pr, sha=sha: api.review(KB, pr["number"], sha), "unknown"
+                )
+                out += [
+                    f"GitHub review: {'draft; ' if pr.get('draft') else ''}{review}."
+                ]
             if error:
                 out += [f"Submission: {error}.", ""]
                 continue
-            readiness = f"handback={doc.get('handback', 'unknown')}; freeze_request={doc.get('freeze_request', 'unknown')}"
-            if pr:
-                review = safe(lambda pr=pr: api.review(KB, pr["number"]), "unknown")
-                out += [
-                    f"GitHub review: {'draft; ' if pr.get('draft') else ''}{review}. YAML readiness: {readiness}."
-                ]
-            else:
-                out += [f"YAML readiness: {readiness}."]
+            status = doc.get("handback")
+            if status not in ("ready", "draft"):
+                status = "unknown"
+            freeze = doc.get("freeze_request")
+            requested = len(freeze) if isinstance(freeze, list) else "unknown"
+            out += [
+                f"YAML readiness: handback={status}, requested freezes={requested}."
+            ]
             declared = {r["path"] for r in doc["index"]}
             broken = compare(set(), declared, tree)["broken"]
             out += [
@@ -488,9 +552,11 @@ def build_report(api, source=None, receiving=None, pr_number=None):
             result = compare(linked, declared, tree, not unsupported)
             covered = result["covered"]
             out += [f"- Covered: {len(covered) if covered is not None else 'unknown'}"]
+            if covered:
+                out += ["  - Covered paths: " + fmt_paths(covered)]
             for key, title in (
-                ("unlisted", "Existing source links without individual entries"),
                 ("source_absent", "Source links absent from source tree"),
+                ("unlisted", "Existing source links without individual entries"),
             ):
                 value = result[key]
                 out += [
@@ -498,7 +564,10 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                 ]
             # Group paths by matching proposal to keep large indexes readable.
             groups = {}
+            nested = set()
             for missing in sorted(result["unlisted"] or set()):
+                if any(missing.startswith(d.rstrip("/") + "/") for d in declared):
+                    nested.add(missing)
                 matches = tuple(
                     f"[#{other['number']}](https://github.com/{ORG}/{KB}/pull/{other['number']})"
                     for _, _, other, candidate, err in docs
@@ -511,7 +580,6 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                 groups.setdefault(matches, set()).add(missing)
             unknown_prs = (
                 prs_incomplete
-                or missing_pr_head
                 or any(v is None for v in pr_files.values())
                 or any(
                     other and err and err != "absent" for _, _, other, _, err in docs
@@ -529,7 +597,12 @@ def build_report(api, source=None, receiving=None, pr_number=None):
                 )
                 if matches and unknown_prs:
                     match_text += " (additional matches unknown)"
-                out += [f"  - KB proposals {match_text}: {fmt_paths(paths)}"]
+                affected = fmt_paths(paths) if len(groups) > 1 else "all paths above"
+                out += [f"  - KB proposals {match_text}: {affected}"]
+            if nested:
+                out += [
+                    f"- Review possible grouping under a declared directory: {fmt_paths(nested)}"
+                ]
             if notices:
                 out += ["- Review index syntax: " + "; ".join(notices)]
             out.append("")
@@ -544,6 +617,8 @@ def main():
     parser.add_argument("--receiving", help="40-character Knowledge Base commit SHA")
     parser.add_argument("--pr", type=int, help="limit proposals to this open PR number")
     args = parser.parse_args()
+    if args.pr is not None and args.pr < 1:
+        parser.error("--pr must be a positive pull request number")
     source = None
     if args.source:
         match = re.fullmatch(r"(\d+)@([0-9a-f]{40})", args.source)

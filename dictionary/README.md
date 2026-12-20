@@ -36,11 +36,17 @@ From the repository root, run the read-only report to compare public repositorie
 uv run scripts/report_index_coverage.py
 ```
 
-The report pins the source and receiving revisions and compares each receiving revision separately. Use `--source ID@SHA` and `--receiving SHA` to reproduce particular commits, and `--pr NUMBER` to limit proposals to one open PR. The SHAs must be full 40-character lowercase commit IDs.
+The report uses the public register's repository IDs and original submission paths, including names retained after a rename. It pins the source and receiving revisions and compares each receiving revision separately. Use `--source ID@SHA` and `--receiving SHA` with full 40-character lowercase commit IDs. Use `--pr NUMBER` to limit the comparison to the baseline and one open Knowledge Base proposal. The proposal uses its live head. For example, to check the [website sample in #133](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/133) while #54 is open, run
 
-The report counts covered paths and lists declared paths missing from the source tree, existing source links without individual hand-back entries and source links missing from the tree. It shows matching open PRs where available. GitHub submitted reviews and YAML readiness are separate, and the review summary is not a branch protection decision. Do not add findings from different receiving revisions together.
+```sh
+uv run scripts/report_index_coverage.py \
+  --source 1422238606@09fa9429ea834ba7cff69d5f9f6e22a844d91194 \
+  --receiving ead3791e22ce730290c30b6f020502c186b9ce38 --pr 54
+```
 
-The comparison supports literal repository-relative links in single-link bullets and in the first column of tables headed `Path`. It removes fragments, deduplicates paths and recognizes directories. Grouped and navigation links are flagged for review. Unsupported syntax and incomplete reads can make results unknown.
+The report lists covered paths, declared paths missing from the source tree, existing source links without individual hand-back entries and source links missing from the tree. It shows matching open PRs where available. Check GitHub's review decision for the inspected head separately from YAML readiness. Do not add findings from different receiving revisions together.
+
+The comparison supports literal repository-relative links in single-link bullets and in the first column of tables headed `Path`, `Source`, `Definition source` or `Location`. It removes fragments, deduplicates paths and recognizes directories. Review grouped and navigation links separately. They are excluded from the count. An individual file under a listed directory may already be covered by that grouping. Unsupported formats and incomplete reads yield `unknown` for affected results.
 
 To clear a missing entry, add an individual `index` entry to the hand-back or correct the source index link. To clear a broken declaration, correct the hand-back path or restore the source path. Re-run the report against the updated revisions.
 

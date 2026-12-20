@@ -33,6 +33,26 @@ class IndexParsingTests(unittest.TestCase):
         self.assertEqual(paths, {"docs/guide.md", "docs/reference"})
         self.assertEqual(notices, [])
 
+    def test_supported_table_headers_deduplicate_fragments(self):
+        for header in ("Source", "Location", "Definition source", "Path"):
+            with self.subTest(header=header):
+                paths, notices = report.parse_index(
+                    f"| {header} | Notes |\n| --- | --- |\n"
+                    "| [Guide](docs/guide.md#intro) | First |\n"
+                    "| [Guide](docs/guide.md#more) | Second |\n",
+                    "INDEX.md",
+                )
+                self.assertEqual(paths, {"docs/guide.md"})
+                self.assertFalse(notices)
+
+    def test_grouped_links_in_table_cell_are_flagged(self):
+        _, notices = report.parse_index(
+            "| Source | Notes |\n| --- | --- |\n"
+            "| [One](one.md) and [Two](two.md) | Group |\n",
+            "INDEX.md",
+        )
+        self.assertTrue(notices)
+
     def test_grouping_navigation_and_tables_are_flagged(self):
         examples = (
             "| Dataset | Documentation |\n| --- | --- |\n| One | [Read](data/one.md) |\n",
@@ -73,6 +93,12 @@ class IndexComparisonTests(unittest.TestCase):
         self.assertEqual(result["covered"], {"docs/listed.md"})
         self.assertEqual(result["unlisted"], {"docs/unlisted.md"})
         self.assertEqual(result["broken"], {"docs/deleted.md"})
+
+    def test_declared_link_absent_from_tree_is_not_covered(self):
+        result = report.compare({"docs/missing.md"}, {"docs/missing.md"}, set())
+        self.assertEqual(result["broken"], {"docs/missing.md"})
+        self.assertEqual(result["source_absent"], {"docs/missing.md"})
+        self.assertEqual(result["covered"], set())
 
     def test_directory_entries_are_recognized(self):
         result = report.compare(
@@ -121,6 +147,7 @@ class FakeGitHub:
         self.no_index = False
         self.no_pr_head = False
         self.partial_files = False
+        self.review_calls = []
 
     @staticmethod
     def document(paths):
@@ -205,11 +232,21 @@ class FakeGitHub:
             {"filename": self.path, "status": "removed" if number == 55 else "modified"}
         ]
 
-    def review(self, repo, number):
+    def review(self, repo, number, expected_head):
+        self.review_calls.append((repo, number, expected_head))
         return "APPROVED"
 
 
 class GitHubReadTests(unittest.TestCase):
+    def test_short_content_is_not_a_complete_index(self):
+        client = report.GitHub()
+        response = {"encoding": "base64", "content": "QUJD\n", "size": 4}
+        with mock.patch.object(client, "get", return_value=response):
+            with self.assertRaises(ValueError):
+                client.blob("example", "INDEX.md", "head")
+            response["size"] = 3
+            self.assertEqual(client.blob("example", "INDEX.md", "head"), "ABC")
+
     def test_truncated_or_malformed_tree_is_not_treated_as_complete(self):
         client = report.GitHub()
         for response in (
@@ -223,6 +260,25 @@ class GitHubReadTests(unittest.TestCase):
                 self.assertRaises(ValueError),
             ):
                 client.tree("example", "source")
+
+    def test_review_decision_requires_the_expected_head(self):
+        client = report.GitHub()
+        response = {
+            "data": {
+                "repository": {
+                    "pullRequest": {
+                        "headRefOid": "head-a",
+                        "state": "OPEN",
+                        "reviewDecision": "APPROVED",
+                    }
+                }
+            }
+        }
+        with mock.patch.object(
+            report.subprocess, "check_output", return_value=json.dumps(response)
+        ):
+            self.assertEqual(client.review("example", 54, "head-a"), "APPROVED")
+            self.assertEqual(client.review("example", 54, "head-b"), "unknown")
 
     def test_paginated_shape_failure_is_unknown(self):
         client = report.GitHub()
@@ -262,6 +318,7 @@ class OfflineReportTests(unittest.TestCase):
         self.assertIn("Covered: 2", proposal)
         self.assertIn("Existing source links without individual entries (0)", proposal)
         self.assertIn("GitHub review: draft; APPROVED", proposal)
+        self.assertIn((report.KB, 54, "proposal"), self.api.review_calls)
         self.assertIn("YAML readiness: handback=draft", proposal)
         self.assertIn("Submission: absent", deleted)
 
@@ -311,6 +368,28 @@ class OfflineReportTests(unittest.TestCase):
                     "Existing source links without individual entries (unknown)", result
                 )
 
+    def test_parent_directory_does_not_hide_individual_source_links(self):
+        self.api.docs["base"] = self.api.document(["docs/"])
+        result = self.run_report()
+        main = result.split("### main")[1].split("### [PR #54]")[0]
+        self.assertIn("declared directory", main.lower())
+        self.assertIn("docs/a.md", main)
+        self.assertIn("docs/b.md", main)
+
+    def test_escaping_handback_path_is_unsupported(self):
+        self.api.docs["base"] = self.api.document(["../outside.md"])
+        result = self.run_report()
+        main = result.split("### main")[1].split("### [PR #54]")[0]
+        self.assertIn("unknown", main.lower())
+        self.assertNotIn("Declared paths absent from source (1): `../outside.md`", main)
+
+    def test_navigation_only_index_has_unknown_unlisted_count(self):
+        self.api.index = "## Navigation\n- [Home](docs/a.md)\n"
+        result = self.run_report()
+        self.assertIn(
+            "Existing source links without individual entries (unknown)", result
+        )
+
     def test_partial_pr_file_list_is_unknown(self):
         self.api.partial_files = True
         result = self.run_report()
@@ -329,6 +408,19 @@ class OfflineReportTests(unittest.TestCase):
             self.api, source=(123, "source"), receiving="base", pr_number=999
         )
         self.assertIn("Unknown: PR #999", result)
+        self.assertIn("KB proposals unknown", result)
+
+    def test_same_repository_source_uses_verified_file_inventory(self):
+        pr = {"number": 50}
+        files = {50: [{"filename": "llms.txt", "status": "added"}]}
+        with mock.patch.object(self.api, "prs", side_effect=AssertionError):
+            self.assertEqual(
+                report.source_proposals(self.api, report.KB, [pr], files, None),
+                [(pr, {"llms.txt"})],
+            )
+            self.assertIsNone(
+                report.source_proposals(self.api, report.KB, [pr], {50: None}, None)
+            )
 
     def test_nonpublic_or_unregistered_id_never_resolves(self):
         self.api.register["repositories"][0]["visibility"] = "private"

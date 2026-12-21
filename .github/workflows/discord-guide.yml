@@ -6,6 +6,7 @@ on:
       - 'scripts/build_guides.py'
       - 'scripts/guides/**'
       - 'scripts/check_discord_guide.py'
+      - 'tests/test_check_discord_guide.py'
       - '.github/workflows/discord-guide.yml'
   push:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - 'scripts/build_guides.py'
       - 'scripts/guides/**'
       - 'scripts/check_discord_guide.py'
+      - 'tests/test_check_discord_guide.py'
       - '.github/workflows/discord-guide.yml'
   workflow_dispatch:
 
@@ -34,3 +36,5 @@ jobs:
           sudo apt-get install -y --no-install-recommends poppler-utils python3-bs4 python3-markdown
       - name: Check published guide files
         run: /usr/bin/python3 scripts/check_discord_guide.py
+      - name: Test guide checker
+        run: /usr/bin/python3 -m unittest discover -s tests -p 'test_check_discord_guide.py' -v

@@ -50,25 +50,32 @@ def checked_blocks(source):
             yield text
 
 
-def check():
-    source = parse_html(markdown.markdown((GUIDE / "README.md").read_text(), extensions=["tables", "fenced_code"]))
+def check(guide=GUIDE):
+    source = parse_html(
+        markdown.markdown((guide / "README.md").read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
+    )
     names = [f"{PREFIX}.{extension}" for extension in ("html", "pdf", "docx")]
     linked = {link.get("href") for link in source.select("a[href]")}
     errors = [f"README is missing a link to {name}" for name in [*names, WALKTHROUGH] if name not in linked]
 
-    walkthrough = parse_html((GUIDE / WALKTHROUGH).read_text())
+    walkthrough = parse_html((guide / WALKTHROUGH).read_text(encoding="utf-8"))
     ids = {node["id"] for node in walkthrough.select("[id]")}
-    navigation = [a["href"][1:] for a in walkthrough.select('a[href^="#"]') if a["href"] != "#"]
-    if not navigation or not walkthrough.h1:
+    sections = walkthrough.select("nav a")
+    if not sections or not walkthrough.h1:
         errors.append("Walkthrough needs a title and section navigation")
+    for link in sections:
+        href = link.get("href", "")
+        if not isinstance(href, str) or not href.startswith("#") or not href[1:].strip():
+            errors.append(f"Section link needs a fragment: {link.get_text(strip=True)}")
+    navigation = [a["href"][1:] for a in walkthrough.select('a[href^="#"]') if a["href"] != "#"]
     errors.extend(f"Walkthrough link has no target: #{anchor}" for anchor in sorted(set(navigation) - ids))
 
-    html, pdf, docx = [GUIDE / name for name in names]
+    html, pdf, docx = [guide / name for name in names]
     with ZipFile(docx) as archive:
         xml = ElementTree.fromstring(archive.read("word/document.xml"))
     word_text = " ".join(node.text or "" for node in xml.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t"))
     pdf_text = subprocess.check_output(["pdftotext", "-raw", str(pdf), "-"], text=True)
-    formats = {html: parse_html(html.read_text()).get_text(" "), pdf: pdf_text, docx: word_text}
+    formats = {html: parse_html(html.read_text(encoding="utf-8")).get_text(" "), pdf: pdf_text, docx: word_text}
     blocks = list(checked_blocks(source))
     for path, content in formats.items():
         actual = normalized(content)

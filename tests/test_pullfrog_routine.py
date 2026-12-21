@@ -61,6 +61,12 @@ class RoutineReviewTests(unittest.TestCase):
         workflow = yaml.safe_load(WORKFLOW.read_text())
         jobs = workflow["jobs"]
         self.assertEqual(workflow["env"]["REVIEW_ATTEMPT"], "primary")
+        self.assertEqual(
+            jobs["review"]["env"]["REVIEW_MODEL"], routine.ROLES["lead"][0]
+        )
+        self.assertEqual(
+            jobs["fallback_lead"]["env"]["REVIEW_MODEL"], routine.FALLBACKS["lead"][0]
+        )
         for first, retry in (
             ("specialist_a", "fallback_a"),
             ("specialist_b", "fallback_b"),
@@ -131,7 +137,7 @@ class RoutineReviewTests(unittest.TestCase):
                 routine.route()
                 self.assertEqual(outputs["role_" + slot], "tests")
                 self.assertEqual(outputs["model_" + slot], "anthropic/claude-sonnet")
-                self.assertEqual(outputs["fallback_" + slot], "openai/gpt-luna")
+                self.assertEqual(outputs["fallback_" + slot], "deepseek/deepseek-flash")
         pattern = routine.ROLES["tests"][1]
         self.assertRegex("anthropic/claude-sonnet-5-5", f"^{pattern}$")
         self.assertNotRegex("openai-compatible/ollama-cloud", f"^{pattern}$")
@@ -194,7 +200,9 @@ class ProviderRetryTests(unittest.TestCase):
             ):
                 backup, _ = routine.review_model(role)
                 self.assertNotEqual(model.split("/")[0], backup.split("/")[0])
-                self.assertIn(backup, {"openai/gpt-luna", "anthropic/claude-sonnet"})
+                self.assertIn(
+                    backup, {"deepseek/deepseek-flash", "anthropic/claude-sonnet"}
+                )
         with (
             patch.dict(os.environ, REVIEW_ATTEMPT="third"),
             self.assertRaises(ValueError),
@@ -250,9 +258,9 @@ class ProviderRetryTests(unittest.TestCase):
             (Path(folder) / "raw-context.json").write_text(json.dumps(packet))
             for model, verdict, covered in (
                 ("anthropic/claude-sonnet-5-5", "complete", 2),
-                ("openai/gpt-6-luna", "incomplete", 2),
-                ("openai/gpt-6-luna", "complete", 1),
-                ("openai/gpt-6-luna", "complete", 2),
+                ("deepseek/deepseek-flash", "incomplete", 2),
+                ("deepseek/deepseek-flash", "complete", 1),
+                ("deepseek/deepseek-flash", "complete", 2),
             ):
                 result = {"verdict": verdict, "findings": []}
                 receipt = {
@@ -265,7 +273,7 @@ class ProviderRetryTests(unittest.TestCase):
                 (Path(folder) / "receipt.json").write_text(json.dumps(receipt))
                 os.environ["RAW_RESULT"] = json.dumps(result)
                 if (
-                    model != "openai/gpt-6-luna"
+                    model != "deepseek/deepseek-flash"
                     or verdict != "complete"
                     or covered != 2
                 ):
@@ -284,7 +292,7 @@ class ProviderRetryTests(unittest.TestCase):
         report = dict(
             REVISIONS,
             role="lead",
-            model="openai/gpt-6-luna",
+            model="anthropic/claude-sonnet-5-5",
             focus_id=context.focus_digest(""),
             findings=[],
         )

@@ -215,7 +215,7 @@ jobs:
       ROLE: routine-lead-fallback
       REVIEW_ATTEMPT: fallback
       REVIEW_LANE: lead
-      REVIEW_MODEL: openai/gpt-luna
+      REVIEW_MODEL: anthropic/claude-sonnet
       SPECIALIST_A: ${{ needs.route.outputs.role_a }}
       SPECIALIST_B: ${{ needs.route.outputs.role_b }}
       REPORT_A: *report-a

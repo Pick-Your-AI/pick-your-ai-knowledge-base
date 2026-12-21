@@ -9,11 +9,11 @@ import sys
 from urllib.parse import quote
 
 # Keep the dispatch alias and the versioned model accepted by the guard together.
-LUNA = ("openai/gpt-luna", r"openai/gpt-[0-9]+(?:\.[0-9]+)*-luna")
+DEEPSEEK = ("deepseek/deepseek-flash", r"deepseek/deepseek-flash")
 SONNET = ("anthropic/claude-sonnet", r"anthropic/claude-sonnet-[0-9]+(?:-[0-9]+)*")
 
 ROLES = {
-    "behavior": (*LUNA,
+    "behavior": (*SONNET,
                  "Which changed execution path produces an incorrect result, and what input demonstrates it?"),
     "contracts": (*SONNET,
                   "Does the changed interface or permission contract break an existing caller? Trace one affected caller."),
@@ -23,18 +23,18 @@ ROLES = {
                       "Where do the client and server disagree about the changed protocol or serialization?"),
     "glm": ("openai-compatible/byok", r"openai-compatible/glm-[0-9][\w.:-]*",
             "Check the changed behavior against the stated acceptance criteria and identify one concrete failure."),
-    "lead": ("deepseek/deepseek-flash", r"deepseek/deepseek-flash",
+    "lead": (*DEEPSEEK,
              "Review the applicable diff against the linked issue. Verify each specialist finding against the supplied code and deduplicate. Cover any unanswered question yourself."),
 }
 
 # One alternate provider per role. A retry keeps the original question and scope.
 FALLBACKS = {
-    "behavior": SONNET,
-    "contracts": LUNA,
-    "tests": LUNA,
-    "compatibility": LUNA,
+    "behavior": DEEPSEEK,
+    "contracts": DEEPSEEK,
+    "tests": DEEPSEEK,
+    "compatibility": SONNET,
     "glm": SONNET,
-    "lead": LUNA,
+    "lead": SONNET,
 }
 
 

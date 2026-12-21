@@ -12,7 +12,7 @@ During the command rename, Discord may still show `/leave`. It opens the same pi
 
 ## The whole journey
 
-Anyone in the organization can follow a team's channel right away. Contributing takes two approvals: an owner lets you into our GitHub organization, then the team votes you in. Every approval or decline needs a written reason.
+Once an owner lets you into our GitHub organization, you can follow any channel listed in `#opt-in-channels`. To contribute to a listed team, ask to join and wait for the team vote. Every approval or decline needs a written reason.
 
 ```mermaid
 %% alt: Flowchart from joining Discord, through owner approval and the GitHub invitation, to following a team, or asking to join and being voted in
@@ -30,6 +30,14 @@ flowchart TD
   I -- Yes --> J["You're a maintainer<br/>or lead"]
   I -- No --> X
 ```
+
+## Restricted projects
+
+The bot omits restricted projects from public team listings, profiles and `#opt-in-channels`. You can't follow their channels, ask to join or volunteer through the bot. If you need access or want to give it up, contact an organization owner privately. An owner approves direct membership in each project separately.
+
+Only owners can use `/restricted` in `#owners-desk`. Copy the project slug from `/restricted list`. Use `members` to review membership, `audit` to check permissions and `history` to review recent changes.
+
+To `grant` or `revoke` direct membership, enter the slug, choose a linked member and give a reason in 10–500 characters. Check the private preview and confirm within ten minutes. Another team may still grant access after removal.
 
 ## Four levels
 
@@ -79,7 +87,7 @@ Choose **Volunteer to maintain or lead** and say why you'd be a good fit. Your r
 
 ## Leaving or stepping down
 
-Run `/leave-team`, pick a role, team or channel, and confirm. It takes effect right away.
+For listed teams, run `/leave-team`, pick a role, team or channel, and confirm. It takes effect right away.
 
 Stepping down moves you one level: lead to maintainer, or maintainer to contributor. The bot then asks the team for volunteers, without saying who left.
 
@@ -108,14 +116,14 @@ The bot guides you one step at a time, with a DM when you reach each one. Use `/
 | Command | What it does |
 |----|----|
 | `/join-org` | Join the organization or link your accounts |
-| `/leave-team` | Step down, leave a team or unfollow a channel |
+| `/leave-team` | Step down, leave a team or unfollow |
 | `/meetings` | See the next meeting and set your reminders |
 | `/profile edit` | Fill in your profile for our team page |
 | `/tips off` | Stop the tips; `/tips on` brings them back |
 
 ## Your @pickyour.ai mailbox
 
-Anyone on a team can ask for a mailbox with `/mail-request`. The team's leads and maintainers vote first, then an owner approves.
+Members of eligible teams can ask for a mailbox with `/mail-request`. The team's leads and maintainers vote first, then an owner approves.
 
 | Command | What it does |
 |----|----|
@@ -132,4 +140,4 @@ Leaving the organization turns the mailbox off.
 
 Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
 
-*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough.*
+*The restricted project instructions apply once the bridge update goes live. The rest of this guide reflects the bot documentation from December 14, 2026.*

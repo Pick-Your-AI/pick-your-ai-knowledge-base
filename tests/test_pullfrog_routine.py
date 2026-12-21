@@ -24,29 +24,40 @@ with patch.object(sys, "path", [str(SCRIPTS), *sys.path]), patch.dict(os.environ
 
 
 class RoutineReviewTests(unittest.TestCase):
-    def test_workflow_passes_each_selected_role_to_its_specialist_and_the_lead(self):
+    def binding(self, value, expected):
+        # Check the step or job supplying the value, ignoring YAML line wrapping.
+        self.assertTrue(value.startswith("${{") and value.endswith("}}"), value)
+        self.assertEqual(value[3:-2].split(), expected.split())
+
+    def test_workflow_keeps_questions_models_and_reports_in_their_own_slot(self):
         jobs = yaml.safe_load(WORKFLOW.read_text())["jobs"]
         for slot in ("a", "b"):
-            key = "role_" + slot
-            self.assertEqual(
-                jobs["route"]["outputs"][key], "${{ steps.select.outputs." + key + " }}"
-            )
-            assignment = "${{ needs.route.outputs." + key + " }}"
-            specialist = jobs["specialist_" + slot]
-            self.assertEqual(specialist["env"]["REVIEW_LANE"], assignment)
-            self.assertEqual(
-                jobs["review"]["env"]["SPECIALIST_" + slot.upper()], assignment
-            )
-            fallback = jobs["fallback_" + slot]
-            self.assertEqual(fallback["env"]["REVIEW_LANE"], assignment)
-            self.assertEqual(
-                fallback["env"]["REVIEW_MODEL"],
-                "${{ needs.route.outputs.fallback_" + slot + " }}",
-            )
-            self.assertIn("specialist_" + slot + ".outputs.retry", fallback["if"])
-            self.assertIn("fallback_" + slot, jobs["review"]["needs"])
+            first, backup = "specialist_" + slot, "fallback_" + slot
+            for field in ("role_", "model_", "fallback_"):
+                key = field + slot
+                self.binding(
+                    jobs["route"]["outputs"][key], "steps.select.outputs." + key
+                )
+            role = "needs.route.outputs.role_" + slot
+            for job, source in ((first, "model_"), (backup, "fallback_")):
+                env = jobs[job]["env"]
+                self.binding(env["REVIEW_LANE"], role)
+                self.binding(
+                    env["REVIEW_MODEL"], "needs.route.outputs." + source + slot
+                )
+            reports = [
+                f"needs.{job}.result == 'success' && needs.{job}.outputs.report"
+                for job in (first, backup)
+            ]
+            for lead in ("review", "fallback_lead"):
+                env = jobs[lead]["env"]
+                self.binding(env["SPECIALIST_" + slot.upper()], role)
+                self.assertTrue({first, backup}.issubset(jobs[lead]["needs"]))
+                self.binding(
+                    env["REPORT_" + slot.upper()], " || ".join([*reports, "''"])
+                )
 
-    def test_backups_use_the_same_guard_in_separate_jobs(self):
+    def test_workflow_retries_only_on_request_and_publishes_the_selected_lead(self):
         workflow = yaml.safe_load(WORKFLOW.read_text())
         jobs = workflow["jobs"]
         self.assertEqual(workflow["env"]["REVIEW_ATTEMPT"], "primary")
@@ -55,19 +66,51 @@ class RoutineReviewTests(unittest.TestCase):
             ("specialist_b", "fallback_b"),
             ("review", "fallback_lead"),
         ):
-            with self.subTest(retry=retry):
-                self.assertIn(first, jobs[retry]["needs"])
-                self.assertIn("!cancelled()", jobs[retry]["if"])
-                self.assertEqual(jobs[first]["steps"], jobs[retry]["steps"])
-                self.assertEqual(jobs[first]["permissions"], jobs[retry]["permissions"])
-                self.assertEqual(jobs[retry]["env"]["REVIEW_ATTEMPT"], "fallback")
-        for slot in ("A", "B"):
-            key = "REPORT_" + slot
-            self.assertEqual(
-                jobs["review"]["env"][key], jobs["fallback_lead"]["env"][key]
+            self.assertIn(first, jobs[retry]["needs"])
+            self.assertEqual(jobs[retry]["env"]["REVIEW_ATTEMPT"], "fallback")
+            self.assertCountEqual(
+                " ".join(jobs[retry]["if"].split()).split(" && "),
+                [
+                    "!cancelled()",
+                    f"needs.{first}.result == 'success'",
+                    f"needs.{first}.outputs.retry == 'true'",
+                ],
             )
-        self.assertIn("fallback_lead", jobs["publish"]["needs"])
-        self.assertIn("needs.fallback_lead.result == 'success'", jobs["publish"]["if"])
+            self.binding(jobs[first]["outputs"]["retry"], "steps.verify.outputs.retry")
+            # A retry must use the same restricted tools and verify its own result.
+            self.assertEqual(jobs[first]["steps"], jobs[retry]["steps"])
+            permissions = jobs[first]["permissions"]
+            self.assertEqual(permissions, jobs[retry]["permissions"])
+            self.assertEqual(
+                {k for k, v in permissions.items() if v == "write"}, {"id-token"}
+            )
+            for job in (first, retry):
+                self.binding(
+                    jobs[job]["outputs"]["report"], "steps.verify.outputs.report"
+                )
+            steps = {s["id"]: s for s in jobs[first]["steps"] if "id" in s}
+            agent = steps["agent"]
+            self.binding(agent["with"]["model"], "env.REVIEW_MODEL")
+            self.binding(agent["continue-on-error"], "env.REVIEW_ATTEMPT == 'primary'")
+            # The conclusion can be success after continue-on-error masks a failure.
+            verify = steps["verify"]["env"]
+            self.binding(verify["AGENT_OUTCOME"], "steps.agent.outcome")
+            self.binding(verify["RAW_RESULT"], "steps.agent.outputs.result")
+        publish = jobs["publish"]
+        self.assertIn("fallback_lead", publish["needs"])
+        self.assertIn(
+            "(needs.review.outputs.retry != 'true' || needs.fallback_lead.result == 'success')",
+            " ".join(publish["if"].split()),
+        )
+        env = publish["steps"][-1]["env"]
+        self.binding(
+            env["REVIEW_RESULT"],
+            "needs.review.outputs.report || needs.fallback_lead.outputs.report",
+        )
+        self.binding(
+            env["REVIEW_ATTEMPT"],
+            "needs.review.outputs.retry == 'true' && 'fallback' || 'primary'",
+        )
 
     def test_tests_specialist_in_either_slot_and_manual_dispatch(self):
         for requested, files, slot in (
@@ -121,8 +164,8 @@ class RoutineReviewTests(unittest.TestCase):
         self.assertIn(routine.ROLES["tests"][2], task)
         self.assertNotIn(routine.ROLES["contracts"][2], task)
 
-    def test_lead_handles_a_full_outage_and_an_empty_selection(self):
-        for roles in (("contracts", "tests"), ("", "")):
+    def test_lead_covers_only_selected_roles_when_no_reports_arrive(self):
+        for roles in (("contracts", "tests"), ("tests", ""), ("", "")):
             with self.subTest(roles=roles):
                 task, reports = self.prepare_lead(
                     SPECIALIST_A=roles[0], SPECIALIST_B=roles[1]
@@ -130,12 +173,6 @@ class RoutineReviewTests(unittest.TestCase):
                 self.assertIsNone(reports)
                 for role in ("contracts", "tests"):
                     self.assertEqual(routine.ROLES[role][2] in task, role in roles)
-
-    def test_only_selected_roles_can_fall_back_to_the_lead(self):
-        task, reports = self.prepare_lead(SPECIALIST_A="tests", SPECIALIST_B="")
-        self.assertIsNone(reports)
-        self.assertIn(routine.ROLES["tests"][2], task)
-        self.assertNotIn(routine.ROLES["contracts"][2], task)
 
     def test_mismatched_report_is_rejected(self):
         report = dict(

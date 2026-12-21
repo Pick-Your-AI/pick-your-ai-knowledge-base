@@ -6,6 +6,8 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 
 | Prompt | Purpose | Inputs |
 | --- | --- | --- |
+| [Issue triage](issue-triage.md) | Start here. Triage every open issue and hand its acceptance criteria, dependencies and linked PRs to the PR pass. | `REPOSITORY` |
+| [Pull request triage](pull-request-triage.md) | Follow issue triage. Triage every open PR, including drafts and standalone PRs, and reconcile the two inventories. | `REPOSITORY` and, when available, the issue triage report |
 | [Repository issue-to-merge orchestrator](repository-issue-to-merge.md) | Inventory and triage a repository's open issues and PRs, coordinate implementation, complete independent and adversarial review, obtain maintainer acceptance, and merge approved work. | Required: `REPOSITORY`; optional: `FAN_OUT`, `PULLFROG_VERIFIED`, `REVIEW_ROUND_LIMIT`. |
 
 ## Use

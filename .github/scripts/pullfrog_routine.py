@@ -9,10 +9,11 @@ import sys
 from urllib.parse import quote
 
 # Keep the dispatch alias and the versioned model accepted by the guard together.
+LUNA = ("openai/gpt-luna", r"openai/gpt-[0-9]+(?:\.[0-9]+)*-luna")
 SONNET = ("anthropic/claude-sonnet", r"anthropic/claude-sonnet-[0-9]+(?:-[0-9]+)*")
 
 ROLES = {
-    "behavior": ("openai/gpt-luna", r"openai/gpt-[0-9]+(?:\.[0-9]+)*-luna",
+    "behavior": (*LUNA,
                  "Which changed execution path produces an incorrect result, and what input demonstrates it?"),
     "contracts": (*SONNET,
                   "Does the changed interface or permission contract break an existing caller? Trace one affected caller."),
@@ -25,6 +26,26 @@ ROLES = {
     "lead": ("deepseek/deepseek-flash", r"deepseek/deepseek-flash",
              "Review the applicable diff against the linked issue. Verify each specialist finding against the supplied code and deduplicate. Cover any unanswered question yourself."),
 }
+
+# One alternate provider per role. A retry keeps the original question and scope.
+FALLBACKS = {
+    "behavior": SONNET,
+    "contracts": LUNA,
+    "tests": LUNA,
+    "compatibility": LUNA,
+    "glm": SONNET,
+    "lead": LUNA,
+}
+
+
+def review_model(role):
+    attempt = os.environ.get("REVIEW_ATTEMPT", "primary")
+    if attempt == "primary":
+        return ROLES[role][:2]
+    if attempt == "fallback":
+        return FALLBACKS[role]
+    raise ValueError("Unknown review attempt")
+
 
 # The default dispatch is based only on verified changed paths and the changed
 # lines. PR text cannot request additional models or opt into a paid endpoint.
@@ -118,6 +139,7 @@ def route():
         role = roles[index] if index < len(roles) else ""
         output("role_" + slot, role)
         output("model_" + slot, ROLES[role][0] if role else "")
+        output("fallback_" + slot, FALLBACKS[role][0] if role else "")
     output("ready", "true")
 
 
@@ -128,7 +150,8 @@ def prepare():
     subprocess.run([sys.executable, ".github/scripts/pullfrog_context.py", "--mode", "routine",
                     "--verify-snapshot", str(CONTEXT)], check=True)
     role = os.environ["REVIEW_LANE"]
-    model, expected, question = ROLES[role]
+    model, expected = review_model(role)
+    question = ROLES[role][2]
     if model != os.environ["REVIEW_MODEL"]:
         raise ValueError("Unexpected model for selected role")
     if role != "lead":
@@ -202,8 +225,18 @@ def compact():
     from pullfrog_context import focus_digest
     from pullfrog_final import stage_directory, verify_guard_receipt
     role = os.environ["REVIEW_LANE"]
-    result = json.loads(os.environ["RAW_RESULT"])
-    actual = verify_guard_receipt(result, ROLES[role][1])
+    outcome = os.environ["AGENT_OUTCOME"]
+    raw = os.environ["RAW_RESULT"]
+    # Pullfrog exposes no typed provider error. Only a failed, resultless first
+    # call can request another provider. Verification failures must stay visible.
+    if outcome == "failure" and not raw and os.environ["REVIEW_ATTEMPT"] == "primary":
+        print(f"::notice::No result from the primary {role} call. Requesting the alternate provider.")
+        output("retry", "true")
+        return
+    if outcome != "success":
+        raise ValueError("Pullfrog did not complete the model call")
+    result = json.loads(raw)
+    actual = verify_guard_receipt(result, review_model(role)[1])
     c = json.loads((stage_directory() / "raw-context.json").read_text())
     if result.get("verdict") != "complete":
         raise ValueError("Review was incomplete")
@@ -292,7 +325,7 @@ def publish():
     report = json.loads(os.environ["REVIEW_RESULT"])
     if (report["head_sha"] != head or report["base_sha"] != base or report["role"] != "lead"
             or not re.fullmatch(r"[a-f0-9]{64}", report.get("focus_id", ""))
-            or report["model"] != ROLES["lead"][0] or len(report["findings"]) > 20):
+            or not re.fullmatch(review_model("lead")[1], report["model"]) or len(report["findings"]) > 20):
         raise ValueError("Unexpected lead review report")
     if report["findings"]:
         reviews = api(pr_path + "/reviews?per_page=100", paginate=True)

@@ -12,7 +12,7 @@ During the command rename, Discord may still show `/leave`. It opens the same pi
 
 ## The whole journey
 
-Once an owner lets you into our GitHub organization, you can follow any channel listed in `#opt-in-channels`. To contribute to a listed team, ask to join and wait for the team vote. Every approval or decline needs a written reason.
+Anyone in the organization can follow a team's channel right away. Contributing takes two approvals: an owner lets you into our GitHub organization, then the team votes you in. Every approval or decline needs a written reason.
 
 ```mermaid
 %% alt: Flowchart from joining Discord, through owner approval and the GitHub invitation, to following a team, or asking to join and being voted in
@@ -31,14 +31,6 @@ flowchart TD
   I -- No --> X
 ```
 
-## Restricted projects
-
-The bot omits restricted projects from public team listings, profiles and `#opt-in-channels`. You can't follow their channels, ask to join or volunteer through the bot. If you need access or want to give it up, contact an organization owner privately. An owner approves direct membership in each project separately.
-
-Only owners can use `/restricted` in `#owners-desk`. Copy the project slug from `/restricted list`. Use `members` to review membership, `audit` to check permissions and `history` to review recent changes.
-
-To `grant` or `revoke` direct membership, enter the slug, choose a linked member and give a reason in 10–500 characters. Check the private preview and confirm within ten minutes. Another team may still grant access after removal.
-
 ## Four levels
 
 | Level | What you do | How you get there |
@@ -49,6 +41,14 @@ To `grant` or `revoke` direct membership, enter the slug, choose a linked member
 | Lead | Set the team's direction and roadmap | Each level above approves |
 
 Following never changes anything on GitHub, and you don't need to follow a team before asking to join it.
+
+## Restricted projects
+
+The four levels apply to teams on the `#opt-in-channels` board. The bot keeps restricted projects off that board and out of public team listings and profiles. You can't follow their channels, ask to join or volunteer through the bot. If you need access or want to give it up, contact an organization owner privately. An owner must approve direct membership for each project separately.
+
+Only owners can use `/restricted` in `#owners-desk`. Copy the project slug from `/restricted list`. Use `members` to review membership, `audit` to check permissions and `history` to review recent changes.
+
+To `grant` or `revoke` direct membership, enter the slug, choose a linked member and give a reason in 10–500 characters. Check the private preview and confirm within ten minutes. Another team may still grant access after removal.
 
 ## Joining the organization
 
@@ -87,7 +87,7 @@ Choose **Volunteer to maintain or lead** and say why you'd be a good fit. Your r
 
 ## Leaving or stepping down
 
-For listed teams, run `/leave-team`, pick a role, team or channel, and confirm. It takes effect right away.
+Run `/leave-team`, pick a role, team or channel, and confirm. It takes effect right away.
 
 Stepping down moves you one level: lead to maintainer, or maintainer to contributor. The bot then asks the team for volunteers, without saying who left.
 

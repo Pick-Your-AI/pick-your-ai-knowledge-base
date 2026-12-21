@@ -644,7 +644,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     </ol>
     <p><b>Repository access comes through the GitHub team.</b> Approval gives you the permissions that team has on its repositories. The picker lists teams by their Discord channel names. Following a channel gives you Discord access only.</p>
     <h3 id="restricted">Restricted projects</h3>
-    <p>The bot omits restricted projects from public team listings, profiles and <code>#opt-in-channels</code>. You can't follow their channels, ask to join or volunteer through the bot. If you need access or want to give it up, contact an organization owner privately. An owner approves direct membership in each project separately.</p>
+    <p>The four levels apply to teams on the <code>#opt-in-channels</code> board. The bot keeps restricted projects off that board and out of public team listings and profiles. You can't follow their channels, ask to join or volunteer through the bot. If you need access or want to give it up, contact an organization owner privately. An owner must approve direct membership for each project separately.</p>
     <p>Only owners can use <code>/restricted</code> in <code>#owners-desk</code>. Copy the project slug from <code>/restricted list</code>. Use <code>members</code> to review membership, <code>audit</code> to check permissions and <code>history</code> to review recent changes.</p>
     <p>To <code>grant</code> or <code>revoke</code> direct membership, enter the slug, choose a linked member and give a reason in 10–500 characters. Check the private preview and confirm within ten minutes. Another team may still grant access after removal.</p>
     <h3 id="follow">Follow more than one channel</h3>
@@ -763,7 +763,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     <ul class="rules">
 <li>Lead levels vote by majority. Any one eligible owner can settle the request at any level with a written reason.</li>
       <li><b>A decline at any level ends the request</b>, and the owners are alerted with the reason.</li>
-      <li><b>Anyone in the org can volunteer for a listed role.</b> Maintainers and leads must be contributors, so if they aren't on the team yet, the final approval adds them to the team as well.</li>
+      <li><b>Anyone in the org can volunteer.</b> Maintainers and leads must be contributors, so if they aren't on the team yet, the final approval adds them to the team as well.</li>
       <li>A level with no leads is skipped, and the request moves up to the next one.</li>
       <li>If a lead level is undecided after three days, the request goes straight to the owners, skipping any remaining lead levels.</li>
     </ul>

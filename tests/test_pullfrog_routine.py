@@ -10,6 +10,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+import yaml
+
 SCRIPTS = Path(__file__).resolve().parents[1] / ".github" / "scripts"
 RUN = {"REPO": "example/repo", "GITHUB_RUN_ID": "1", "GITHUB_RUN_ATTEMPT": "1"}
 REVISIONS = {"head_sha": "a" * 40, "base_sha": "b" * 40}
@@ -21,6 +23,21 @@ with patch.object(sys, "path", [str(SCRIPTS), *sys.path]), patch.dict(os.environ
 
 
 class RoutineReviewTests(unittest.TestCase):
+    def test_workflow_passes_each_selected_role_to_its_specialist_and_the_lead(self):
+        workflow = SCRIPTS.parent / "workflows" / "pullfrog-routine.yml"
+        jobs = yaml.safe_load(workflow.read_text())["jobs"]
+        for slot in ("a", "b"):
+            key = "role_" + slot
+            self.assertEqual(
+                jobs["route"]["outputs"][key], "${{ steps.select.outputs." + key + " }}"
+            )
+            assignment = "${{ needs.route.outputs." + key + " }}"
+            specialist = jobs["specialist_" + slot]
+            self.assertEqual(specialist["env"]["REVIEW_LANE"], assignment)
+            self.assertEqual(
+                jobs["review"]["env"]["SPECIALIST_" + slot.upper()], assignment
+            )
+
     def test_tests_specialist_in_either_slot_and_manual_dispatch(self):
         for requested, files, slot in (
             ("automatic", ["tests/test_index.py"], "a"),

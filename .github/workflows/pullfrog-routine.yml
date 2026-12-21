@@ -167,6 +167,8 @@ jobs:
       EXPECTED_HEAD: ${{ needs.route.outputs.head }}
       EXPECTED_BASE: ${{ needs.route.outputs.base }}
       EXPECTED_PACKET: ${{ needs.route.outputs.packet_digest }}
+      SPECIALIST_A: ${{ needs.route.outputs.role_a }}
+      SPECIALIST_B: ${{ needs.route.outputs.role_b }}
       REPORT_A: ${{ needs.specialist_a.result == 'success' && needs.specialist_a.outputs.report || '' }}
       REPORT_B: ${{ needs.specialist_b.result == 'success' && needs.specialist_b.outputs.report || '' }}
     outputs: *report-output

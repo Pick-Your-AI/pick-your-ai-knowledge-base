@@ -8,12 +8,15 @@ import subprocess
 import sys
 from urllib.parse import quote
 
+# Keep the dispatch alias and the versioned model accepted by the guard together.
+SONNET = ("anthropic/claude-sonnet", r"anthropic/claude-sonnet-[0-9]+(?:-[0-9]+)*")
+
 ROLES = {
     "behavior": ("openai/gpt-luna", r"openai/gpt-[0-9]+(?:\.[0-9]+)*-luna",
                  "Which changed execution path produces an incorrect result, and what input demonstrates it?"),
-    "contracts": ("anthropic/claude-sonnet", r"anthropic/claude-sonnet-[0-9]+(?:-[0-9]+)*",
+    "contracts": (*SONNET,
                   "Does the changed interface or permission contract break an existing caller? Trace one affected caller."),
-    "tests": ("openai-compatible/ollama-cloud", r"openai-compatible/(?!ollama-cloud$|byok$)[^\s]+",
+    "tests": (*SONNET,
               "Which existing test exercises the changed behavior, and what concrete regression case is missing?"),
     "compatibility": ("openrouter/gemini-flash", r"openrouter/google/gemini-[0-9]+(?:\.[0-9]+)*-flash",
                       "Where do the client and server disagree about the changed protocol or serialization?"),
@@ -149,14 +152,25 @@ def prepare():
         CONTEXT.write_text(json.dumps(c, ensure_ascii=True))
     reports = []
     if role == "lead":
-        for env_name in ("REPORT_A", "REPORT_B"):
-            value = os.environ.get(env_name)
-            if value:
-                record = json.loads(value)
-                if (record["head_sha"] != c["head_sha"] or record["base_sha"] != c["base_sha"]
-                        or record.get("focus_id") != focus_digest(c.get("repository_review_focus", ""))):
-                    raise ValueError("Specialist reported on a stale candidate")
-                reports.append(record)
+        for slot in ("A", "B"):
+            lane = os.environ.get(f"SPECIALIST_{slot}")
+            value = os.environ.get(f"REPORT_{slot}")
+            if not lane and not value:
+                continue
+            if lane not in ROLES or lane == "lead":
+                raise ValueError("Unexpected specialist assignment")
+            if not value:
+                # A provider failure gives us no verified report. The lead has the full diff.
+                print(f"::notice::No verified {lane} report. Assigning its question to the lead.")
+                question += f"\n\nReview the {lane} question directly. {ROLES[lane][2]}"
+                continue
+            record = json.loads(value)
+            if record.get("role") != lane:
+                raise ValueError("Specialist report does not match its assignment")
+            if (record["head_sha"] != c["head_sha"] or record["base_sha"] != c["base_sha"]
+                    or record.get("focus_id") != focus_digest(c.get("repository_review_focus", ""))):
+                raise ValueError("Specialist reported on a stale candidate")
+            reports.append(record)
     stage_evidence(c, reports or None, expected_model=expected)
     (CONTEXT.parent / "task.txt").write_text(LEAD_POLICY + "\n\n" + question + "\n")
 

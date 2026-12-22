@@ -1,0 +1,485 @@
+# Hand-back for Pick-Your-AI/pick-your-ai-skills-usage-ledger (ai-usage-ledger-skill).
+# Grounded in ai-usage-ledger-skill main at 41b0fcad7b07dd1fecc03cdce8736155f7c18e33 (2026-12-14)
+# and paired with open source-repo PR https://github.com/Pick-Your-AI/pick-your-ai-skills-usage-ledger/pull/5.
+repo: ai-usage-ledger-skill
+lead: "@Pick-Your-AI/review-leads"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/13
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/14
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/15
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/16
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/17
+
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ""
+
+index:
+  - path: scripts/ledger_store.py
+    what: Canonical schema contract for EVENT_COLUMNS, SESSION_COLUMNS, PROMPT_COLUMNS, SQLite tables (events, sessions, prompts, prefs, runs), event_id, and _claude_local_identity.
+  - path: integrations/muse-mesh/usage.schema.json
+    what: Canonical JSON Schema (mu-usage/1) for Muse usage envelopes and closed enums (operation, status, usage_source, timestamp_source, id_mode, input_semantics, charge_source).
+  - path: skill-package.json
+    what: Package contract metadata (schema_version 1, family, skill_name, kind, entrypoints, example_inputs, network_mode).
+  - path: references/template-index.json
+    what: Machine-readable index of the 15 ledger document templates used by scripts/render_ledger_doc.py.
+  - path: scripts/compile_ai_logs.py
+    what: 14 built-in log parsers, generic sniffer (granularity generic), event merge, API-equivalent pricing, and account attribution rules.
+  - path: scripts/ledger.py
+    what: Primary CLI entrypoint for init, run, status, export, reinit, query, report, doc, archive, schedule, conversation, and publish-check.
+  - path: scripts/muse_usage.py
+    what: Collection, authorization, and reporting boundary for approved Muse usage directories.
+  - path: scripts/ledger_mcp.py
+    what: Local stdio MCP reporting server for approved Muse usage sources.
+  - path: scripts/goose_usage.py
+    what: Dedicated Goose native SQLite collector (session schema 17) and inventory gap reporting.
+  - path: scripts/collect_plandex.py
+    what: Collector and normalization mapping for self-hosted Plandex usage logs.
+  - path: scripts/openhands_usage.py
+    what: Collector and normalization mapping for OpenHands SDK usage events.
+  - path: scripts/mini_swe_usage.py
+    what: Collector and normalization mapping for mini-swe-agent usage records.
+  - path: scripts/lifetime_reconciliation.py
+    what: Codex lifetime counter reconciliation against approved prior-install roots.
+  - path: scripts/conversation_export.py
+    what: Full-content private conversation exporter (ai-conversation/1) for explicitly selected local transcripts.
+  - path: scripts/ledger_query.py
+    what: Read-only query presets, SQL execution over events/sessions/prompts, and archived raw-log grep.
+  - path: scripts/scoped_report.py
+    what: Timezone-aware interval reporting with pricing provenance and freshness tracking.
+  - path: scripts/anonymize.py
+    what: Salted SHA-256 pseudonymization rules for hosts, projects, sessions, and accounts.
+  - path: scripts/safety.py
+    what: Strict path, SSH/WSL host grammar, and file-permission validation helpers.
+  - path: scripts/schedule.py
+    what: Typed operator consent and hash-pinned scheduled refresh wrapper installer.
+  - path: SKILL.md
+    what: Operational skill contract covering disclosures, opt-in consent gates, evidence classes (A/B/C), anonymization, and token definitions.
+  - path: agents/openai.yaml
+    what: Agent interface metadata and default_prompt enforcing onboarding disclosure and consent boundaries.
+  - path: AGENTS.md
+    what: Maintainer instructions, required verification commands, and change boundaries.
+  - path: ONBOARDING.md
+    what: Interactive onboarding flow and first-run configuration guidance.
+  - path: CLAW_HUB_PUBLISHING.md
+    what: Text-only ClawHub bundle packaging and exclusion requirements.
+  - path: references/log-formats.md
+    what: Operational parser field mappings, replay de-duplication, and normalized report columns.
+  - path: references/harness-catalog.md
+    what: Operational catalog of 40+ AI coding harnesses, log roots, token fields, and scanner support levels.
+  - path: references/discovery.md
+    what: Host/profile/WSL/SSH discovery rules, credential-claim boundaries, and attribution rules.
+  - path: references/pitfalls.md
+    what: Accounting pitfalls, cache-write TTL multipliers (1.25x 5m, 2x 1h), and input-token inclusiveness conventions.
+  - path: references/ledger-document-catalog.md
+    what: Operational catalog and placeholders for the 15 rendered ledger document templates.
+  - path: references/conversation-export.md
+    what: Formats, partial-history rules, and privacy boundaries for full-conversation exports.
+  - path: references/scoped-reports.md
+    what: Timestamp cutoffs, timezone boundaries, and pricing snapshot provenance rules.
+  - path: references/lifetime-reconciliation.md
+    what: Codex lifetime counter reconciliation workflow and scope limits.
+  - path: references/muse-mesh.md
+    what: Muse Mesh usage envelope integration and MCP reporting guide.
+  - path: references/goose.md
+    what: Goose native integration rules, schema 17 scope, and transient-copy disclosure.
+  - path: references/openhands-sdk.md
+    what: OpenHands SDK integration and usage attribution guide.
+  - path: references/mini-swe-agent.md
+    what: mini-swe-agent integration and identity attribution guide.
+  - path: references/plandex-self-hosted.md
+    what: Self-hosted Plandex integration and source manifest guide.
+  - path: references/harnesses.md
+    what: Install locations and notes for Claude Code, Codex, Cursor, SSH, WSL, and macOS.
+  - path: templates/pricing.json
+    what: Illustrative bundled list-price snapshot template (snapshot_date and per-model rates; not a canonical schema).
+  - path: templates/manifest.example.json
+    what: Illustrative workstation manifest template (not a canonical schema).
+  - path: templates/accounts.example.json
+    what: Illustrative account attribution rules template (not a canonical schema).
+  - path: templates/report_config.example.json
+    what: Illustrative neutral report configuration template (not a canonical schema).
+  - path: examples/manifest.fixtures.json
+    what: Synthetic fixture manifest exercising all scanner roots (illustrative data only).
+  - path: examples/accounts.fixtures.json
+    what: Synthetic account rules exercising attribution and unattributed fallback (illustrative data only).
+  - path: examples/report_config.completetech.json
+    what: Illustrative CompleteTech LLC brand preset configuration example (not a canonical schema).
+  - path: examples/config.example.json
+    what: Illustrative persistent ledger configuration example (not a canonical schema).
+  - path: examples/plandex.sources.example.json
+    what: Illustrative Plandex source configuration example (not a canonical schema).
+
+terms:
+  - id: term.ledger.usage_ledger
+    label: usage ledger
+    definition: Durable, append-only store of de-duplicated per-call AI coding-agent usage records stored as SQLite, JSONL, or CSV.
+    upper: upper.Artifact
+    cite: SKILL.md:24; scripts/ledger_store.py:3-9
+    not_to_confuse_with:
+      - term.ledger.raw_log_archive
+
+  - id: term.ledger.usage_event
+    label: usage event
+    definition: One recorded model API call normalized into EVENT_COLUMNS (id, seq, tool, host, ts, date, session, model, token counts, cost, src).
+    upper: upper.Activity
+    cite: scripts/ledger_store.py:35-37
+    not_to_confuse_with:
+      - term.ledger.agent_session
+      - term.ledger.ledger_run
+
+  - id: term.ledger.agent_session
+    label: agent session
+    definition: One conversation or thread keyed by tool, host, session, and source file in SESSION_COLUMNS.
+    upper: upper.Activity
+    cite: scripts/ledger_store.py:38-39
+    not_to_confuse_with:
+      - term.ledger.usage_event
+
+  - id: term.ledger.captured_prompt
+    label: captured prompt
+    definition: Operator's typed prompt text stored in PROMPT_COLUMNS only when prompts.capture is explicitly enabled (y).
+    upper: upper.Document
+    cite: scripts/ledger_store.py:40; SKILL.md:36,301
+
+  - id: term.ledger.ledger_run
+    label: ledger run
+    definition: One execution of ledger.py run (scan, append, rebuild) recorded in the runs table with start/finish timestamps and counts.
+    upper: upper.Activity
+    cite: scripts/ledger_store.py:316; SKILL.md:64
+    not_to_confuse_with:
+      - term.ledger.log_scan
+
+  - id: term.ledger.log_scan
+    label: log scan
+    definition: Reading local or operator-named harness log trees and emitting normalized events and inventory counts.
+    upper: upper.Activity
+    cite: references/log-formats.md:86; SKILL.md:64
+    not_to_confuse_with:
+      - term.ledger.ledger_run
+
+  - id: term.ledger.agent_harness
+    label: agent harness
+    definition: AI coding agent, IDE assistant, gateway, or runtime whose local logs are scanned (e.g., Claude Code, Codex, Gemini CLI, Goose, Plandex).
+    upper: upper.Artifact
+    cite: references/harness-catalog.md:11-39
+    not_to_confuse_with:
+      - term.ledger.tool_call_count
+
+  - id: term.ledger.scan_host
+    label: scan host
+    definition: Local machine, user profile, WSL distro, or operator-named SSH target holding harness logs; pseudonymized as host-<6 hex>.
+    upper: upper.Artifact
+    cite: SKILL.md:40-42,223; examples/manifest.fixtures.json:10-12
+
+  - id: term.ledger.scan_root
+    label: scan root
+    definition: Directory path configured for a specific harness scanner (such as claude_roots or codex_roots).
+    upper: upper.Scope
+    cite: examples/manifest.fixtures.json:14-23
+    not_to_confuse_with:
+      - term.ledger.scan_host
+
+  - id: term.ledger.ledger_manifest
+    label: ledger manifest
+    definition: Executable configuration file (manifest.json) naming hosts, scan roots, pricing snapshot, accounts file, and workdir; must be owner-writable only.
+    upper: upper.Document
+    cite: SKILL.md:105; examples/manifest.fixtures.json:1-10
+
+  - id: term.ledger.configured_model
+    label: configured model
+    definition: Model identifier requested by the operator or client before provider resolution in a Muse usage envelope.
+    upper: upper.Artifact
+    cite: integrations/muse-mesh/usage.schema.json:14-18
+    not_to_confuse_with:
+      - term.ledger.returned_model
+      - term.ledger.priced_as_model
+
+  - id: term.ledger.returned_model
+    label: returned model
+    definition: Model identifier actually recorded as serving the call on an event or Muse envelope.
+    upper: upper.Artifact
+    cite: scripts/ledger_store.py:35; integrations/muse-mesh/usage.schema.json:19-23
+    not_to_confuse_with:
+      - term.ledger.configured_model
+      - term.ledger.priced_as_model
+
+  - id: term.ledger.priced_as_model
+    label: priced-as model
+    definition: Model whose list-price row is applied to price an event; may be an explicit sibling model when marked assumed.
+    upper: upper.Artifact
+    cite: references/log-formats.md:88; SKILL.md:103
+    not_to_confuse_with:
+      - term.ledger.configured_model
+      - term.ledger.returned_model
+
+  - id: term.ledger.model_provider
+    label: model provider
+    definition: Upstream AI model vendor or gateway provider string recorded on an account or Muse envelope (e.g., openai, anthropic, google).
+    upper: upper.Agent
+    cite: examples/accounts.fixtures.json:4-7; integrations/muse-mesh/usage.schema.json:10-13
+    not_to_confuse_with:
+      - term.ledger.billing_account
+
+  - id: term.ledger.billing_account
+    label: billing account
+    definition: Billable subscription or API-key identity (e.g., codex:example, other:usage-based) to which calls are attributed; pseudonymized as <tool>:acct-<6 hex>.
+    upper: upper.Agent
+    cite: examples/accounts.fixtures.json:4-7; SKILL.md:223
+    not_to_confuse_with:
+      - term.ledger.model_provider
+      - term.ledger.scan_host
+
+  - id: term.ledger.attribution_rule
+    label: attribution rule
+    definition: Mapping rule (when / account / billing / confidence / why) assigning normalized calls to a billing account; unmatched calls land in unattributed.
+    upper: upper.Rule
+    cite: examples/accounts.fixtures.json:10-14
+
+  - id: term.ledger.subscription_plan
+    label: subscription plan
+    definition: Subscription tier stamped on an account or Codex call (pro, plus, self_serve_business_usage_based, Claude Max 20x).
+    upper: upper.Offering
+    cite: SKILL.md:86; examples/accounts.fixtures.json:4-5
+    not_to_confuse_with:
+      - term.ledger.billing_mode
+
+  - id: term.ledger.billing_mode
+    label: billing mode
+    definition: Account payment basis, either subscription (fixed monthly fee) or usage-based (metered spend).
+    upper: upper.Classification
+    cite: examples/accounts.fixtures.json:10-13
+    not_to_confuse_with:
+      - term.ledger.subscription_plan
+
+  - id: term.ledger.invocation_kind
+    label: invocation kind
+    definition: Execution role of a recorded event, either main (primary session) or subagent (spawned child agent).
+    upper: upper.Classification
+    cite: references/log-formats.md:88; SKILL.md:263
+
+  - id: term.ledger.input_uncached_tokens
+    label: input uncached tokens
+    definition: Fresh non-cached prompt tokens, normalized from tool-specific inclusive or exclusive input counts.
+    unit: tokens
+    upper: upper.Measurement
+    cite: SKILL.md:301; scripts/ledger_store.py:35
+    not_to_confuse_with:
+      - term.ledger.input_token_semantics
+
+  - id: term.ledger.cache_read_tokens
+    label: cache read tokens
+    definition: Prompt tokens served from provider prompt cache.
+    unit: tokens
+    upper: upper.Measurement
+    cite: SKILL.md:301; integrations/muse-mesh/usage.schema.json:161-168
+    not_to_confuse_with:
+      - term.ledger.cache_write_tokens
+
+  - id: term.ledger.cache_write_tokens
+    label: cache write tokens
+    definition: Prompt tokens written to provider prompt cache, split into cache_write_5m and cache_write_1h by cache TTL where recorded.
+    unit: tokens
+    upper: upper.Measurement
+    cite: SKILL.md:301; scripts/ledger_store.py:35-36
+    not_to_confuse_with:
+      - term.ledger.cache_read_tokens
+
+  - id: term.ledger.output_tokens
+    label: output tokens
+    definition: Generated completion tokens; normalized ledger output includes reasoning tokens.
+    unit: tokens
+    upper: upper.Measurement
+    cite: SKILL.md:301; scripts/ledger_store.py:36
+    not_to_confuse_with:
+      - term.ledger.reasoning_tokens
+
+  - id: term.ledger.reasoning_tokens
+    label: reasoning tokens
+    definition: Thinking or reasoning tokens tracked as a subset of output in normalized events.
+    unit: tokens
+    upper: upper.Measurement
+    cite: scripts/ledger_store.py:36; integrations/muse-mesh/usage.schema.json:177-184
+    not_to_confuse_with:
+      - term.ledger.output_tokens
+
+  - id: term.ledger.total_tokens
+    label: total tokens
+    definition: Sum of normalized token categories (input_uncached + cache_read + cache_write + output).
+    unit: tokens
+    upper: upper.Measurement
+    cite: SKILL.md:301; scripts/ledger_store.py:36
+
+  - id: term.ledger.tool_call_count
+    label: tool call count
+    definition: Count of model tool invocations recorded within a session (SESSION_COLUMNS.tool_calls).
+    upper: upper.Measurement
+    cite: scripts/ledger_store.py:38-39
+    not_to_confuse_with:
+      - term.ledger.agent_harness
+
+  - id: term.ledger.api_equivalent_cost_usd
+    label: API-equivalent cost USD
+    definition: "Estimated USD cost (api_cost_usd) computed by report from token counts and the pricing snapshot's list rates; explicitly not an invoice."
+    unit: USD
+    upper: upper.Measurement
+    cite: SKILL.md:53,301; references/log-formats.md:88; scripts/compile_ai_logs.py:1419
+    not_to_confuse_with:
+      - term.ledger.logged_cost_usd
+      - term.ledger.reported_charge_usd
+      - term.ledger.cache_savings_usd
+
+  - id: term.ledger.logged_cost_usd
+    label: logged cost USD
+    definition: "Cost the harness log itself recorded for a call or session (cost_usd); null when the log has none; not a list-price estimate."
+    unit: USD
+    upper: upper.Measurement
+    cite: scripts/ledger_store.py:37; scripts/compile_ai_logs.py:1141
+    not_to_confuse_with:
+      - term.ledger.api_equivalent_cost_usd
+      - term.ledger.reported_charge_usd
+
+  - id: term.ledger.reported_charge_usd
+    label: reported charge USD
+    definition: Actual USD charge reported by a gateway (charge_source gateway_usage_cost), kept separate from list-price estimates.
+    unit: USD
+    upper: upper.Measurement
+    cite: integrations/muse-mesh/usage.schema.json:123-136
+    not_to_confuse_with:
+      - term.ledger.api_equivalent_cost_usd
+      - term.ledger.logged_cost_usd
+
+  - id: term.ledger.cache_savings_usd
+    label: cache savings USD
+    definition: cost_if_uncached_usd (all prompt tokens priced uncached) minus api_cost_usd.
+    unit: USD
+    upper: upper.Measurement
+    cite: references/log-formats.md:88; SKILL.md:301
+    not_to_confuse_with:
+      - term.ledger.api_equivalent_cost_usd
+
+  - id: term.ledger.pricing_snapshot
+    label: pricing snapshot
+    definition: Dated list-price table (pricing.json with snapshot_date) used to compute API-equivalent estimates.
+    upper: upper.Document
+    cite: examples/manifest.fixtures.json:4,7; SKILL.md:77
+
+  - id: term.ledger.input_token_semantics
+    label: input token semantics
+    definition: Convention tag (openai-chat vs inclusive-cache) stating whether reported input_tokens includes cache_read_tokens.
+    upper: upper.Rule
+    cite: integrations/muse-mesh/usage.schema.json:114-119
+    not_to_confuse_with:
+      - term.ledger.input_uncached_tokens
+
+  - id: term.ledger.evidence_class
+    label: evidence class
+    definition: Three-tier separation in ledger tables between Class A (per-call records), Class B (tool counters), and Class C (priced estimates).
+    upper: upper.Evidence
+    cite: SKILL.md:101
+
+  - id: term.ledger.provider_request_id
+    label: provider request id
+    definition: Native provider request identifier (request_id) used for primary append-only event de-duplication.
+    upper: upper.Identifier
+    cite: scripts/ledger_store.py:37,57-58; SKILL.md:212
+    not_to_confuse_with:
+      - term.ledger.ledger_identity
+
+  - id: term.ledger.ledger_identity
+    label: ledger identity
+    definition: Private versioned SHA-256 fallback identity (claude-ledger-v1) derived from message ID/UUID or producer path and line number when requestId is absent.
+    upper: upper.Identifier
+    cite: scripts/ledger_store.py:59-89; SKILL.md:212
+    not_to_confuse_with:
+      - term.ledger.provider_request_id
+
+  - id: term.ledger.event_granularity
+    label: event granularity
+    definition: Record resolution tag (generic, session) distinguishing sniffed or session-level rows that require cross-checking from native per-call rows.
+    upper: upper.Classification
+    cite: references/log-formats.md:72,84; SKILL.md:87
+
+  - id: term.ledger.assumed_pricing_status
+    label: assumed pricing status
+    definition: Marker indicating an unpublished model was priced using a stated sibling model row in the pricing snapshot.
+    upper: upper.Status
+    cite: SKILL.md:77,103
+
+  - id: term.ledger.muse_usage_envelope
+    label: Muse usage envelope
+    definition: Versioned per-invocation JSON record (schema mu-usage/1) emitted by Muse Mesh gateways with invocation_id, operation, status, and usage_source.
+    upper: upper.Document
+    cite: integrations/muse-mesh/usage.schema.json:3,52-107
+    not_to_confuse_with:
+      - term.ledger.usage_event
+
+  - id: term.ledger.muse_call_status
+    label: Muse call status
+    definition: Closed invocation outcome enum on mu-usage/1 (completed, failed, cancelled, interrupted).
+    upper: upper.Status
+    cite: integrations/muse-mesh/usage.schema.json:85-92
+
+  - id: term.ledger.opt_in_consent_gate
+    label: opt-in consent gate
+    definition: Default-off switches (prompts.capture, accounts.from_credentials, accounts.identifiable, archive.raw_logs, detect.all_profiles, detect.wsl) requiring explicit operator approval.
+    upper: upper.Rule
+    cite: SKILL.md:36-43
+    not_to_confuse_with:
+      - term.ledger.schedule_consent
+
+  - id: term.ledger.schedule_consent
+    label: schedule consent
+    definition: Typed operator yes (and yes, I understand for high-impact runs) bound to a hash of the exact consented manifest and schedule.
+    upper: upper.Rule
+    cite: SKILL.md:294-296; scripts/schedule.py
+    not_to_confuse_with:
+      - term.ledger.opt_in_consent_gate
+
+  - id: term.ledger.raw_log_archive
+    label: raw-log archive
+    definition: Append-only, gzip-compressed local backup of scanned source log files and tool counters under ~/.ai-usage-ledger/archive/.
+    upper: upper.Artifact
+    cite: SKILL.md:39,229-239
+    not_to_confuse_with:
+      - term.ledger.usage_ledger
+
+  - id: term.ledger.codex_replay
+    label: Codex replay
+    definition: Repeated parent events emitted when a forked Codex subagent session starts; skipped during de-duplication (codex_replay_skipped).
+    upper: upper.Activity
+    cite: SKILL.md:84; tests/make_fixtures.py:45-49
+
+roadmap: []
+freeze_request: []
+codeowners:
+  - "@Pick-Your-AI/review-leads"
+
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - SKILL.md
+    - agents/openai.yaml
+    - scripts/compile_ai_logs.py
+    - scripts/conversation_export.py
+    - scripts/ledger_query.py
+    - scripts/ledger_mcp.py
+    - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+    - "Agent transcript and session logs read by the scanner (formats in references/log-formats.md, read by scripts/compile_ai_logs.py)"
+    - "Captured prompt text in the ledger prompts table, returned by the prompts preset in scripts/ledger_query.py"
+    - "Full message and tool-result bodies in conversation exports (scripts/conversation_export.py, tests/test_conversation_export.py)"
+    - "Model, provider and session strings that local Muse usage records pass to scripts/ledger_mcp.py (integrations/muse-mesh/usage.schema.json)"
+    - "Synthetic fixture generators to extend with injection cases (tests/make_fixtures.py, examples/manifest.fixtures.json, tests/test_security.py)"
+    - "GitHub issue and pull request bodies and comments read by Pullfrog (.github/workflows/pullfrog.yml)"
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+notes: "Draft hand-back covering issues #13, #14, #15, and #17, grounded in Pick-Your-AI/pick-your-ai-skills-usage-ledger main at 41b0fcad7b07dd1fecc03cdce8736155f7c18e33 and paired with open source-repo PR https://github.com/Pick-Your-AI/pick-your-ai-skills-usage-ledger/pull/5 (which adds .github/CODEOWNERS, INDEX.md, GLOSSARY.md, llms.txt, SKILL.md/openai.yaml inoculation, and synthetic injection tests). handback remains draft, freeze_request stays empty, and inoculation_adopted remains false until the source-repo CODEOWNERS review and merge PR #5 and Knowledge-Base#16 freezes terms. Rebase after Knowledge-Base PR #93 lands."

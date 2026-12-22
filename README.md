@@ -31,7 +31,7 @@ Each guide is also available as PDF, Word and a web page.
 - [Best practices](best-practices/README.md): for everyone.
 - [Maintainer guide](best-practices/maintainers.md): for people who review and merge.
 - [Lead guide](best-practices/leads.md): for people who run a team.
-- [Discord team access flow](discord-team-access-flow/README.md): how to join, get onto a team, take on more and step back.
+- [Discord team access flow](discord-team-access-flow/README.md): how to join, get onto a team, take on more and step back ([editing and rebuild guide](discord-team-access-flow/REBUILDING.md)).
 - [Discord reporting structure](discord-reporting-structure/README.md): who is told when a team member is missing from Discord.
 - [Discord raid response](discord-raid-response/README.md): how mods spot a raid and pause invites or DMs with Security Actions.
 - [Outreach workflows](outreach-workflows/README.md): how we approach companies, reporters and funders (proposed).

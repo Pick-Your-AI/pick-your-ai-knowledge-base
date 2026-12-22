@@ -691,6 +691,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     <p>Anyone in the Discord server can ask to join the organization with <code>/join-org</code>. Signing in with GitHub tells the bridge exactly which account to invite, so nobody types a username.</p>
     <p>Any Organization Owner can press <b>Approve</b> or <b>Decline</b> on the card in <code>#owners-desk</code>, then writes why in a short form before it counts. Approving sends the real GitHub invitation. Once they accept it, their Discord account is already linked, so org-wide channels, Follow and contribute requests open up on the next sync.</p>
 <p>Check the GitHub and Discord accounts shown in the browser, enter the one-time code from your own Discord reply, then press <b>Continue</b> back in Discord. Existing members are linked. Anyone with a pending invitation is prompted to accept it.</p>
+<p>If you chose the wrong account or an owner declined your request, see the <a href="#faq">FAQ</a>.</p>
 
   </div>
 </div></section>
@@ -1133,6 +1134,38 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
         <tr><td data-l="Event">Approved / declined</td><td data-l="Requester">DM with reasons</td><td data-l="Leads">Card closed</td><td data-l="Owners">Card closed</td></tr>
       </tbody>
     </table></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" tabindex="-1" aria-labelledby="faq-heading"><div class="wrap">
+  <h2 id="faq-heading">Frequently asked questions</h2>
+  <div class="two flip">
+    <div>
+      <h3>My sign-in link expired. What should I do?</h3>
+      <p>Run <code>/join-org</code> again. Use the newest link and code within 10 minutes, then select <b>Continue</b> in Discord.</p>
+
+      <h3>I used the wrong GitHub account. How do I switch?</h3>
+      <p>If you haven't selected <b>Continue</b>, restart <code>/join-org</code>. If your request is awaiting review, ask an owner privately to decline it. When you retry, open the link in a private window and check both usernames before entering the code.</p>
+
+      <h3>Can an owner let me retry early after a decline?</h3>
+      <p>Once the bot is updated, an owner can grant <b>one early retry</b> when declining your request or later. Otherwise, wait <b>24 hours after the decline</b>, even if you switch GitHub accounts. Run <code>/join-org</code> to sign in again and request a new decision.</p>
+
+      <h3>What if an owner already approved the wrong GitHub account?</h3>
+      <p>Don't accept a pending invitation. Ask an owner privately to cancel it, or review your access if you've already accepted membership. Canceled invites can block a switch for up to seven days. Leaving won't unlink your accounts. After the update, owners can use <b>Reset GitHub link</b>. Wait for confirmation before retrying with a fresh <code>/join-org</code> sign-in. Team access and mailboxes don't transfer automatically.</p>
+    </div>
+    <div>
+      <h3>An owner approved me. Why can't I see <code>#opt-in-channels</code>?</h3>
+      <p><a href="https://github.com/orgs/Pick-Your-AI/invitation">Accept the invitation</a> within seven days using the GitHub account you verified. The bot then syncs your roles.</p>
+
+      <h3>I can chat in a team's channel. How do I get repository access?</h3>
+      <p>Following a channel lets you read and chat in Discord. In <code>#opt-in-channels</code>, choose <b>Ask to join a team</b>. Once you're approved, you get the team's GitHub permissions.</p>
+
+      <h3>Can I ask to join more than one team?</h3>
+      <p>Yes. Reopen <b>Ask to join a team</b> and pick another team. Each team reviews its own request.</p>
+
+      <h3>How do I unfollow one channel?</h3>
+      <p>In <code>#opt-in-channels</code>, open <b>Follow a channel</b> and select that channel again. Your other follows stay active.</p>
+    </div>
   </div>
 </div></section>
 

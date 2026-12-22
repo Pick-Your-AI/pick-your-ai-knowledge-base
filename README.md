@@ -39,7 +39,7 @@ Each guide is also available as PDF, Word and a web page.
 
 ## Agent prompts
 
-Reusable, version-controlled [agent prompt templates](prompts/README.md) for repository workflows, including [repository issue-to-merge orchestration](prompts/repository-issue-to-merge.md).
+Reusable, version-controlled [agent prompt templates](prompts/README.md) for repository workflows, including [repository issue-to-merge orchestration](prompts/repository-issue-to-merge.md) and [repository name alignment](prompts/repository-name-alignment.md).
 
 ## Community assets
 

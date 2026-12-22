@@ -1,0 +1,1559 @@
+[
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "5b0540747b64234a836f71b4454918158faffe1f",
+  "fork_point": "eb2b3485b0f5ee1225f7a9e8bfba8cb7dc8a0ca3",
+  "branch": "docs/apple-delivery-plan",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#99"
+  ],
+  "pr_state": "merged+extra",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/docs__apple-delivery-plan",
+  "research_archive_path": "archive/branches/process-and-docs/docs__apple-delivery-plan",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "bf1adaae6fdaed5a87422bca185b7f5466051f6f",
+  "fork_point": "aa978371d61d8e854957e59e84a56d7fb6944fb8",
+  "branch": "codex/t1-model-family-coverage",
+  "commit_authors": [
+   "Zach Wright"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T1-model-selection/codex__t1-model-family-coverage",
+  "research_archive_path": "archive/branches/T1-model-selection/codex__t1-model-family-coverage",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "9496389c149f99f292d3dce87b37159828953fd3",
+  "fork_point": "e3c2f40165abf792376e9ff4adb1efa44cbb9030",
+  "branch": "docs/bradagi-early-contributor",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/docs__bradagi-early-contributor",
+  "research_archive_path": "archive/branches/process-and-docs/docs__bradagi-early-contributor",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "9f403b4252ad646fd1f75f73da2ce4fc02bb7991",
+  "fork_point": "f297ac558fb15bdedbcf391d84b63a3a7dc38019",
+  "branch": "feat/t6-evaluation",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "apeltekci"
+  ],
+  "pr_authors": [
+   "appletechie"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#115"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/feat__t6-evaluation",
+  "research_archive_path": "archive/branches/T6-deployment-operations/feat__t6-evaluation",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "9a5efb79b6bbb9fd19f87fcbd9f59367a0c35b28",
+  "fork_point": "f297ac558fb15bdedbcf391d84b63a3a7dc38019",
+  "branch": "feat/t6-deployment",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "apeltekci"
+  ],
+  "pr_authors": [
+   "appletechie"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#116"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/feat__t6-deployment",
+  "research_archive_path": "archive/branches/T6-deployment-operations/feat__t6-deployment",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "56a25ed3ccc03f2a774f824f3ce4c2326f6fc695",
+  "fork_point": "f297ac558fb15bdedbcf391d84b63a3a7dc38019",
+  "branch": "feat/t6-monitoring",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "apeltekci"
+  ],
+  "pr_authors": [
+   "appletechie"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#118"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/feat__t6-monitoring",
+  "research_archive_path": "archive/branches/T6-deployment-operations/feat__t6-monitoring",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "f4721c123cbba706c46dc2f458f33f38f0f69398",
+  "fork_point": "f297ac558fb15bdedbcf391d84b63a3a7dc38019",
+  "branch": "feat/t6-guardrails",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "apeltekci"
+  ],
+  "pr_authors": [
+   "appletechie"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#120"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/feat__t6-guardrails",
+  "research_archive_path": "archive/branches/T6-deployment-operations/feat__t6-guardrails",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "14783c517d73538fc8eb5af18530018159b161cc",
+  "fork_point": "f297ac558fb15bdedbcf391d84b63a3a7dc38019",
+  "branch": "feat/t6-cost-normalisation",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "apeltekci"
+  ],
+  "pr_authors": [
+   "appletechie"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#113"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/feat__t6-cost-normalisation",
+  "research_archive_path": "archive/branches/T6-deployment-operations/feat__t6-cost-normalisation",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "c58d2bf047809b5c940bc81d2615505de5cf4c46",
+  "fork_point": "46b0d206e8991a89cb503d423547e38fa2afc9a8",
+  "branch": "test/t6-calculator-regressions",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#141"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/test__t6-calculator-regressions",
+  "research_archive_path": "archive/branches/T6-deployment-operations/test__t6-calculator-regressions",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "2a051cd8a07d7da4d30164f26a09614bc8c833b6",
+  "fork_point": "61e1c9a83bbcd22a672b53e06c544ee3ddd7689d",
+  "branch": "fix/t2-s3-handoff-state",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#169"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T5-training-fine-tuning/fix__t2-s3-handoff-state",
+  "research_archive_path": "archive/branches/T5-training-fine-tuning/fix__t2-s3-handoff-state",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "e545be38c62a19d9aab71a8283b80507b5d134ea",
+  "fork_point": "afa7513bd278791ffd7e751fb11f9869549ecd13",
+  "branch": "t6/deployment-operations",
+  "commit_authors": [
+   "Ari Leavesley",
+   "Timothy Gregg",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "PUSHINGSQUARES"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#121"
+  ],
+  "pr_state": "merged+extra",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/t6__deployment-operations",
+  "research_archive_path": "archive/branches/T6-deployment-operations/t6__deployment-operations",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "878f4dc7640c594cc4cb4ebd6d78622f3b9c7ddf",
+  "fork_point": "5906084bbaab8ceed446ab4d191915f84c2dc089",
+  "branch": "research/t6-followup-reconciliation",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#192"
+  ],
+  "pr_state": "merged+extra",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/research__t6-followup-reconciliation",
+  "research_archive_path": "archive/branches/T6-deployment-operations/research__t6-followup-reconciliation",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "400f91d52e9040ff7057f41c2c2922ac9dd7285a",
+  "fork_point": "1393d00b2f710d405384360dbbdc220f0356eaf2",
+  "branch": "fix/credential-source-contradictions-20261018",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/tooling/fix__credential-source-contradictions-20261018",
+  "research_archive_path": "archive/branches/tooling/fix__credential-source-contradictions-20261018",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "d9cadbca172b3f6c8460f0aca9c601139150ed54",
+  "fork_point": "2ecfa005a93b3944e6832bdb6a168d535e5efca6",
+  "branch": "fix/mr09-duplicate-json-keys",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#255"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/market/fix__mr09-duplicate-json-keys",
+  "research_archive_path": "archive/branches/market/fix__mr09-duplicate-json-keys",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "1b8625cbfeb0dcb210a1c01ac6d68806c427abb5",
+  "fork_point": "2f307a10ef98a8c7c711ef28ba35c6246d36f9fd",
+  "branch": "checkpoint/engine-research-completion-4afbf",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T2-infrastructure/checkpoint__engine-research-completion-4afbf",
+  "research_archive_path": "archive/branches/T2-infrastructure/checkpoint__engine-research-completion-4afbf",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "78b6fbb4f08f63b8fdff32ebf3e96a0cd620b1e0",
+  "fork_point": "8dfec2d58661232f5128f954cf2b5840450732a8",
+  "branch": "archive/reviewed-mr57-mr58-78b6",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/market/archive__reviewed-mr57-mr58-78b6",
+  "research_archive_path": "archive/branches/market/archive__reviewed-mr57-mr58-78b6",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "40ef715d6361aefb58507cce194c9dc4835a7c0a",
+  "fork_point": "dff6b480c437761c56cf60d6aa9999b2abfb3462",
+  "branch": "codex/cd7-envelope-timestamp-checks",
+  "commit_authors": [
+   "Zach Wright"
+  ],
+  "pr_authors": [
+   "zwright8"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#341"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/codex__cd7-envelope-timestamp-checks",
+  "research_archive_path": "archive/branches/T0-configuration/codex__cd7-envelope-timestamp-checks",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "ec222ac8941cf518b57324391f18090283f93fe0",
+  "fork_point": "26a82d0aba1fa9f382b143089434f65fdd4c1f83",
+  "branch": "fix/cd3-evidence-label-0416211",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#367"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/fix__cd3-evidence-label-0416211",
+  "research_archive_path": "archive/branches/T0-configuration/fix__cd3-evidence-label-0416211",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "9458c99396737960a3b8bb838aa949eb17ea41d0",
+  "fork_point": "85a6ccee1a25aae8c90a6db5370ad9f001be2eb4",
+  "branch": "fix/dataset-artifact-handoff-95d1d",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T5-training-fine-tuning/fix__dataset-artifact-handoff-95d1d",
+  "research_archive_path": "archive/branches/T5-training-fine-tuning/fix__dataset-artifact-handoff-95d1d",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "c83c2bc163d2e44eacfabca03ac51d8f992dbc89",
+  "fork_point": "c2bdd82ca727aefe14ca47aa50fb90c08a8ce2fe",
+  "branch": "archive/cd13-enabled-roles-44a55",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/archive__cd13-enabled-roles-44a55",
+  "research_archive_path": "archive/branches/T0-configuration/archive__cd13-enabled-roles-44a55",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "13b11b7eb9a84af200ea9f0577fcb0e5182a4c46",
+  "fork_point": "cae31f324f827cdeb73548b72cafd392dd777dfa",
+  "branch": "research/catalog-source-policy-41-44a55",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/research__catalog-source-policy-41-44a55",
+  "research_archive_path": "archive/branches/T0-configuration/research__catalog-source-policy-41-44a55",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "45b20960cbc4652fb3341c977a025821c96595f9",
+  "fork_point": "cae31f324f827cdeb73548b72cafd392dd777dfa",
+  "branch": "docs/research40-acceptance-44a55",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/docs__research40-acceptance-44a55",
+  "research_archive_path": "archive/branches/T0-configuration/docs__research40-acceptance-44a55",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "926f1e3e25075ce51b54c32a2c1457bcd7017762",
+  "fork_point": "812359ea11104d332b9fcd5037364257ddebb8df",
+  "branch": "proposal/market-completion-union-c986",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/proposal__market-completion-union-c986",
+  "research_archive_path": "archive/branches/process-and-docs/proposal__market-completion-union-c986",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "9b4d43cdeb8d897ee3cb3f5bf8ebb424cb8ddf10",
+  "fork_point": "4ed24293fd2ace0df7efb10d02f3b264a9291ace",
+  "branch": "fix/guardrail-received-boundaries-d42b",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/fix__guardrail-received-boundaries-d42b",
+  "research_archive_path": "archive/branches/T6-deployment-operations/fix__guardrail-received-boundaries-d42b",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "999630ab4fad818e105c2e5c21db6ce805ffd536",
+  "fork_point": "65da85a052de221b8543f65ba35c83e4e4e8df4b",
+  "branch": "proposal/market-completion-current-main-c986",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/proposal__market-completion-current-main-c986",
+  "research_archive_path": "archive/branches/process-and-docs/proposal__market-completion-current-main-c986",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "53dbb1ab1bd8be6ce0fef612e3291acee7484e38",
+  "fork_point": "5dd6e1c2174033a279325eb8fb445a0c4a694587",
+  "branch": "fix/saved-fork-warning-a94",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/fix__saved-fork-warning-a94",
+  "research_archive_path": "archive/branches/T0-configuration/fix__saved-fork-warning-a94",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "5714ac32559b89b3253e9f957cb635e309b56f52",
+  "fork_point": "8d5acbba07603d87d713acf1972645aab67c60f6",
+  "branch": "snapshot/monitoring-qualified-units-c41a802e-20261019",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/snapshot__monitoring-qualified-units-c41a802e-20261019",
+  "research_archive_path": "archive/branches/T6-deployment-operations/snapshot__monitoring-qualified-units-c41a802e-20261019",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "e810ecdde1d0924e53c91bfa07c8a4febb69b0ba",
+  "fork_point": "8d5acbba07603d87d713acf1972645aab67c60f6",
+  "branch": "snapshot/monitoring-offering-scope-7e9bab-20261018",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T6-deployment-operations/snapshot__monitoring-offering-scope-7e9bab-20261018",
+  "research_archive_path": "archive/branches/T6-deployment-operations/snapshot__monitoring-offering-scope-7e9bab-20261018",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "5be09abeb002d3b7f01df0b113c3c567300a179d",
+  "fork_point": "dffdf9d7c7c4962dc8754533d49a0887cbb027f9",
+  "branch": "docs/t0-receipt-attribution-3521827b-20261019",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/docs__t0-receipt-attribution-3521827b-20261019",
+  "research_archive_path": "archive/branches/T0-configuration/docs__t0-receipt-attribution-3521827b-20261019",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "d29e3e9bd9e3decefc6eaac82d04d2a464c44e0b",
+  "fork_point": "ec29b802ff1a3c8a2f1e89384a0c4dc9b89c8a60",
+  "branch": "fix/saved-build-owner-constraints-3979",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/fix__saved-build-owner-constraints-3979",
+  "research_archive_path": "archive/branches/T0-configuration/fix__saved-build-owner-constraints-3979",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "cbc5922769051bd0c070956ef03a6302dffbee60",
+  "fork_point": "997225df8a50c4c6368b9eafd83739a9ec2e8b81",
+  "branch": "contrib/CompleteDotTech/mr09-canonical-tempdir-3979",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#448"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/tooling/contrib__CompleteDotTech__mr09-canonical-tempdir-3979",
+  "research_archive_path": "archive/branches/tooling/contrib__CompleteDotTech__mr09-canonical-tempdir-3979",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "233122a2468b11c7c2b111186e110189dec36905",
+  "fork_point": "d26887e8839cb2b2a8ada9dca62a170948fb64af",
+  "branch": "contrib/CompleteDotTech/sff-external-artifacts-f6556",
+  "commit_authors": [
+   "Router",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T2-infrastructure/contrib__CompleteDotTech__sff-external-artifacts-f6556",
+  "research_archive_path": "archive/branches/T2-infrastructure/contrib__CompleteDotTech__sff-external-artifacts-f6556",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "b76e29a4714be58a25a591baa20416d76ec539da",
+  "fork_point": "17924a4143ac6ca7db0725a04f5f41c4ce1f35ac",
+  "branch": "contrib/CompleteDotTech/sff-unit-limits-f6556",
+  "commit_authors": [
+   "MrTrenchTrucker",
+   "Router",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T2-infrastructure/contrib__CompleteDotTech__sff-unit-limits-f6556",
+  "research_archive_path": "archive/branches/T2-infrastructure/contrib__CompleteDotTech__sff-unit-limits-f6556",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "a5f2311fbf5dffbcd1752643d1e206fe1b1d4d9e",
+  "fork_point": "73658a52ce07a784e7c90140e4cbc5c3a15ebaf5",
+  "branch": "contrib/mr09-reviewed-launcher-checkpoint-68d493",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/market/contrib__mr09-reviewed-launcher-checkpoint-68d493",
+  "research_archive_path": "archive/branches/market/contrib__mr09-reviewed-launcher-checkpoint-68d493",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "3b220b488c41b7b9b8cdce75d9b22645266934dd",
+  "fork_point": "da3d320e239a6d37a933963230f2eb3643d1d5c4",
+  "branch": "contrib/CompleteDotTech/applications-parent-509-20261023",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/contrib__CompleteDotTech__applications-parent-509-20261023",
+  "research_archive_path": "archive/branches/process-and-docs/contrib__CompleteDotTech__applications-parent-509-20261023",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "380754c79b4c7a765f21e37968afabd473ee0813",
+  "fork_point": "f8237774098f3f376d7b48b8e665a99fdff43e3c",
+  "branch": "preservation/20261024/pickyour-ai-pr-repairs-20261016-221505-t4-pr69-73-validation-main-ef7040",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T4-agents-integrations/preservation__20261024__pickyour-ai-pr-repairs-20261016-221505-t4-pr69-73-validation-main-ef7040",
+  "research_archive_path": "archive/branches/T4-agents-integrations/preservation__20261024__pickyour-ai-pr-repairs-20261016-221505-t4-pr69-73-validation-main-ef7040",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "d1a334354d4d581dd04204b14616d7bfa31cb108",
+  "fork_point": "f8237774098f3f376d7b48b8e665a99fdff43e3c",
+  "branch": "preservation/20261024/pickyour-ai-pr-repairs-20261016-221505-t4-pr69-73-validation-summary-50f2b0",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T4-agents-integrations/preservation__20261024__pickyour-ai-pr-repairs-20261016-221505-t4-pr69-73-validation-summary-50f2b0",
+  "research_archive_path": "archive/branches/T4-agents-integrations/preservation__20261024__pickyour-ai-pr-repairs-20261016-221505-t4-pr69-73-validation-summary-50f2b0",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "cbcef35822e08a72b39cb916bba6e7d0e2d9516f",
+  "fork_point": "e3c2f40165abf792376e9ff4adb1efa44cbb9030",
+  "branch": "preservation/20261024/pickyour.ai-a8e85c",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "mixed: CompleteTech brand assets not MIT; sub-package MIT (CompleteTech LLC); muse-mesh Apache-2.0",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": null,
+  "research_archive_path": null,
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null,
+  "intake_note": "metadata only in both copies; content only on the remote branch tip, keep it until the decision"
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "e353c30a0b06709a7d9c53ed23fed1b51697ffe8",
+  "fork_point": "ee206b5cb4a2071ff11077e92e79ca5c0b0cf9c7",
+  "branch": "contrib/CompleteDotTech/agent-review-policy-org-prompts",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/contrib__CompleteDotTech__agent-review-policy-org-prompts",
+  "research_archive_path": "archive/branches/process-and-docs/contrib__CompleteDotTech__agent-review-policy-org-prompts",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "fca237d112219ea45f4f6142fce85663145d0563",
+  "fork_point": "d58106750bb76f72c270653993edf808f29c49bb",
+  "branch": "contrib/CompleteDotTech/coverage-ledger",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#511"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/coverage/contrib__CompleteDotTech__coverage-ledger",
+  "research_archive_path": "archive/branches/coverage/contrib__CompleteDotTech__coverage-ledger",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "31cf807abadf45b710405020e0ecd8a1f9190421",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/completedottech/planner-catalog-api-01a23e79",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#534"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/contrib__completedottech__planner-catalog-api-01a23e79",
+  "research_archive_path": "archive/branches/T0-configuration/contrib__completedottech__planner-catalog-api-01a23e79",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "074ffe7f0136fb9661241fdcf048ed55353f3ea5",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/completedottech/ces-hardware-shortlist-01a23e79",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#535"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/ces-2027/contrib__completedottech__ces-hardware-shortlist-01a23e79",
+  "research_archive_path": "archive/branches/ces-2027/contrib__completedottech__ces-hardware-shortlist-01a23e79",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "c4e49b6cf6885e964998f69c0d9f4d5c6a28c726",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/completedottech/catalog-storage-adoption-19",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#538"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/contrib__completedottech__catalog-storage-adoption-19",
+  "research_archive_path": "archive/branches/T0-configuration/contrib__completedottech__catalog-storage-adoption-19",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "cf5e2a3674ed885723a8a3336564253356b5be85",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/completedottech/correct-strands-evidence-52",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#537"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T4-agents-integrations/contrib__completedottech__correct-strands-evidence-52",
+  "research_archive_path": "archive/branches/T4-agents-integrations/contrib__completedottech__correct-strands-evidence-52",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "6a03945fa4bcdfeed36a12faa62a4b5692fc1825",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/lmvdz/outreach-drafts",
+  "commit_authors": [
+   "Lars"
+  ],
+  "pr_authors": [
+   "lmvdz"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#539"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/contrib__lmvdz__outreach-drafts",
+  "research_archive_path": "archive/branches/process-and-docs/contrib__lmvdz__outreach-drafts",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "2b9f01ab40e38b43f7e351ed3151a57131a7b3df",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "pullfrog-review",
+  "commit_authors": [
+   "karutoil"
+  ],
+  "pr_authors": [
+   "karutoil"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#542"
+  ],
+  "pr_state": "closed-unmerged",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/pullfrog-review",
+  "research_archive_path": "archive/branches/process-and-docs/pullfrog-review",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "ed400130f1283203a97c7fbc520054a504e86ccb",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/completedottech/missing-catalog-kinds-51",
+  "commit_authors": [
+   "AIalliAI",
+   "AlliDev",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#536"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T5-training-fine-tuning/contrib__completedottech__missing-catalog-kinds-51",
+  "research_archive_path": "archive/branches/T5-training-fine-tuning/contrib__completedottech__missing-catalog-kinds-51",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "b131593124d712f37cb832c40c0839cd499f8549",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/AIalliAI/proposal-source-check",
+  "commit_authors": [
+   "AIalliAI"
+  ],
+  "pr_authors": [
+   "AIalliAI"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#562"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/tooling/contrib__AIalliAI__proposal-source-check",
+  "research_archive_path": "archive/branches/tooling/contrib__AIalliAI__proposal-source-check",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "e8d690b803cf73561bb0c8bba550aab3b770985e",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/AIalliAI/t2-rules-v1",
+  "commit_authors": [
+   "AIalliAI"
+  ],
+  "pr_authors": [
+   "AIalliAI"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#563"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T2-infrastructure/contrib__AIalliAI__t2-rules-v1",
+  "research_archive_path": "archive/branches/T2-infrastructure/contrib__AIalliAI__t2-rules-v1",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "d508f0572e2764fbd95e657ab807050a64928d4e",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/AIalliAI/format-checks",
+  "commit_authors": [
+   "AIalliAI"
+  ],
+  "pr_authors": [
+   "AIalliAI"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#565"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/contrib__AIalliAI__format-checks",
+  "research_archive_path": "archive/branches/process-and-docs/contrib__AIalliAI__format-checks",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "6620e75431cc18ab592eb5ccacaa0b3105c13b63",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/AIalliAI/amd-rdna4-accelerators",
+  "commit_authors": [
+   "Alli",
+   "AlliDev"
+  ],
+  "pr_authors": [
+   "AIalliAI"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#560"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T2-infrastructure/contrib__AIalliAI__amd-rdna4-accelerators",
+  "research_archive_path": "archive/branches/T2-infrastructure/contrib__AIalliAI__amd-rdna4-accelerators",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "22dec6e52a1bba94709222d53381d1e89e033ebd",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/synchronic1/followup-566-22dec6e",
+  "commit_authors": [
+   "AIalliAI",
+   "Peter J Medina"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#567"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/market/contrib__synchronic1__followup-566-22dec6e",
+  "research_archive_path": "archive/branches/market/contrib__synchronic1__followup-566-22dec6e",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "af667e54050495b2a8c27897469be490b9358bf1",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/AIalliAI/heading-anchor-check",
+  "commit_authors": [
+   "AIalliAI"
+  ],
+  "pr_authors": [
+   "AIalliAI"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#566"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/market/contrib__AIalliAI__heading-anchor-check",
+  "research_archive_path": "archive/branches/market/contrib__AIalliAI__heading-anchor-check",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "fec93f10359555a6e10cd710314c3b15bef15c20",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/synchronic1/source-check-recursive-proposals",
+  "commit_authors": [
+   "AIalliAI",
+   "Peter J Medina"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#568"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/tooling/contrib__synchronic1__source-check-recursive-proposals",
+  "research_archive_path": "archive/branches/tooling/contrib__synchronic1__source-check-recursive-proposals",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "9ebbe249e9ade4ea044d067bd0ca129f2ec81df0",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/synchronic1/pinned-strands-session-evidence",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "synchronic1"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#569"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T4-agents-integrations/contrib__synchronic1__pinned-strands-session-evidence",
+  "research_archive_path": "archive/branches/T4-agents-integrations/contrib__synchronic1__pinned-strands-session-evidence",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "e4112e0540037ec83a5f25c1e1a54213d3d38ea1",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/synchronic1/pr538-isolate-pricebook-projection",
+  "commit_authors": [
+   "Peter Medina",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#570"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/contrib__synchronic1__pr538-isolate-pricebook-projection",
+  "research_archive_path": "archive/branches/T0-configuration/contrib__synchronic1__pr538-isolate-pricebook-projection",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "8f489dab6cce732b3ef94f07c3fc990513e87593",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/synchronic1/t2-hosting-fixture-563",
+  "commit_authors": [
+   "AIalliAI",
+   "Peter J Medina"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#571"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T2-infrastructure/contrib__synchronic1__t2-hosting-fixture-563",
+  "research_archive_path": "archive/branches/T2-infrastructure/contrib__synchronic1__t2-hosting-fixture-563",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "7a7deae29a2bbbf4bf18526f1c070049e6f12ac8",
+  "fork_point": "d58106750bb76f72c270653993edf808f29c49bb",
+  "branch": "contrib/synchronic1/coverage-required-proposal-dirs",
+  "commit_authors": [
+   "Peter Medina",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#572"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/coverage/contrib__synchronic1__coverage-required-proposal-dirs",
+  "research_archive_path": "archive/branches/coverage/contrib__synchronic1__coverage-required-proposal-dirs",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "d5fa25de26468420af492b7d93747e3c2742f120",
+  "fork_point": "1bf6b2602a465ff667fc334dccd30450aa8a654e",
+  "branch": "contrib/synchronic1/pin-amd-rocm-evidence",
+  "commit_authors": [
+   "Alli",
+   "AlliDev",
+   "synchronic1"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#573"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T2-infrastructure/contrib__synchronic1__pin-amd-rocm-evidence",
+  "research_archive_path": "archive/branches/T2-infrastructure/contrib__synchronic1__pin-amd-rocm-evidence",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "97fb44dcd4fc75810823890f769608e6d0a9221b",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/synchronic1/planner-cursor-roundtrip",
+  "commit_authors": [
+   "Peter J Medina",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#575"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/contrib__synchronic1__planner-cursor-roundtrip",
+  "research_archive_path": "archive/branches/T0-configuration/contrib__synchronic1__planner-cursor-roundtrip",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "67a0c1bf4322c1a3789ddd0c3ba9064ec7866448",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/synchronic1/t5-unassessed-dataset-evidence",
+  "commit_authors": [
+   "AIalliAI",
+   "AlliDev",
+   "Peter J Medina",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#576"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T5-training-fine-tuning/contrib__synchronic1__t5-unassessed-dataset-evidence",
+  "research_archive_path": "archive/branches/T5-training-fine-tuning/contrib__synchronic1__t5-unassessed-dataset-evidence",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "e0724eee26a5bf59868da228a0356a57b4d670eb",
+  "fork_point": "d58106750bb76f72c270653993edf808f29c49bb",
+  "branch": "contrib/synchronic1/t1-crosswalk-supplements",
+  "commit_authors": [
+   "Peter J Medina",
+   "Timothy Wayne Gregg",
+   "zwright8"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#574"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T1-model-selection/contrib__synchronic1__t1-crosswalk-supplements",
+  "research_archive_path": "archive/branches/T1-model-selection/contrib__synchronic1__t1-crosswalk-supplements",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "2e089f349933e96665f3a23bb5fe667a7ed90cdb",
+  "fork_point": "713d22060594552e6d541aa086af9079e22427d0",
+  "branch": "contrib/zwright8/research-refresh-526",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "Zach Wright",
+   "zwright8"
+  ],
+  "pr_authors": [
+   "zwright8"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#578"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T1-model-selection/contrib__zwright8__research-refresh-526",
+  "research_archive_path": "archive/branches/T1-model-selection/contrib__zwright8__research-refresh-526",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "b636b5ec5e489f4a0ab8a558d95349da0861ddce",
+  "fork_point": "713d22060594552e6d541aa086af9079e22427d0",
+  "branch": "contrib/zwright8/research-refresh-511",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "Zach Wright"
+  ],
+  "pr_authors": [
+   "zwright8"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#577"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/coverage/contrib__zwright8__research-refresh-511",
+  "research_archive_path": "archive/branches/coverage/contrib__zwright8__research-refresh-511",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "a0bf679caa2f3f2bea09d58e6534e137e41bed6f",
+  "fork_point": "713d22060594552e6d541aa086af9079e22427d0",
+  "branch": "dot/551-llms-inoculation",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/process-and-docs/dot__551-llms-inoculation",
+  "research_archive_path": "archive/branches/process-and-docs/dot__551-llms-inoculation",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "d54d3ec9d371a8a64fb1201dba6c7277880e1ff4",
+  "fork_point": "713d22060594552e6d541aa086af9079e22427d0",
+  "branch": "dot/509-coverage-audit",
+  "commit_authors": [
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [],
+  "prs": [],
+  "pr_state": "no-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T0-configuration/dot__509-coverage-audit",
+  "research_archive_path": "archive/branches/T0-configuration/dot__509-coverage-audit",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "bf291f0ccb61c6d71ba17bf790cff471df61ead6",
+  "fork_point": "d58106750bb76f72c270653993edf808f29c49bb",
+  "branch": "contrib/CompleteDotTech/t1-identity-crosswalk",
+  "commit_authors": [
+   "Timothy Wayne Gregg",
+   "zwright8"
+  ],
+  "pr_authors": [
+   "CompleteDotTech"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#526"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/T1-model-selection/contrib__CompleteDotTech__t1-identity-crosswalk",
+  "research_archive_path": "archive/branches/T1-model-selection/contrib__CompleteDotTech__t1-identity-crosswalk",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ },
+ {
+  "source_repo": "Pick-Your-AI/pick-your-ai-research",
+  "source_revision": "0d8bdaf3ee0b27dced8ea45501f71fb053cd3e34",
+  "fork_point": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "branch": "contrib/synchronic1/ces-hardware-evidence-map",
+  "commit_authors": [
+   "Peter J Medina",
+   "Timothy Wayne Gregg"
+  ],
+  "pr_authors": [
+   "synchronic1"
+  ],
+  "prs": [
+   "Pick-Your-AI/pick-your-ai-research#579"
+  ],
+  "pr_state": "open-pr",
+  "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
+  "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
+  "intake_path": "research-intake/ces-2027/contrib__synchronic1__ces-hardware-evidence-map",
+  "research_archive_path": "archive/branches/ces-2027/contrib__synchronic1__ces-hardware-evidence-map",
+  "disposition": "pending-lead-decision",
+  "destination": null,
+  "decided_by": null,
+  "decision_link": null
+ }
+]

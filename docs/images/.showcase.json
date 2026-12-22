@@ -1,26 +1,68 @@
 {
- "config_sha256": "bd2386d654a06b2602ae9a379db613a44b7718a69e59e596c1aa59b3a6519e56",
- "fingerprint": "f28ed604ce14e57203fd66b2202664c548105e241f4d58edd045ee179c23e929",
+ "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+ "evidence": {
+  "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+  "inputs": {
+   "description": "Collect proposed documentation structures and shared reference notes for the Pick Your AI project.",
+   "icon_sha256": "37d5ca6d2b5597791c0a996c52c1c5e99b72d49d03d13568492bfc72f9e2f1d5",
+   "language": "HTML",
+   "license": "MIT",
+   "override_sha256": "731bf004e83fa67be3731af08f772d6816b3237655635c17f728e27f56c1db8d",
+   "owner": "Pick-Your-AI",
+   "repo": "pick-your-ai-knowledge-base",
+   "topics": [
+    "ai",
+    "ai-stack",
+    "documentation",
+    "knowledge-base",
+    "pick-your-ai"
+   ],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "50f19f090f23520a982a3a6cb8bff2780d0f7200b9a5908efffba8c8f1f70080"
+   },
+   "docs/images/banner.png": {
+    "sha256": "7ce7e5e04041cad25ff754a0f9dd5eac7dd7ee47409cb2809952aed7631523ce"
+   },
+   "docs/images/card.svg": {
+    "sha256": "15e322ea2d8c325915085a9fab85ac270b208dc3e10f9f335d1b16be1e990406"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "38438fe0b682e75965c75b7d35588fb37a9e959c794ff08f6dddc277095f3c00",
  "inputs": {
   "description": "Collect proposed documentation structures and shared reference notes for the Pick Your AI project.",
   "icon_sha256": "37d5ca6d2b5597791c0a996c52c1c5e99b72d49d03d13568492bfc72f9e2f1d5",
-  "language": null,
-  "license": null,
-  "override_sha256": "753b606e21f6906ec18bd30a5d6a0986ac7c2f72bc506f02f1901159217fe2e6",
+  "language": "HTML",
+  "license": "MIT",
+  "override_sha256": "731bf004e83fa67be3731af08f772d6816b3237655635c17f728e27f56c1db8d",
   "owner": "Pick-Your-AI",
-  "repo": "Knowledge-Base",
-  "topics": [],
+  "repo": "pick-your-ai-knowledge-base",
+  "topics": [
+   "ai",
+   "ai-stack",
+   "documentation",
+   "knowledge-base",
+   "pick-your-ai"
+  ],
   "type": "workspace",
   "visibility": "public"
  },
  "outputs": {
   "banner.png": {
-   "bytes": 98319,
+   "bytes": 105410,
    "chips": [
     {
      "box": [
       520,
-      257.9,
+      235.8,
       183.7,
       38
      ],
@@ -31,26 +73,27 @@
     {
      "box": [
       715.7,
-      257.9,
-      235.9,
+      235.8,
+      126.5,
       38
      ],
      "kind": "attr",
      "source": "override",
-     "text": "Proposed_Structuring"
+     "text": "Dictionary"
     },
     {
      "box": [
-      963.7,
-      257.9,
-      137.9,
+      854.2,
+      235.8,
+      95.8,
       38
      ],
      "kind": "attr",
      "source": "override",
-     "text": "Pick Your AI"
+     "text": "Guides"
     }
    ],
+   "fingerprint": "38438fe0b682e75965c75b7d35588fb37a9e959c794ff08f6dddc277095f3c00",
    "icon_source": "override",
    "px": [
     2560,
@@ -58,12 +101,34 @@
    ],
    "repository_id": 1439241566,
    "scale": 2,
-   "sha256": "b68d70a93ec11817d5eb63e5dcbf490ae9d1c3edea6278c430eb0c49756224ac"
+   "sha256": "7ce7e5e04041cad25ff754a0f9dd5eac7dd7ee47409cb2809952aed7631523ce"
   },
   "card.svg": {
-   "bytes": 24832,
+   "bytes": 29693,
+   "fingerprint": "38438fe0b682e75965c75b7d35588fb37a9e959c794ff08f6dddc277095f3c00",
    "repository_id": 1439241566,
-   "sha256": "06358e8e8047b977bf8a547e01a0ecf736387990bd53f891804a09168a1106ef"
+   "sha256": "15e322ea2d8c325915085a9fab85ac270b208dc3e10f9f335d1b16be1e990406"
+  }
+ },
+ "provenance": {
+  "fingerprint": "38438fe0b682e75965c75b7d35588fb37a9e959c794ff08f6dddc277095f3c00",
+  "first_run_at": "2026-12-18T02:07:47Z",
+  "last_changed_at": "2026-12-18T02:07:47Z",
+  "last_run_at": "2026-12-18T02:07:47Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Pick-Your-AI/pick-your-ai-knowledge-base",
+   "kind": "repo"
   }
  },
  "schema": 1,

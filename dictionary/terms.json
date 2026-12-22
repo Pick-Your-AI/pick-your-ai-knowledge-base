@@ -824,6 +824,23 @@
       "contract_refs": [
         "https://github.com/Pick-Your-AI/Knowledge-Base/issues/11"
       ]
+    },
+    {
+      "id": "term.crm.system",
+      "pref_label": "CRM",
+      "alt_labels": [
+        "customer relationship management",
+        "CRM system"
+      ],
+      "definition": "Customer relationship management (CRM): the organization's own system of record for outreach contacts, companies, workflow stages and email campaigns. Currently the Mautic install at crm.pickyour.ai, maintained in pick-your-ai-crm. Internal operations tooling, not a catalogued software product.",
+      "datatype": "concept",
+      "measured_by": "pick-your-ai-crm README.md (About) and OPERATIONS.md (roles)",
+      "example": "Mautic 7.2.4 at crm.pickyour.ai",
+      "broader": "upper.WorkItem",
+      "status": "draft",
+      "contract_refs": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-crm"
+      ]
     }
   ],
   "dictionary_version": "0.1.0-draft"

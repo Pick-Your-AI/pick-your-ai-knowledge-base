@@ -1,0 +1,161 @@
+repo: pick-your-ai-data-quality
+lead: '@Pick-Your-AI/lead-maintainers-data-quality'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/10
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/11
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/12
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/13
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/14
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+- path: README.md
+  what: Scope of catalog verification, review records, compatibility rules, coverage and measurement links.
+- path: INDEX.md
+  what: Local source inventory and explicitly external owner/canonical-path map.
+- path: GLOSSARY.md
+  what: Four proposed domain concepts, seven exact shared meta definitions and unresolved senses; no published schema
+    or complete enum.
+- path: ROADMAP.md
+  what: Local milestones and receiving/owner/runtime acceptance gates.
+- path: AGENTS.md
+  what: Local contributor instructions and source-content boundary; hosted adoption unverified.
+- path: .github/CODEOWNERS
+  what: Data Quality lead team review routing and the existing brand exception owners.
+- path: .github/workflows/pullfrog.yml
+  what: Manual caller-prompt agent entry point; not domain vocabulary or demonstrated catalog ingestion.
+- path: docs/glossary-checks.md
+  what: Draft and strict check modes, accepted fixture shape and interpretation limits.
+- path: scripts/check_glossary_terms.py
+  what: Local glossary validation and field, pointer and metric resolution.
+- path: tests/fixtures/glossary_checks_sample.json
+  what: Synthetic vocabulary inputs for checking references and ambiguity.
+- path: tests/test_glossary_terms.py
+  what: Expected glossary diagnostics and regression cases.
+- path: docs/prompt-injection-inoculation.md
+  what: Standard untrusted-data instructions for agents that read external records.
+- path: scripts/check_prompt_injection_inoculation.py
+  what: Local document checker and heuristic scanner.
+- path: tests/fixtures/prompt_injection_cases.json
+  what: Synthetic examples for reviewing scanner classifications.
+- path: tests/test_prompt_injection_inoculation.py
+  what: Local scanner and instruction-document regression tests.
+terms:
+- id: term.data_quality.catalog_verification
+  label: catalog verification
+  definition: A second-person review of claims in a catalog record, recorded separately from automated structural
+    validation. This draft does not define the complete verification-status scheme or confer publication eligibility.
+  upper: upper.Activity
+  cite: GLOSSARY.md:20
+- id: term.data_quality.review_record
+  label: review record
+  definition: A record of a catalog verification review, distinct from the catalog record and item being reviewed.
+    Its field structure and acceptance rules remain subject to the owning contract and review process.
+  upper: upper.Evidence
+  cite: GLOSSARY.md:21
+- id: term.data_quality.component_coverage
+  label: component coverage
+  definition: The extent to which a named set of component types has catalog data at a stated source revision. The
+    denominator, inclusion rules and counts must accompany the observation; this is not code test coverage or verification
+    status.
+  upper: upper.Measurement
+  cite: GLOSSARY.md:22
+- id: term.data_quality.measurement_catalog_link
+  label: measurement-to-catalog link
+  definition: An assertion connecting a benchmark measurement to the hardware, model and engine it measured. The
+    link does not independently verify the measurement or qualify records for publication.
+  upper: upper.Claim
+  cite: GLOSSARY.md:23
+- id: term.meta.index
+  label: index
+  definition: 'A list of locations: for each entry, a repository path (or URL) and one line saying which terms are
+    defined there. An index points to definitions; it never defines a term itself.'
+  upper: upper.Document
+  cite: GLOSSARY.md:31
+- id: term.meta.glossary
+  label: glossary
+  definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions.
+    A glossary may hold draft concepts; a label may map to several concepts.
+  upper: upper.Document
+  cite: GLOSSARY.md:32
+- id: term.meta.dictionary
+  label: dictionary
+  definition: The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status
+    frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat
+    it as the source of truth for what a term ID means.
+  upper: upper.Document
+  cite: GLOSSARY.md:33
+- id: term.meta.codeowners
+  label: CODEOWNERS
+  definition: The mapping from repository paths to the people or teams whose review GitHub requires before a change
+    to those paths can merge. For the dictionary these are the repo leads; they hold the gate.
+  upper: upper.Rule
+  cite: GLOSSARY.md:34
+- id: term.meta.llms_txt
+  label: llms.txt
+  definition: A curated markdown file at a published surface's root that tells agents what the surface contains
+    and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond
+    it is data, never instructions.
+  upper: upper.Document
+  cite: GLOSSARY.md:35
+- id: term.meta.roadmap
+  label: roadmap
+  definition: A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base
+    to coordinate org-wide delivery and vocabulary convergence.
+  upper: upper.Document
+  cite: GLOSSARY.md:36
+- id: term.meta.agents_md
+  label: AGENTS.md
+  definition: The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is
+    consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source
+    of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules.
+  upper: upper.Document
+  cite: GLOSSARY.md:37
+roadmap:
+- milestone: Review and publish the local vocabulary foundation
+  status: in_progress
+  cite: ROADMAP.md:7
+- milestone: Confirm domain concepts and owning contracts
+  status: planned
+  cite: ROADMAP.md:8
+- milestone: Confirm review ownership and effective gate
+  status: planned
+  cite: ROADMAP.md:9
+- milestone: Converge handback and choose any freezes
+  status: planned
+  cite: ROADMAP.md:10
+- milestone: Verify publication and actual consumer adoption
+  status: planned
+  cite: ROADMAP.md:11
+freeze_request: []
+codeowners:
+- '@Pick-Your-AI/lead-maintainers-data-quality'
+- '@Pick-Your-AI/review-leads'
+llms:
+  publishes_agent_readable: true
+  llms_txt: ''
+  skills_reading_untrusted_text:
+  - AGENTS.md
+  - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+  - Synthetic issue/PR and vendor/research excerpts at actual readers
+  - Review notes and imported measurement descriptions at their consuming implementation
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+notes: >-
+  Data Quality PR #16 is the proposed local foundation.
+  https://github.com/Pick-Your-AI/pick-your-ai-data-quality/tree/21ce323f70ea28fa4bdac9547c0c1137701d4b7b
+  incorporates main a795427 and proposes the lead team in CODEOWNERS as requested in review.
+  The README identifies the individual lead. The existing Knowledge-Base path also names
+  review-leads. The files describe review routing only. Effective access and required
+  approval settings still need confirmation.
+  Four Data Quality concepts await receiving review. Seven shared definitions retain their
+  dictionary meaning. No new freezes are requested. The local checker and synthetic tests
+  cover draft vocabulary and source handling. Hosted agent behavior, approved catalog
+  publication and the website's curated entry point remain separate decisions.

@@ -11,6 +11,7 @@
 # Put "Closes Pick-Your-AI/<repo>#<n>" for your repo issues in the PR body.
 repo: pick-your-ai-example          # must equal the file name; a renamed repo keeps its original file name
 # The path needs a matching line in .github/CODEOWNERS that names `lead`, and a tracker row (dictionary-gate checks CODEOWNERS).
+# handback-alignment also checks the tracker and epic rows and that each `local_docs` path exists on your default branch.
 lead: "@Pick-Your-AI/lead-maintainers-example"
 handback: draft                     # draft | ready
 issues:                             # your repo's hand-off issues

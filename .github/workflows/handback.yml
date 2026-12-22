@@ -11,11 +11,13 @@ permissions:
 jobs:
   tick:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - run: pip install pyyaml
+          persist-credentials: false
+      - run: pip install pyyaml==6.0.5
       - name: Tick hand-backs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -31,19 +33,44 @@ jobs:
             repo=$(basename "$f" .yaml)
             lead=$(python3 -c "import yaml,sys;print((yaml.safe_load(open(sys.argv[1])) or {}).get('lead',''))" "$f")
             for n in $(jq -r '.tracker, (.epics[])' dictionary/epics.json); do
-              body=$(gh issue view "$n" --json body -q .body)
-              re=${repo//./\\.}
-              if printf '%s\n' "$body" | grep -q "^- \[ \] \`$re\`"; then
-                new=$(printf '%s' "$body" | sed "s#^- \[ \] \`$re\`#- [x] \`$repo\`#")
-                printf '%s' "$new" > "$RUNNER_TEMP/b.md"
-                gh issue edit "$n" --body-file "$RUNNER_TEMP/b.md"
-                gh issue comment "$n" --body "Ball checked back: **$repo** (lead $lead) merged \`$f\` with \`handback: ready\` in $SHA."
-              elif printf '%s\n' "$body" | grep -q "^- \[x\] \`$re\`"; then
-                echo "Already ticked: $repo on #$n"
-              else
-                echo "::error::Missing checklist row for \`$repo\` on issue #$n"
-                failed=1
-              fi
+              gh issue view "$n" --json body -q .body > "$RUNNER_TEMP/in.md"
+              # Comment-aware duplicate guard & ticking via scripts/check_handback_alignment.py
+              # (rows inside HTML comments are neither counted nor modified).
+              result=$(python3 - "$repo" "$RUNNER_TEMP/in.md" "$RUNNER_TEMP/b.md" <<'PY'
+          import importlib.util, pathlib, sys
+          spec = importlib.util.spec_from_file_location("align", pathlib.Path("scripts/check_handback_alignment.py"))
+          mod = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          body = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
+          status, updated, count = mod.tick_checklist_row(body, sys.argv[1])
+          if status == "ticked":
+              pathlib.Path(sys.argv[3]).write_text(updated, encoding="utf-8")
+          print(f"{status} {count}")
+          PY
+              )
+              status=${result%% *}
+              rows=${result#* }
+              case "$status" in
+                duplicate)
+                  echo "::error::Duplicate checklist rows ($rows) for \`$repo\` on issue #$n"
+                  failed=1
+                  ;;
+                ticked)
+                  gh issue edit "$n" --body-file "$RUNNER_TEMP/b.md"
+                  gh issue comment "$n" --body "Ball checked back: **$repo** (lead $lead) merged \`$f\` with \`handback: ready\` in $SHA."
+                  ;;
+                already_ticked)
+                  echo "Already ticked: $repo on #$n"
+                  ;;
+                missing)
+                  echo "::error::Missing checklist row for \`$repo\` on issue #$n"
+                  failed=1
+                  ;;
+                *)
+                  echo "::error::Unexpected tick status '$status' for \`$repo\` on issue #$n"
+                  failed=1
+                  ;;
+              esac
             done
           done
           exit "$failed"

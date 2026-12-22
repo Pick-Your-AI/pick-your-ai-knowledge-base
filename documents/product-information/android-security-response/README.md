@@ -186,4 +186,4 @@ Recheck the provider procedure and actual account settings before an incident ac
 
 ---
 
-Copy of [docs/SECURITY_RESPONSE.md](https://github.com/Pick-Your-AI/pick-your-ai-android/blob/main/docs/SECURITY_RESPONSE.md) in `pick-your-ai-android`, version `64a8835`. The original is the official version.
+Copy of [docs/SECURITY_RESPONSE.md](https://github.com/Pick-Your-AI/pick-your-ai-android/blob/main/docs/SECURITY_RESPONSE.md) in `pick-your-ai-android`, version `767a417`. The original is the official version.

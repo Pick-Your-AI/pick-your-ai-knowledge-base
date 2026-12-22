@@ -65,4 +65,4 @@ replace live GitHub status, ownership or dependency relationships.
 
 ---
 
-Copy of [docs/governance.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/governance.md) in `pick-your-ai-research`, version `1bf6b26`. The original is the official version.
+Copy of [docs/governance.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/governance.md) in `pick-your-ai-research`, version `bfc802d`. The original is the official version.

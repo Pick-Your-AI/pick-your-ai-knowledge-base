@@ -319,4 +319,4 @@ The [release-phase decision](https://github.com/Pick-Your-AI/pick-your-ai-leader
 
 ---
 
-Copy of [docs/GOVERNANCE.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/GOVERNANCE.md) in `pick-your-ai-leaderboard`, version `f42949b`. The original is the official version.
+Copy of [docs/GOVERNANCE.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/GOVERNANCE.md) in `pick-your-ai-leaderboard`, version `4c8b92c`. The original is the official version.

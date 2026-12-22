@@ -99,4 +99,4 @@ See [current organization operation and mapping](https://github.com/Pick-Your-AI
 
 ---
 
-Copy of [CONTRIBUTING.md](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) in `.github`, version `b31b600`. The original is the official version.
+Copy of [CONTRIBUTING.md](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) in `.github`, version `5421875`. The original is the official version.

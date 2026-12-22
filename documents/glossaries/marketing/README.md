@@ -59,4 +59,4 @@ Open [PR #1](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/1) and 
 
 ---
 
-Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/GLOSSARY.md) in `pick-your-ai-marketing`, version `93108ab`. The original is the official version.
+Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/GLOSSARY.md) in `pick-your-ai-marketing`, version `42fcbb7`. The original is the official version.

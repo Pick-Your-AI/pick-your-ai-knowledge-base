@@ -121,4 +121,4 @@ original scope or substituting a synthetic example for actual evidence.
 
 ---
 
-Copy of [templates/risk-register.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/risk-register.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/risk-register.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/risk-register.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

@@ -23,4 +23,4 @@ Local milestones for `Pick-Your-AI/pick-your-ai-market` grounded in open issues 
 
 ---
 
-Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-market/blob/main/ROADMAP.md) in `pick-your-ai-market`, version `a3a6b9c`. The original is the official version.
+Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-market/blob/main/ROADMAP.md) in `pick-your-ai-market`, version `82c4c07`. The original is the official version.

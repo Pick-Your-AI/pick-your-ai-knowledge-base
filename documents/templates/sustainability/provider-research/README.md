@@ -87,4 +87,4 @@ no provider eligibility, source-use permission or authority to send a request.
 
 ---
 
-Copy of [templates/provider-research.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/provider-research.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/provider-research.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/provider-research.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

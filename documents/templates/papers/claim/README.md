@@ -35,4 +35,4 @@ Identify exact fields, original summary, permitted operations and notices. Recor
 
 ---
 
-Copy of [templates/claim.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/claim.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [templates/claim.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/claim.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

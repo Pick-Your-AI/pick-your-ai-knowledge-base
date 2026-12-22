@@ -147,4 +147,4 @@ no private reporting destination.
 
 ---
 
-Copy of [SUPPORT.md](https://github.com/Pick-Your-AI/pick-your-ai-android/blob/main/SUPPORT.md) in `pick-your-ai-android`, version `64a8835`. The original is the official version.
+Copy of [SUPPORT.md](https://github.com/Pick-Your-AI/pick-your-ai-android/blob/main/SUPPORT.md) in `pick-your-ai-android`, version `767a417`. The original is the official version.

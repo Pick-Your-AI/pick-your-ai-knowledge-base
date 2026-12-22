@@ -144,7 +144,7 @@ In `Pick-Your-AI/pick-your-ai-voice-builder` → **Settings → Environments →
 | `PRODUCTION_URL`        | `https://voicedemo.pickyour.ai`                                                               |
 | `GODADDY_HOST`          | `[server address]`                                                                              |
 | `GODADDY_PORT`          | `22`                                                                                          |
-| `GODADDY_USERNAME`      | `[hosting account]`                                                                                |
+| `GODADDY_USERNAME`      | `[account name]`                                                                                |
 | `CLOUDFLARE_ACCOUNT_ID` | _(Unused, stale `a3abcd…`)_ The deploy takes `accountId` from `worker/cloudflare.config.ts`   |
 | `REQUIRE_ACCESS`        | _(Optional, default `false`)_ `true` turns the Worker's Access JWT check on                   |
 | `ACCESS_TEAM_DOMAIN`    | _(Only with `REQUIRE_ACCESS=true`)_ `https://<team>.cloudflareaccess.com`                     |
@@ -249,4 +249,4 @@ cd worker && npm run deploy:dry-run
 
 ---
 
-Copy of [docs/DEPLOYMENT.md](https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/docs/DEPLOYMENT.md) in `pick-your-ai-voice-builder`, version `2125acc`. The original is the official version.
+Copy of [docs/DEPLOYMENT.md](https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/docs/DEPLOYMENT.md) in `pick-your-ai-voice-builder`, version `72ad961`. The original is the official version.

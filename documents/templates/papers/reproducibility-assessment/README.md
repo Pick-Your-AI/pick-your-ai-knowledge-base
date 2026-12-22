@@ -43,4 +43,4 @@ Record exact reviewer, scope, commit, limitations, rights and receiving decision
 
 ---
 
-Copy of [templates/reproducibility-assessment.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/reproducibility-assessment.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [templates/reproducibility-assessment.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/reproducibility-assessment.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

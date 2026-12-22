@@ -110,4 +110,4 @@ No child was deferred, rejected or removed from scope.
 
 ---
 
-Copy of [docs/ADMISSION_POLICY.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/ADMISSION_POLICY.md) in `pick-your-ai-applications`, version `9a1deaf`. The original is the official version.
+Copy of [docs/ADMISSION_POLICY.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/ADMISSION_POLICY.md) in `pick-your-ai-applications`, version `432bc90`. The original is the official version.

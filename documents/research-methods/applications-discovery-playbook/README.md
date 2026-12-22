@@ -70,4 +70,4 @@ A non-author reviewer checks that the intended category/scope, actual query/sour
 
 ---
 
-Copy of [docs/DISCOVERY_PLAYBOOK.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/DISCOVERY_PLAYBOOK.md) in `pick-your-ai-applications`, version `9a1deaf`. The original is the official version.
+Copy of [docs/DISCOVERY_PLAYBOOK.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/DISCOVERY_PLAYBOOK.md) in `pick-your-ai-applications`, version `432bc90`. The original is the official version.

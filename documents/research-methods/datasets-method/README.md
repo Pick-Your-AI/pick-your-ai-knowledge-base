@@ -39,4 +39,4 @@ The validators check consistency: identity, sourcing, rights gates and plan inte
 
 ---
 
-Copy of [docs/RESEARCH_METHOD.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md) in `pick-your-ai-datasets`, version `7e4b8b7`. The original is the official version.
+Copy of [docs/RESEARCH_METHOD.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

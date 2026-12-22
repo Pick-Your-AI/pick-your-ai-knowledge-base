@@ -157,4 +157,4 @@ PYTHONPATH=packages PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider -q test
 
 ---
 
-Copy of [docs/product/quickstart.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/product/quickstart.md) in `universal-asset-discovery`, version `5a6ae00`. The original is the official version.
+Copy of [docs/product/quickstart.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/product/quickstart.md) in `universal-asset-discovery`, version `8acfb12`. The original is the official version.

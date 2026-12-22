@@ -27,4 +27,4 @@ python -m unittest discover -s tests -v
 
 ---
 
-Copy of [docs/runbooks/quarantine.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/runbooks/quarantine.md) in `pick-your-ai-catalog-pipeline`, version `4ea80a1`. The original is the official version.
+Copy of [docs/runbooks/quarantine.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/runbooks/quarantine.md) in `pick-your-ai-catalog-pipeline`, version `c5e8d28`. The original is the official version.

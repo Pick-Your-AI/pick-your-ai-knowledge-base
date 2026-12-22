@@ -113,4 +113,4 @@ The new generated directory is separate from [PR #21](https://github.com/Pick-Yo
 
 ---
 
-Copy of [docs/governance/ESCALATION.md](https://github.com/Pick-Your-AI/.github/blob/main/docs/governance/ESCALATION.md) in `.github`, version `b31b600`. The original is the official version.
+Copy of [docs/governance/ESCALATION.md](https://github.com/Pick-Your-AI/.github/blob/main/docs/governance/ESCALATION.md) in `.github`, version `5421875`. The original is the official version.

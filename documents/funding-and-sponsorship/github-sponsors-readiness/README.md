@@ -97,4 +97,4 @@ The receipt supports the Done / Verified research transition. It does not establ
 
 ---
 
-Copy of [docs/sponsorship/github-sponsors-readiness.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/sponsorship/github-sponsors-readiness.md) in `pick-your-ai-sustainability`, version `041c08f`. The original is the official version.
+Copy of [docs/sponsorship/github-sponsors-readiness.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/sponsorship/github-sponsors-readiness.md) in `pick-your-ai-sustainability`, version `141415d`. The original is the official version.

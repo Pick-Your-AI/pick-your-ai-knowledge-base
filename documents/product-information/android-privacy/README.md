@@ -85,4 +85,4 @@ Help tests continue to own actual chooser/browser intent-contract verification.
 
 ---
 
-Copy of [docs/LOCAL_PRIVACY_DISCLOSURE.md](https://github.com/Pick-Your-AI/pick-your-ai-android/blob/main/docs/LOCAL_PRIVACY_DISCLOSURE.md) in `pick-your-ai-android`, version `64a8835`. The original is the official version.
+Copy of [docs/LOCAL_PRIVACY_DISCLOSURE.md](https://github.com/Pick-Your-AI/pick-your-ai-android/blob/main/docs/LOCAL_PRIVACY_DISCLOSURE.md) in `pick-your-ai-android`, version `767a417`. The original is the official version.

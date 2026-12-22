@@ -26,4 +26,4 @@ Submitting a report does not authorize a production change, GitHub App installat
 
 ---
 
-Copy of [SECURITY.md](https://github.com/Pick-Your-AI/.github/blob/main/SECURITY.md) in `.github`, version `b31b600`. The original is the official version.
+Copy of [SECURITY.md](https://github.com/Pick-Your-AI/.github/blob/main/SECURITY.md) in `.github`, version `5421875`. The original is the official version.

@@ -96,4 +96,4 @@ When permissions, a required independent review, a specific source decision or a
 
 ---
 
-Copy of [docs/GOVERNANCE.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/GOVERNANCE.md) in `pick-your-ai-catalog-pipeline`, version `4ea80a1`. The original is the official version.
+Copy of [docs/GOVERNANCE.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/GOVERNANCE.md) in `pick-your-ai-catalog-pipeline`, version `c5e8d28`. The original is the official version.

@@ -251,4 +251,4 @@ This offline check uses a deliberately limited detector, not GitHub's full Markd
 
 ---
 
-Copy of [docs/RESEARCH_WORKFLOW.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_WORKFLOW.md) in `pick-your-ai-research`, version `1bf6b26`. The original is the official version.
+Copy of [docs/RESEARCH_WORKFLOW.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_WORKFLOW.md) in `pick-your-ai-research`, version `bfc802d`. The original is the official version.

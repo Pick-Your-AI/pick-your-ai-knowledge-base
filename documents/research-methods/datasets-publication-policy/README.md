@@ -35,4 +35,4 @@ Consumers receive only `eligible` or `published` records, together with their di
 
 ---
 
-Copy of [docs/PUBLICATION_POLICY.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md) in `pick-your-ai-datasets`, version `2c51aa4`. The original is the official version.
+Copy of [docs/PUBLICATION_POLICY.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

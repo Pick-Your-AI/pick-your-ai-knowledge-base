@@ -52,4 +52,4 @@ Name required reviews, actual receiving decisions, missing inputs and follow-up 
 
 ---
 
-Copy of [templates/research-note.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/research-note.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [templates/research-note.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/research-note.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

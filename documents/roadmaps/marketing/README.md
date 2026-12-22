@@ -16,4 +16,4 @@ Download: [PDF](Pick-Your-AI-Marketing-Roadmap.pdf) · [Word](Pick-Your-AI-Marke
 
 ---
 
-Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/ROADMAP.md) in `pick-your-ai-marketing`, version `93108ab`. The original is the official version.
+Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/ROADMAP.md) in `pick-your-ai-marketing`, version `42fcbb7`. The original is the official version.

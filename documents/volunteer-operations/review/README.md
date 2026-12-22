@@ -28,4 +28,4 @@ Handoff resolutions must include the specific `proposal_id` shown as `pending_pr
 
 ---
 
-Copy of [docs/review.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/review.md) in `pick-your-ai-volunteers`, version `46a777a`. The original is the official version.
+Copy of [docs/review.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/review.md) in `pick-your-ai-volunteers`, version `38f648f`. The original is the official version.

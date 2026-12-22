@@ -697,9 +697,9 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <ul>
 <li><strong>Label:</strong> <code>session recording</code> (alt: <code>turn trace</code>)</li>
 <li><strong>Upper class:</strong> <code>upper.Evidence</code></li>
-<li><strong>Definition:</strong> Gitignored local JSONL log (<code>app/sessions/&lt;id&gt;.jsonl</code>) capturing per-turn transcript text, Jev answers, latency timings, and before/after build state for offline replay evaluation (<code>npm run eval</code>); disabled on hosted deployments.</li>
+<li><strong>Definition:</strong> Per-turn text record (transcript or typed text, written and spoken reply, step, choices, latency timings) kept only with the visitor's opt-in consent and scrubbed of PII: locally as gitignored JSONL (<code>app/sessions/&lt;id&gt;.jsonl</code>) for replay evaluation (<code>npm run eval</code>), on the hosted demo as rows in the D1 database <code>voicedemo-training</code> for 12 months.</li>
 <li><strong>Datatype:</strong> <code>object</code></li>
-<li><strong>Cite:</strong> <code>docs/SYSTEM_ARCHITECTURE.md:79,105-113</code>, <code>worker/src/index.js:197-202</code>, <code>AGENTS.md:13</code></li>
+<li><strong>Cite:</strong> <code>docs/PRIVACY.md</code>, <code>app/recording-policy.js</code>, <code>worker/src/training.js</code>, <code>worker/migrations/0001_training.sql</code></li>
 </ul>
 <h3 id="termvoice_builderdecode_efficiency"><code>term.voice_builder.decode_efficiency</code></h3>
 <ul>
@@ -768,7 +768,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li><strong>Datatype:</strong> <code>object</code></li>
 <li><strong>Cite:</strong> <code>contracts/PROVENANCE.json:1-7</code>, <code>scripts/contracts.mjs:10-14</code></li>
 </ul>
-</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/GLOSSARY.md">GLOSSARY.md</a> in pick-your-ai-voice-builder, version <code>3bfbbad</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
+</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/GLOSSARY.md">GLOSSARY.md</a> in pick-your-ai-voice-builder, version <code>72ad961</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,label=()=>{b.textContent=dark()?'Switch to light mode':'Switch to dark mode'};
 try{const s=localStorage.getItem('pya-theme');if(s)r.dataset.theme=s}catch(e){}
 b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('pya-theme',r.dataset.theme)}catch(e){}label()};m.addEventListener('change',label);label();

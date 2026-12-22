@@ -25,4 +25,4 @@ Do not promote incomplete findings into CatalogItems or Pricebooks. Use existing
 
 ---
 
-Copy of [templates/market-research-note.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/templates/market-research-note.md) in `pick-your-ai-research`, version `1bf6b26`. The original is the official version.
+Copy of [templates/market-research-note.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/templates/market-research-note.md) in `pick-your-ai-research`, version `bfc802d`. The original is the official version.

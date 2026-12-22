@@ -221,4 +221,4 @@ PYTHONPATH=packages /tmp/uad-pytest-venv/bin/pytest -p no:cacheprovider -q tests
 
 ---
 
-Copy of [docs/operations/deployment.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/deployment.md) in `universal-asset-discovery`, version `5a6ae00`. The original is the official version.
+Copy of [docs/operations/deployment.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/deployment.md) in `universal-asset-discovery`, version `8acfb12`. The original is the official version.

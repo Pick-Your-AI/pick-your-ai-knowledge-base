@@ -249,4 +249,4 @@ The remaining delivery step is normal reviewed publication of this exact menu an
 
 ---
 
-Copy of [docs/funding/ethical-sponsorship-models-draft.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding/ethical-sponsorship-models-draft.md) in `pick-your-ai-sustainability`, version `041c08f`. The original is the official version.
+Copy of [docs/funding/ethical-sponsorship-models-draft.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding/ethical-sponsorship-models-draft.md) in `pick-your-ai-sustainability`, version `141415d`. The original is the official version.

@@ -58,4 +58,4 @@ The originals change. When you update a page, change its status date and check t
 
 ---
 
-Copy of [_MeMyselfandI/START-HERE.md](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/_MeMyselfandI/START-HERE.md) in `Knowledge-Base`, version `c8ad9c0`. The original is the official version.
+Copy of [_MeMyselfandI/START-HERE.md](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/_MeMyselfandI/START-HERE.md) in `Knowledge-Base`, version `de48464`. The original is the official version.

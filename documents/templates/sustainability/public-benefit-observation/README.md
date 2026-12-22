@@ -65,4 +65,4 @@ State the narrow supported finding, target status (**Proposed / met within obser
 
 ---
 
-Copy of [templates/public-benefit-observation.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/public-benefit-observation.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/public-benefit-observation.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/public-benefit-observation.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

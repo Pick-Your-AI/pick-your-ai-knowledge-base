@@ -77,4 +77,4 @@ Definitions below match `dictionary/terms.json` at `2927363c509d91bd800086ca124b
 
 ---
 
-Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-market/blob/main/GLOSSARY.md) in `pick-your-ai-market`, version `a3a6b9c`. The original is the official version.
+Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-market/blob/main/GLOSSARY.md) in `pick-your-ai-market`, version `82c4c07`. The original is the official version.

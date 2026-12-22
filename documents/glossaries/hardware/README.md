@@ -41,4 +41,4 @@ Examples can be inspected in [dedicated GPU evidence](https://github.com/Pick-Yo
 
 ---
 
-Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-hardware/blob/main/GLOSSARY.md) in `pick-your-ai-hardware`, version `3bce0f6`. The original is the official version.
+Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-hardware/blob/main/GLOSSARY.md) in `pick-your-ai-hardware`, version `fddd8c6`. The original is the official version.

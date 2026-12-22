@@ -32,4 +32,4 @@ Before using this narrative, link the current project scope, applicant authority
 
 ---
 
-Copy of [docs/grant-narrative-draft.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/grant-narrative-draft.md) in `pick-your-ai-sustainability`, version `041c08f`. The original is the official version.
+Copy of [docs/grant-narrative-draft.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/grant-narrative-draft.md) in `pick-your-ai-sustainability`, version `141415d`. The original is the official version.

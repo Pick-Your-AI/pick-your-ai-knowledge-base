@@ -57,7 +57,7 @@ To `grant` or `revoke` direct membership, enter the slug, choose a linked member
 3. Back in Discord, select **Continue**. Your request goes to the organization owners.
 4. If an owner approves, accept the [GitHub invitation](https://github.com/orgs/Pick-Your-AI/invitation) within seven days.
 
-Your Discord roles arrive by themselves after that. Already in the organization? The same command links your accounts. If you're declined, you can ask again after 24 hours.
+Your Discord roles appear after the next sync. Already in the organization? The same command links your accounts. If you chose the wrong account or an owner declined your request, see the [FAQ](#frequently-asked-questions).
 
 ## Joining a team
 
@@ -135,6 +135,40 @@ Members of eligible teams can ask for a mailbox with `/mail-request`. Usually th
 | `/mail-name` | Ask to change your display name |
 
 Leaving the organization turns the mailbox off.
+
+## Frequently asked questions
+
+### My sign-in link expired. What should I do?
+
+Run `/join-org` again. Use the newest link and code within 10 minutes, then select **Continue** in Discord.
+
+### I used the wrong GitHub account. How do I switch?
+
+If you haven't selected **Continue**, restart `/join-org`. If your request is awaiting review, ask an owner privately to decline it. When you retry, open the link in a private window and check both usernames before entering the code.
+
+### Can an owner let me retry early after a decline?
+
+Once the bot is updated, an owner can grant **one early retry** when declining your request or later. Otherwise, wait **24 hours after the decline**, even if you switch GitHub accounts. Run `/join-org` to sign in again and request a new decision.
+
+### What if an owner already approved the wrong GitHub account?
+
+Don't accept a pending invitation. Ask an owner privately to cancel it, or review your access if you've already accepted membership. Canceled invites can block a switch for up to seven days. Leaving won't unlink your accounts. After the update, owners can use **Reset GitHub link**. Wait for confirmation before retrying with a fresh `/join-org` sign-in. Team access and mailboxes don't transfer automatically.
+
+### An owner approved me. Why can't I see `#opt-in-channels`?
+
+[Accept the invitation](https://github.com/orgs/Pick-Your-AI/invitation) within seven days using the GitHub account you verified. The bot then syncs your roles.
+
+### I can chat in a team's channel. How do I get repository access?
+
+Following a channel lets you read and chat in Discord. In `#opt-in-channels`, choose **Ask to join a team**. Once you're approved, you get the team's GitHub permissions.
+
+### Can I ask to join more than one team?
+
+Yes. Reopen **Ask to join a team** and pick another team. Each team reviews its own request.
+
+### How do I unfollow one channel?
+
+In `#opt-in-channels`, open **Follow a channel** and select that channel again. Your other follows stay active.
 
 ## What stays private
 

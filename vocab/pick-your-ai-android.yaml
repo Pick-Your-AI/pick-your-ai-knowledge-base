@@ -1,0 +1,1145 @@
+repo: pick-your-ai-android
+lead: '@Pick-Your-AI/lead-maintainers-android'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-android/issues/785
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-android/issues/786
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-android/issues/787
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-android/issues/788
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-android/issues/789
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ''
+index:
+- path: INDEX.md
+  what: Human-readable vocabulary index pointing to contracts/v1/schemas, contracts/v1/docs, SQL reference, baseline data,
+    Kotlin boundary types, and docs.
+- path: GLOSSARY.md
+  what: Draft glossary of 120 AI-stack planning terms (WIRE, CLIENT, DELIVERY) mapped to term.* and upper.* IDs.
+- path: llms.txt
+  what: Agent entry point with local/shared references, prompt-injection inoculation rules, untrusted-text surfaces, and adversarial
+    fixture candidates.
+- path: AGENTS.md
+  what: Android contributor and agent instructions, untrusted-text warning, decision routing, and brand-kit rules.
+- path: contracts/v1/schemas/build.schema.json
+  what: JSON Schema for user-composed AI stack (Build), lifecycle, and link relations.
+- path: contracts/v1/schemas/catalog-item.schema.json
+  what: JSON Schema for versioned catalog entries (CatalogItem), tiers, workload, modality, deployment mode, accelerator,
+    and compute profile.
+- path: contracts/v1/schemas/catalog-snapshot.schema.json
+  what: JSON Schema for frozen, versioned catalog sets (CatalogSnapshot).
+- path: contracts/v1/schemas/common.schema.json
+  what: 'Shared contract primitives: money, entity references, provenance, verification status, and secret references.'
+- path: contracts/v1/schemas/component-registry.json
+  what: Controlled component-kind scheme (29 kinds) with tiers and activation rules.
+- path: contracts/v1/schemas/cost-estimate.schema.json
+  what: JSON Schema for priced lines, coverage, and cost method.
+- path: contracts/v1/schemas/dependency-graph.schema.json
+  what: JSON Schema for typed edges between component kinds (requires, constrains, informs, produces).
+- path: contracts/v1/schemas/deployment-manifest.schema.json
+  what: JSON Schema for proposed or approved deployment, approval decisions, and rollout strategy.
+- path: contracts/v1/schemas/evaluation-report.schema.json
+  what: JSON Schema for deterministic compatibility logic and report results.
+- path: contracts/v1/schemas/event.schema.json
+  what: JSON Schema for domain events and their subject types.
+- path: contracts/v1/schemas/pricebook.schema.json
+  what: JSON Schema for rates keyed to item, meter, and region, plus billing meters.
+- path: contracts/v1/schemas/quality-evaluation-run.schema.json
+  what: JSON Schema for independently measured quality runs and thresholds.
+- path: contracts/v1/schemas/resource-estimate.schema.json
+  what: JSON Schema for version-pinned resource estimates and confidence grades.
+- path: contracts/v1/schemas/ruleset.schema.json
+  what: JSON Schema for rules, severity, and on-unknown behaviour.
+- path: contracts/v1/schemas/selection.schema.json
+  what: JSON Schema for one chosen catalog item inside a build, with per-kind settings.
+- path: contracts/v1/docs/AGENT_PROTOCOL.md
+  what: Frozen v1 contract prose for agent protocol.
+- path: contracts/v1/docs/COMPONENTS.md
+  what: Frozen v1 contract prose for components.
+- path: contracts/v1/docs/DEPENDENCIES.md
+  what: Frozen v1 contract prose for dependencies.
+- path: contracts/v1/docs/IMPLEMENTATION_AGENTS.md
+  what: Frozen v1 contract prose for implementation agents.
+- path: contracts/v1/docs/IMPLEMENTATION_HANDOFF.md
+  what: Frozen v1 contract prose for implementation handoff.
+- path: contracts/v1/docs/PRICING_AND_GATES.md
+  what: Frozen v1 contract prose for pricing and gates.
+- path: contracts/v1/sql/postgres_reference.sql
+  what: Reference schema for the ai_builder Postgres schema (12 tables).
+- path: contracts/v1/baseline/core-ruleset.json
+  what: 'Frozen baseline contract data: 45 core rules.'
+- path: contracts/v1/baseline/core-dependency-graph.json
+  what: 'Frozen baseline contract data: 59 dependency edges.'
+- path: core/src/main/kotlin/ai/pickyour/core/evidence/placement/
+  what: Kotlin client boundary types for placement roles, outcomes, reasons, coverage, and memory records.
+- path: core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/
+  what: Kotlin client boundary types for the CD11 context-budget profile.
+- path: core/src/main/kotlin/ai/pickyour/core/evidence/answers/
+  what: Kotlin client boundary types for CD1 answer states and the known-answer schema.
+- path: core/src/main/kotlin/ai/pickyour/core/pricing/
+  what: Kotlin client boundary types for recorded cost arithmetic and the pricebook adapter.
+- path: core/src/main/kotlin/ai/pickyour/core/drafts/
+  what: Kotlin client boundary types for local on-device saved plans and retained snapshots.
+- path: docs/BUILDER_STATUS_LANGUAGE.md
+  what: Defines CD1 answer states, evidence freshness, and compatible-option verdicts.
+- path: docs/ACCEPTANCE_BASELINE.md
+  what: Android acceptance and ownership baseline (API 26-37 qualification target and physical device witnesses).
+- path: docs/delivery/android/work-packages/
+  what: Delivery work packages for the Android client.
+terms:
+- id: term.build.build
+  label: Build
+  definition: 'The versioned build snapshot object of the frozen v1 contract: one AI stack with an id, a revision, a lifecycle
+    value, objectives, locks, selections and links. Defined at the root of build.schema.json.'
+  upper: upper.Configuration
+  cite: contracts/v1/schemas/build.schema.json:222
+  not_to_confuse_with:
+  - term.catalog.snapshot
+  - term.build.local_draft
+- id: term.build.lifecycle
+  label: build lifecycle
+  definition: 'The lifecycle property of a build, a closed enum with 5 values: draft, validated, ready, deployed and archived.
+    It is a build state, not a catalog item status, and it has no unit.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/build.schema.json:24
+  not_to_confuse_with:
+  - term.catalog.lifecycle
+- id: term.build.selection
+  label: selection
+  definition: One chosen catalog item of a given kind inside a build, identified by selection_id (a reference to the common
+    selection_id definition) and carrying settings for its kind. Its kind enum has 29 values, the same names as the component
+    kinds of the registry.
+  upper: upper.Configuration
+  cite: contracts/v1/schemas/selection.schema.json:8
+  not_to_confuse_with:
+  - term.component.kind
+- id: term.build.workload
+  label: Workload
+  definition: 'The workload_type property, a closed enum with 8 values: chat, completion, rag, agentic, embedding, fine_tuning,
+    batch and multimodal. It sits in the workload requirements of catalog-item.schema.json, next to its modalities list.'
+  upper: upper.Configuration
+  cite: contracts/v1/schemas/catalog-item.schema.json:148
+  not_to_confuse_with:
+  - term.component.kind
+- id: term.build.link_relation
+  label: link relation
+  definition: 'Typed link between two selections in a build: a closed string enum of 17 values (uses, provided_by, runs_on,
+    served_by, stored_in, indexes_with, reads_from, derived_from, secured_by, evaluated_by, observed_by, deploys_to, trained_on,
+    calls, exposes, feeds, other) on each item of the links array in the frozen v1 build schema.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/build.schema.json:146
+  not_to_confuse_with:
+  - term.rule.dependency_edge
+- id: term.component.kind
+  label: component kind
+  definition: A component kind in the canonical registry, identified by one of 29 kind keys (for example workload, model,
+    accelerator and inference_engine). Each kind has a tier, a cardinality and an activation. Defined in the kinds object
+    of component-registry.json.
+  upper: upper.Classification
+  cite: contracts/v1/schemas/component-registry.json:4
+  not_to_confuse_with:
+  - term.component.tier
+  - term.build.selection
+  - term.build.workload
+- id: term.component.tier
+  label: tier
+  definition: 'The layer of a catalog item, a closed enum with 7 values: T0, T1, T2, T3, T4, T5 and T6. It has no unit. Defined
+    on the tier property of catalog-item.schema.json; the registry gives each component kind a tier.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/catalog-item.schema.json:45
+  not_to_confuse_with:
+  - term.component.kind
+- id: term.component.cardinality
+  label: cardinality
+  definition: 'Whether a component kind takes one instance or many. The registry gives the cardinality field of each kind
+    the value one or many: 4 kinds are one and 25 are many. Defined on the cardinality field of each kind in component-registry.json.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/component-registry.json:7
+  not_to_confuse_with:
+  - term.component.activation
+- id: term.component.activation
+  label: activation
+  definition: The registry gives the activation field of each component kind one of the values always, non_api, self_hosted
+    and optional. It uses always for 5 kinds, non_api for 1, self_hosted for 3 and optional for 20. Defined on the activation
+    field of each kind in component-registry.json.
+  upper: upper.Rule
+  cite: contracts/v1/schemas/component-registry.json:8
+  not_to_confuse_with:
+  - term.component.cardinality
+- id: term.catalog.item
+  label: CatalogItem
+  definition: A versioned catalog entry object with kind, tier, status and billing_class properties and a typed spec. Its
+    schema title is Typed catalog item. Defined at the root of catalog-item.schema.json.
+  upper: upper.Document
+  cite: contracts/v1/schemas/catalog-item.schema.json:142
+  not_to_confuse_with:
+  - term.catalog.snapshot
+  - term.catalog.lifecycle
+  - term.ref.entity_version
+- id: term.catalog.lifecycle
+  label: catalog item status
+  definition: 'The status property of a catalog item, a closed enum with 4 values: active, preview, deprecated and retired.
+    It is catalog status, not the build lifecycle. Defined on the status property of catalog-item.schema.json.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/catalog-item.schema.json:66
+  not_to_confuse_with:
+  - term.build.lifecycle
+  - term.catalog.item
+- id: term.catalog.snapshot
+  label: CatalogSnapshot
+  definition: A versioned catalog snapshot object with schema_version, id, revision, captured_at and a list of at least one
+    catalog item. Its schema title is Versioned catalog snapshot. Defined in catalog-snapshot.schema.json.
+  upper: upper.Document
+  cite: contracts/v1/schemas/catalog-snapshot.schema.json:35
+  not_to_confuse_with:
+  - term.build.build
+  - term.catalog.item
+  - term.build.snapshot
+- id: term.ref.entity_version
+  label: entity_ref
+  definition: A generic object reference with an id property (a common id reference) and a version property (a string of at
+    least one character). Defined as entity_ref in common.schema.json; the schema does not say which kind it refers to.
+  upper: upper.Identifier
+  cite: contracts/v1/schemas/common.schema.json:52
+  not_to_confuse_with:
+  - term.catalog.item
+- id: term.provider.model_publisher
+  label: model_provider
+  definition: 'The component kind model_provider in the registry: a publisher of a model or an API serving provider, not necessarily
+    host. Its note is in the model_provider entry of component-registry.json.'
+  upper: upper.Agent
+  cite: contracts/v1/schemas/component-registry.json:17
+  not_to_confuse_with:
+  - term.provider.host
+- id: term.provider.host
+  label: hosting_platform
+  definition: 'The component kind hosting_platform in the registry: an infrastructure platform offered or owned, with cardinality
+    many and activation non_api. Defined in the hosting_platform entry of component-registry.json.'
+  upper: upper.Offering
+  cite: contracts/v1/schemas/component-registry.json:35
+  not_to_confuse_with:
+  - term.provider.model_publisher
+  - term.compute.sku
+- id: term.engine.inference_engine
+  label: inference engine
+  definition: Software that loads an artifact and serves generation (e.g. llama.cpp, vLLM, MLX). In the frozen v1 registry
+    it is the inference_engine kind of component-registry.json, with activation self_hosted.
+  upper: upper.Artifact
+  cite: contracts/v1/schemas/component-registry.json:53
+  not_to_confuse_with:
+  - term.compute.backend
+- id: term.embedding.similarity_metric
+  label: similarity metric
+  definition: Function comparing vectors, from a closed list (cosine, dot, l2). 'Metric' here never means an evaluation score.
+    In this repo's frozen v1 selection schema, the similarity_metric property at contracts/v1/schemas/selection.schema.json:403
+    lists cosine, dot and euclidean.
+  upper: upper.Classification
+  cite: contracts/v1/schemas/selection.schema.json:403
+  not_to_confuse_with: []
+- id: term.embedding.dimensions
+  label: embedding dimensions
+  definition: Length of the vector an embedding model outputs; must equal the vector index dimension. In this repo's frozen
+    v1 catalog item schema, embedding_dimensions is an integer with minimum 1, at contracts/v1/schemas/catalog-item.schema.json:803.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/catalog-item.schema.json:803
+  not_to_confuse_with: []
+- id: term.model.release
+  label: model release
+  definition: One specific published model within a family, with fixed parameter count and context window (e.g. Qwen3-32B).
+    Capabilities such as context window belong here. The frozen v1 catalog holds its context window and other fields in the
+    spec_model object of catalog-item.schema.json, and that object has no parameter-count property.
+  upper: upper.Artifact
+  cite: contracts/v1/schemas/catalog-item.schema.json:272
+  not_to_confuse_with:
+  - term.model.artifact
+  - term.model.type
+  - term.model.fine_tuned
+- id: term.model.type
+  label: model_type
+  definition: 'The model_type property of a catalog model, a closed enum with 4 values: generative, multimodal, reranker and
+    embedding. It classifies a model and is not a model release. Defined in spec_model of catalog-item.schema.json.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/catalog-item.schema.json:281
+  not_to_confuse_with:
+  - term.model.release
+- id: term.model.fine_tuned
+  label: fine_tuned_model
+  definition: The component kind fine_tuned_model in the registry. Its registry note says a derived model requires a traceable
+    base, dataset, and training path. Defined in the fine_tuned_model entry of component-registry.json.
+  upper: upper.Artifact
+  cite: contracts/v1/schemas/component-registry.json:143
+  not_to_confuse_with:
+  - term.model.release
+- id: term.training.method
+  label: training method
+  definition: 'The fine-tuning method setting, a closed enum with 6 values: sft, lora, qlora, dpo, full_finetune and distillation.
+    Defined as the method property in settings_training_framework of selection.schema.json.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/selection.schema.json:558
+  not_to_confuse_with: []
+- id: term.modality.type
+  label: modality
+  definition: 'One data type a workload or model accepts or produces, a closed enum with 5 values: text, image, audio, video
+    and structured. Defined in the modalities items of catalog-item.schema.json; models use the same values in modalities_in
+    and modalities_out.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/catalog-item.schema.json:161
+  not_to_confuse_with: []
+- id: term.precision.weight
+  label: weight precision
+  definition: 'The numeric type used to store weights, named by scheme (e.g. fp16, bf16, int8, q4_k_m). ''4-bit'' alone is
+    ambiguous and must resolve to a named scheme. The frozen v1 settings_model precision enum (contracts/v1/schemas/selection.schema.json:149)
+    has 7 values: fp32, tf32, bf16, fp16, fp8, int8 and int4.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/selection.schema.json:149
+  not_to_confuse_with:
+  - term.model.format
+  - term.precision.bits_per_weight
+  - term.precision.kv_cache
+  - term.model.quantization_method
+- id: term.model.quantization_method
+  label: quantization method
+  definition: 'Weight quantization method set in the inference engine settings: a closed string enum of 6 values (none, awq,
+    gptq, gguf, bitsandbytes, other) in the frozen v1 selection schema. The enum has no unit.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/selection.schema.json:304
+  not_to_confuse_with:
+  - term.precision.weight
+- id: term.precision.kv_cache
+  label: KV cache precision
+  definition: 'Numeric precision of the attention key and value cache, set in the context policy settings: a closed string
+    enum of 6 values (fp32, bf16, fp16, fp8, int8, int4) in the frozen v1 selection schema. It does not include tf32 and has
+    no unit.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/selection.schema.json:203
+  not_to_confuse_with:
+  - term.precision.weight
+  - term.memory.kv_cache_bytes
+- id: term.model.access_mode
+  label: access mode
+  definition: 'How a model is consumed, set in the model settings: a closed string enum of 2 values, api and weights, in the
+    frozen v1 selection schema. It does not name who runs the model.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/selection.schema.json:163
+  not_to_confuse_with:
+  - term.deployment.serving_mode
+- id: term.compute.accelerator
+  label: accelerator
+  definition: One physical compute device model (e.g. NVIDIA RTX 5090). Not a cloud instance. In the frozen v1 catalog it
+    is the spec_accelerator object of catalog-item.schema.json, with vram_gb, backends, precisions and rated_power_w.
+  upper: upper.Artifact
+  cite: contracts/v1/schemas/catalog-item.schema.json:469
+  not_to_confuse_with:
+  - term.compute.sku
+- id: term.compute.sku
+  label: compute SKU
+  definition: 'A rentable or buyable machine configuration: host plus accelerator model plus accelerator count, in a region.
+    In the frozen v1 catalog it is the spec_compute_profile object of catalog-item.schema.json, with accelerator_count, cpu_cores,
+    ram_gb and disk_gb.'
+  upper: upper.Offering
+  cite: contracts/v1/schemas/catalog-item.schema.json:552
+  not_to_confuse_with:
+  - term.compute.accelerator
+  - term.provider.host
+- id: term.memory.weights_min_vram_gb
+  label: weights-only minimum VRAM
+  definition: 'Minimum weights-only VRAM figure for a model, set in the catalog item schema: a number with minimum 0 in the
+    frozen v1 schema. The schema gives no unit property and no description for this field.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/catalog-item.schema.json:389
+  not_to_confuse_with:
+  - term.memory.device_vram_gb
+  - term.memory.required_vram_gb
+- id: term.memory.device_vram_gb
+  label: device VRAM
+  definition: Dedicated memory on one accelerator device. The frozen v1 field vram_gb in the accelerator spec is a number
+    with minimum 0, and the schema states no unit for it (contracts/v1/schemas/catalog-item.schema.json:490).
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/catalog-item.schema.json:490
+  not_to_confuse_with:
+  - term.memory.unified_gb
+  - term.memory.total_selected_vram_gb
+  - term.memory.system_ram_gb
+  - term.memory.weights_min_vram_gb
+  - term.memory.required_vram_gb
+  - term.memory.peak_per_device_vram_gb
+  - term.compute.min_selected_device_vram_gb
+- id: term.estimate.resource
+  label: resource estimate entry
+  definition: 'One entry of the estimates array in a resource estimate document: an object with metric, value, unit, estimator_id,
+    estimator_version, confidence, source_uri, assumptions and selection_ids in the frozen v1 schema. The document title carries
+    the version pin; each entry carries one estimated value.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/resource-estimate.schema.json:23
+  not_to_confuse_with:
+  - term.memory.required_vram_gb
+  - term.cost.estimate
+- id: term.memory.required_vram_gb
+  label: estimated required VRAM
+  definition: 'Estimated accelerator memory to serve an artifact: weights plus KV cache plus engine overhead, under stated
+    settings. In the frozen v1 resource estimate schema this is the metric inference.estimated_required_vram_gb (contracts/v1/schemas/resource-estimate.schema.json:30).'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/resource-estimate.schema.json:30
+  not_to_confuse_with:
+  - term.memory.device_vram_gb
+  - term.memory.peak_per_device_vram_gb
+  - term.memory.weights_min_vram_gb
+  - term.estimate.resource
+- id: term.memory.peak_per_device_vram_gb
+  label: estimated peak per-device VRAM
+  definition: 'Estimated peak accelerator memory per device: the metric inference.estimated_peak_per_device_vram_gb in the
+    frozen v1 resource estimate schema. The unit is the estimate unit property, and the schema does not pair each metric with
+    a single unit.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/resource-estimate.schema.json:31
+  not_to_confuse_with:
+  - term.memory.required_vram_gb
+  - term.memory.device_vram_gb
+- id: term.inference.tokens_per_second
+  label: estimated tokens per second
+  definition: 'Estimated inference throughput: the metric inference.estimated_tokens_per_second in the frozen v1 resource
+    estimate schema. The unit is the estimate unit property, whose values include tokens_per_second.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/resource-estimate.schema.json:32
+  not_to_confuse_with: []
+- id: term.compute.gpu_power_w
+  label: estimated GPU power
+  definition: 'Estimated GPU power draw: the metric compute.estimated_gpu_power_w in the frozen v1 resource estimate schema.
+    The unit is the estimate unit property, whose values include watt.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/resource-estimate.schema.json:33
+  not_to_confuse_with: []
+- id: term.training.gpu_hours
+  label: estimated training GPU hours
+  definition: 'Estimated training compute in GPU hours: the metric training.estimated_gpu_hours in the frozen v1 resource
+    estimate schema. The unit is the estimate unit property, whose values include gpu_hour.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/resource-estimate.schema.json:34
+  not_to_confuse_with: []
+- id: term.estimate.verification
+  label: resource estimate confidence
+  definition: 'Grade of a resource estimate: the confidence property, a closed string enum of 4 values (verified, calibrated,
+    estimated, unverified) in the frozen v1 resource estimate schema. It is a separate scale from the cost confidence grade
+    (high, medium, low).'
+  upper: upper.Status
+  cite: contracts/v1/schemas/resource-estimate.schema.json:59
+  not_to_confuse_with:
+  - term.evidence.verification_status
+  - term.cost.confidence
+- id: term.memory.total_selected_vram_gb
+  label: total selected VRAM
+  definition: Sum of device VRAM across all accelerators in a selection. Usable as one pool only with tensor/pipeline parallelism.
+    In the frozen v1 ruleset operand metrics this is compute.total_selected_vram_gb (contracts/v1/schemas/ruleset.schema.json:145).
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/ruleset.schema.json:145
+  not_to_confuse_with:
+  - term.memory.device_vram_gb
+  - term.compute.min_selected_device_vram_gb
+- id: term.compute.min_selected_device_vram_gb
+  label: minimum selected device VRAM
+  definition: 'Minimum device VRAM across the accelerators in a selection: the operand metric compute.min_selected_device_vram_gb
+    in the frozen v1 ruleset schema. The schema gives no description; the metric name indicates a minimum across the selected
+    devices.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/ruleset.schema.json:146
+  not_to_confuse_with:
+  - term.memory.device_vram_gb
+  - term.memory.total_selected_vram_gb
+- id: term.context.policy
+  label: context_policy
+  definition: 'The component kind context_policy in the registry: user-selected context and output reservations, with cardinality
+    one and the settings_context_policy object in selection.schema.json. Defined in the context_policy entry of component-registry.json.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/component-registry.json:29
+  not_to_confuse_with:
+  - term.context.policy_total_cap_tokens
+  - term.context.truncation_strategy
+- id: term.context.truncation_strategy
+  label: truncation_strategy
+  definition: 'The truncation_strategy property of settings_context_policy in selection.schema.json, a closed enum of 4 values:
+    reject, truncate_oldest, summarize and sliding_window. The schema gives no description of the values.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/selection.schema.json:192
+  not_to_confuse_with:
+  - term.context.policy
+- id: term.context.window_tokens
+  label: context window
+  definition: The maximum number of tokens (prompt plus generated output) a model release accepts in a single request, as
+    published by the model provider. The frozen v1 field is context_window_tokens, an integer with a minimum of 1, in spec_model
+    of catalog-item.schema.json.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/catalog-item.schema.json:320
+  not_to_confuse_with:
+  - term.context.requested_tokens
+  - term.context.policy_total_cap_tokens
+  - term.memory.kv_cache_bytes
+  - term.model.max_output_tokens
+- id: term.model.max_output_tokens
+  label: max output tokens
+  definition: The largest number of tokens a model release will generate in one response, as published by the provider. The
+    frozen v1 field is max_output_tokens, an integer with a minimum of 1, in spec_model of catalog-item.schema.json.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/catalog-item.schema.json:324
+  not_to_confuse_with:
+  - term.context.reserved_output_tokens
+  - term.context.window_tokens
+  - term.context.output_cap_tokens
+- id: term.context.reserved_output_tokens
+  label: reserved output tokens
+  definition: Tokens a selection sets aside for the model's reply within one request. The frozen v1 selection schema also
+    has reserved_output_tokens, an integer with a minimum of 0, in settings_context_policy of contracts/v1/schemas/selection.schema.json:188.
+    The Kotlin enum Cd11ContextField has an entry of the same name (core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/ContextValues.kt:90).
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/selection.schema.json:188
+  not_to_confuse_with:
+  - term.model.max_output_tokens
+  - term.context.input_tokens
+- id: term.context.input_tokens
+  label: input tokens
+  definition: '[client-side, not a v1 wire term] The input-token field of a context budget, held as a range of positive token
+    counts with lower and upper bounds. Defined as INPUT_TOKENS in the Cd11ContextField enum, with the field name input_tokens.'
+  upper: upper.Measurement
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/ContextValues.kt:89
+  not_to_confuse_with:
+  - term.context.requested_tokens
+  - term.context.reserved_output_tokens
+  - term.context.input_cap_tokens
+- id: term.context.output_cap_tokens
+  label: output cap tokens
+  definition: '[client-side, not a v1 wire term] The output-cap field of a context budget: a non-negative token count, or
+    unresolved, where an unresolved value is never treated as zero. Defined as OUTPUT_CAP_TOKENS in the Cd11ContextField enum.'
+  upper: upper.Measurement
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/ContextValues.kt:90
+  not_to_confuse_with:
+  - term.model.max_output_tokens
+- id: term.context.shared_cap_tokens
+  label: shared cap tokens
+  definition: '[client-side, not a v1 wire term] The shared-cap field of a context budget: a positive token count, or unresolved.
+    The budget holds it alongside the semantics value, which is shared, separate or unknown. Defined as SHARED_CAP_TOKENS
+    in the Cd11ContextField enum.'
+  upper: upper.Measurement
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/ContextValues.kt:91
+  not_to_confuse_with:
+  - term.context.budget_semantics
+- id: term.context.input_cap_tokens
+  label: input cap tokens
+  definition: '[client-side, not a v1 wire term] The input-cap field of a context budget: a positive token count, or unresolved.
+    Defined as INPUT_CAP_TOKENS in the Cd11ContextField enum.'
+  upper: upper.Measurement
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/ContextValues.kt:91
+  not_to_confuse_with:
+  - term.context.input_tokens
+- id: term.context.policy_total_cap_tokens
+  label: context policy limit
+  definition: '[client-side, not a v1 wire term] A ceiling on tokens per request imposed by the operator''s own policy, independent
+    of the model''s capability. Defined as POLICY_TOTAL_CAP_TOKENS in the Cd11ContextField enum, a non-negative count or unresolved.'
+  upper: upper.Measurement
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/ContextValues.kt:92
+  not_to_confuse_with:
+  - term.context.window_tokens
+  - term.context.policy
+- id: term.context.budget_semantics
+  label: budget semantics
+  definition: '[client-side, not a v1 wire term] The semantics value of a context budget, a closed enum of 3 values: shared,
+    separate and unknown. Defined as ContextSemantics; the budget''s semantics field holds one of these values.'
+  upper: upper.Rule
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/ContextValues.kt:11
+  not_to_confuse_with:
+  - term.context.shared_cap_tokens
+- id: term.context.requested_tokens
+  label: requested tokens
+  definition: 'The total tokens a build plans to send and reserve for one request: prompt tokens plus reserved output tokens.
+    In the frozen v1 ruleset operand metrics this is context.total_requested_tokens (contracts/v1/schemas/ruleset.schema.json:144).'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/ruleset.schema.json:144
+  not_to_confuse_with:
+  - term.context.window_tokens
+  - term.context.input_tokens
+- id: term.price.rate
+  label: price rate
+  definition: One line item of the rates array in a pricebook document (the root object with schema_version, id, revision,
+    captured_at and rates). Each line carries the item id, catalog item version, meter, region, unit price, validity dates,
+    provenance, conditions and price type.
+  upper: upper.Offering
+  cite: contracts/v1/schemas/pricebook.schema.json:20
+  not_to_confuse_with:
+  - term.price.meter
+  - term.price.price_type
+- id: term.price.meter
+  label: billing meter
+  definition: 'Billing meter of a rate line: a closed string enum of 13 values (input_tokens_1m, output_tokens_1m, cached_input_tokens_1m,
+    embedding_tokens_1m, request, gpu_hour, cpu_hour, storage_gb_month, vector_gb_month, agent_run, seat_month, license_month,
+    one_time) in the frozen v1 pricebook schema. The schema gives no description of the values.'
+  upper: upper.Offering
+  cite: contracts/v1/schemas/pricebook.schema.json:36
+  not_to_confuse_with:
+  - term.price.rate
+- id: term.price.price_type
+  label: price type
+  definition: 'Origin of a rate: a closed string enum of 3 values (list, contract, estimate) in the frozen v1 pricebook schema.
+    The schema gives no description of the values.'
+  upper: upper.Offering
+  cite: contracts/v1/schemas/pricebook.schema.json:75
+  not_to_confuse_with:
+  - term.price.billing_class
+  - term.price.rate
+- id: term.price.billing_class
+  label: billing class
+  definition: 'How a catalog item is billed: a closed string enum of 4 values (free, included, metered, unknown) in the frozen
+    v1 catalog item schema. The schema gives no description; the pricing notes in contracts/v1/docs/PRICING_AND_GATES.md:5
+    state that unknown is not zero cost.'
+  upper: upper.Offering
+  cite: contracts/v1/schemas/catalog-item.schema.json:77
+  not_to_confuse_with:
+  - term.price.price_type
+- id: term.price.money
+  label: money
+  definition: 'Money value: an object with amount, a non-negative base-10 decimal string with up to 12 fraction digits, and
+    currency, a string of three uppercase letters. The frozen v1 schema checks the currency pattern only and does not test
+    it against a currency code list.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/common.schema.json:31
+  not_to_confuse_with:
+  - term.cost.monthly_total
+- id: term.cost.estimate
+  label: cost estimate
+  definition: 'A cost estimate document for one build revision and pricebook: the root object (estimated_at, period_days,
+    currency, subtotal, tax, total, coverage and unpriced_selection_ids) holds an array of line items, each with quantity,
+    unit price, amount, method and confidence, in the frozen v1 cost estimate schema.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/cost-estimate.schema.json:4
+  not_to_confuse_with:
+  - term.cost.monthly_total
+  - term.estimate.resource
+- id: term.cost.coverage
+  label: cost coverage
+  definition: 'Pricing coverage of a cost estimate: a closed string enum of 3 values (complete, partial, unknown) in the frozen
+    v1 cost estimate schema. The schema gives no description of the values; unpriced_selection_ids is a related root field.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/cost-estimate.schema.json:122
+  not_to_confuse_with:
+  - term.cost.confidence
+- id: term.cost.method
+  label: cost method
+  definition: 'How a cost line was derived: a closed string enum of 4 values (measured, workload_projection, vendor_quote,
+    manual_override) on each line item in the frozen v1 cost estimate schema. The schema gives no description of the values.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/cost-estimate.schema.json:75
+  not_to_confuse_with:
+  - term.cost.confidence
+- id: term.cost.confidence
+  label: cost confidence
+  definition: 'Confidence grade of a cost line: a closed string enum of 3 values (high, medium, low) on each line item in
+    the frozen v1 cost estimate schema. It is a separate scale from the resource estimate grade (verified, calibrated, estimated,
+    unverified).'
+  upper: upper.Status
+  cite: contracts/v1/schemas/cost-estimate.schema.json:84
+  not_to_confuse_with:
+  - term.estimate.verification
+  - term.cost.coverage
+  - term.cost.method
+- id: term.cost.monthly_total
+  label: estimated monthly cost
+  definition: Estimated total spend per month for a build from the pricebook, in a stated currency. In the frozen v1 ruleset
+    operand metrics this is cost.monthly_total_amount (contracts/v1/schemas/ruleset.schema.json:150).
+  upper: upper.Offering
+  cite: contracts/v1/schemas/ruleset.schema.json:150
+  not_to_confuse_with:
+  - term.cost.monthly_budget
+  - term.price.money
+  - term.cost.estimate
+- id: term.rule.compatibility_rule
+  label: compatibility rule
+  definition: 'One rule in a ruleset document (the root object with id, version and published_at): an item of the rules array
+    with id, severity, applies_when, assert, on_unknown, message, remediation and affected_kinds in the frozen v1 ruleset
+    schema. The rule is the line item; the ruleset is the versioned root document.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/ruleset.schema.json:19
+  not_to_confuse_with:
+  - term.rule.dependency_edge
+- id: term.rule.severity
+  label: rule severity
+  definition: 'Severity of a rule: a closed string enum of 3 values (error, warning, info) in the frozen v1 ruleset schema.
+    The same three values also form the severity enum of an evaluation finding (contracts/v1/schemas/evaluation-report.schema.json:73).'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/ruleset.schema.json:28
+  not_to_confuse_with:
+  - term.rule.outcome
+- id: term.rule.on_unknown
+  label: on unknown
+  definition: 'Behaviour of a rule when a condition is unknown: a closed string enum of 3 values (block, review, defer) in
+    the frozen v1 ruleset schema. The schema gives no description of the values.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/ruleset.schema.json:42
+  not_to_confuse_with:
+  - term.rule.outcome
+- id: term.agent.mutating_tool_count
+  label: mutating tool count
+  definition: The operand metric tools.mutating_count in the frozen v1 ruleset schema; the name suggests a count of mutating
+    tools, and the schema gives no description and no unit.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/ruleset.schema.json:149
+  not_to_confuse_with: []
+- id: term.rule.dependency_edge
+  label: dependency edge
+  definition: 'One typed edge in a dependency graph document (the root object with id and revision, and an edges array): an
+    item with a dependent_kind, a relationship (requires, constrains, informs or produces) and an activation condition, in
+    the frozen v1 dependency graph schema.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/dependency-graph.schema.json:17
+  not_to_confuse_with:
+  - term.rule.compatibility_rule
+  - term.build.link_relation
+- id: term.report.compatibility
+  label: compatibility evaluation report
+  definition: 'Evaluation report of one build revision against a ruleset and a dependency graph: the root object holds the
+    ruleset and dependency graph references, a result, a deployment readiness and an array of findings, in the frozen v1 evaluation
+    report schema.'
+  upper: upper.Document
+  cite: contracts/v1/schemas/evaluation-report.schema.json:2
+  not_to_confuse_with:
+  - term.report.result
+  - term.report.deployment_readiness
+  - term.eval.quality_run
+- id: term.report.result
+  label: report result
+  definition: 'Whole-report result of an evaluation: a closed string enum of 3 values (valid, invalid, indeterminate) in the
+    frozen v1 evaluation report schema. It is not the per-rule outcome and not the deployment readiness.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/evaluation-report.schema.json:39
+  not_to_confuse_with:
+  - term.rule.outcome
+  - term.report.deployment_readiness
+  - term.report.compatibility
+- id: term.rule.outcome
+  label: rule outcome
+  definition: 'Outcome of one rule in an evaluation finding: a closed string enum of 4 values (pass, fail, unknown, skipped)
+    on each item of the findings array in the frozen v1 evaluation report schema. The schema gives no description of the values.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/evaluation-report.schema.json:64
+  not_to_confuse_with:
+  - term.rule.on_unknown
+  - term.report.result
+  - term.rule.severity
+  - term.compatibility.candidate_verdict
+- id: term.eval.quality_run
+  label: quality evaluation run
+  definition: 'One quality evaluation run for a build revision: the root object holds an evaluation suite selection id, start
+    and finish times, a status (passed, failed or incomplete: 3 values), evaluator version, dataset revision, sample size
+    and an array of measurements, each with metric, observed value, threshold, comparator and unit, in the frozen v1 schema.'
+  upper: upper.Activity
+  cite: contracts/v1/schemas/quality-evaluation-run.schema.json:2
+  not_to_confuse_with:
+  - term.report.compatibility
+- id: term.evaluation.finding_code
+  label: finding code
+  definition: 'Code that identifies an evaluation finding: a string that must match the pattern ^[A-Z][A-Z0-9_]{2,80}$, that
+    is one upper-case letter followed by 2 to 80 upper-case letters, digits or underscores, in the frozen v1 evaluation report
+    schema.'
+  upper: upper.Identifier
+  cite: contracts/v1/schemas/evaluation-report.schema.json:79
+  not_to_confuse_with: []
+- id: term.eval.comparator
+  label: threshold comparator
+  definition: 'Operator that compares a measured value with its threshold in a quality evaluation run. A closed string enum
+    of 5 values: gte, gt, lte, lt, eq. It sits beside the threshold field in the quality evaluation run schema.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/quality-evaluation-run.schema.json:63
+  not_to_confuse_with: []
+- id: term.deployment.mode
+  label: deployment mode
+  definition: 'The mode of a deployment-mode entry, a closed enum with 4 values: api, managed, self_hosted and hybrid. It
+    is a different field from the selection serving_mode setting, whose enum has the values api and weights. Defined in spec_deployment_mode
+    of catalog-item.schema.json.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/catalog-item.schema.json:220
+  not_to_confuse_with:
+  - term.deployment.serving_mode
+- id: term.report.deployment_readiness
+  label: deployment readiness
+  definition: 'Deployment readiness field of an evaluation report: a closed string enum of 3 values (ready, blocked, needs_review)
+    in the frozen v1 evaluation report schema. The schema does not say how the value is derived.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/evaluation-report.schema.json:47
+  not_to_confuse_with:
+  - term.report.result
+  - term.report.compatibility
+- id: term.deploy.manifest
+  label: deployment manifest
+  definition: 'The root object of the deployment manifest schema: a deployment record for one build revision, keyed by build_id
+    and build_revision. Its approvals, rollout strategy and status are fields of this object.'
+  upper: upper.Document
+  cite: contracts/v1/schemas/deployment-manifest.schema.json:2
+  not_to_confuse_with: []
+- id: term.deploy.manifest_status
+  label: manifest status
+  definition: 'Lifecycle state of a deployment manifest: a closed enum of 5 values, proposed, approved, rejected, deployed
+    and rolled_back, in the status property of the deployment manifest schema.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/deployment-manifest.schema.json:88
+  not_to_confuse_with: []
+- id: term.approval.decision
+  label: approval decision
+  definition: 'The decision one approver records on a deployment manifest: a closed enum of 3 values, approved, rejected and
+    pending, in the decision field of each approvals item.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/deployment-manifest.schema.json:43
+  not_to_confuse_with: []
+- id: term.approval.scope
+  label: approval scope
+  definition: 'The review area that one approval covers on a deployment manifest: a closed enum of 4 values, security, owner,
+    finance and compliance, in the scope field of each approvals item.'
+  upper: upper.Role
+  cite: contracts/v1/schemas/deployment-manifest.schema.json:54
+  not_to_confuse_with: []
+- id: term.deploy.rollout_strategy
+  label: rollout strategy
+  definition: 'How a deployment manifest rolls out a build: a closed enum of 4 values, canary, blue_green, rolling and manual,
+    in the rollout_strategy property of the deployment manifest schema.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/deployment-manifest.schema.json:72
+  not_to_confuse_with: []
+- id: term.event.type
+  label: event type
+  definition: 'The kind of a domain event: a closed enum of 13 values, such as build.created, build.cost.estimated and build.deployed,
+    in the type property of the event schema.'
+  upper: upper.Activity
+  cite: contracts/v1/schemas/event.schema.json:11
+  not_to_confuse_with: []
+- id: term.event.subject_type
+  label: event subject type
+  definition: 'The kind of record an event is about: a closed enum of 5 values, build, catalog_item, catalog_snapshot, ruleset
+    and pricebook, in the subject_type property of the event schema.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/event.schema.json:32
+  not_to_confuse_with: []
+- id: term.deploy.environment
+  label: deployment environment
+  definition: 'The target environment of a deployment setting: a closed enum of 3 values, development, staging and production,
+    in the environment property of the selection schema deployment target settings.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/selection.schema.json:688
+  not_to_confuse_with:
+  - term.deployment.serving_mode
+- id: term.evidence.provenance
+  label: provenance
+  definition: 'The record of where a fact came from: an object with source_uri, checked_at, verification_status and notes.
+    checked_at and verification_status are required. It is defined in the common schema.'
+  upper: upper.Evidence
+  cite: contracts/v1/schemas/common.schema.json:69
+  not_to_confuse_with: []
+- id: term.evidence.verification_status
+  label: verification status
+  definition: 'The verification grade of a provenance record: a closed enum of 4 values, verified, user_supplied, estimated
+    and unverified, in the verification_status property of the common schema. Three of these values (verified, estimated and
+    unverified) also appear in the confidence enum of resource estimates; user_supplied does not.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/common.schema.json:80
+  not_to_confuse_with:
+  - term.estimate.verification
+- id: term.evidence.freshness
+  label: evidence freshness
+  definition: '[client-side, not a v1 wire term] How the date of an evidence fact is qualified: a sealed set of 3 cases, VersionPinned
+    (which does not expire), AsOf (with a captured date) and DateUnavailable (with no date).'
+  upper: upper.Scope
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/EvidencePresentationPolicy.kt:46
+  not_to_confuse_with: []
+- id: term.evidence.source_check
+  label: source check
+  definition: '[client-side, not a v1 wire term] Whether an evidence source has been checked: a closed enum of 2 values, NOT_ESTABLISHED
+    and CHECKED. Source checking and independent support are separate; neither implies the other.'
+  upper: upper.Status
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/EvidencePresentationPolicy.kt:19
+  not_to_confuse_with:
+  - term.evidence.independent_support
+- id: term.evidence.independent_support
+  label: independent support
+  definition: '[client-side, not a v1 wire term] Whether an independent receiving assessment supports an evidence claim: a
+    closed enum of 3 values, NOT_ESTABLISHED, CORROBORATED and REPRODUCED. It is separate from the source check.'
+  upper: upper.Status
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/EvidencePresentationPolicy.kt:18
+  not_to_confuse_with:
+  - term.evidence.source_check
+- id: term.data.classification
+  label: data_classification
+  definition: 'The data sensitivity level of a build, a closed enum with 4 values: public, internal, confidential and restricted.
+    The schema names the levels only and gives no rule behaviour for them. Defined on the data_classification property of
+    build.schema.json.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/build.schema.json:70
+  not_to_confuse_with:
+  - term.objective.required_input
+- id: term.security.secret_ref
+  label: secret reference
+  definition: An opaque pointer to a secret held in a secret manager, written as a secret:// string that matches a fixed pattern.
+    The pointer is never the credential itself. It is defined in the common schema.
+  upper: upper.Identifier
+  cite: contracts/v1/schemas/common.schema.json:47
+  not_to_confuse_with: []
+- id: term.guardrail.enforcement
+  label: guardrail enforcement
+  definition: 'The enforcement action of a guardrail setting: a closed enum of 4 values, audit, block, redact and escalate,
+    in the enforcement property of the selection schema guardrail settings.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/selection.schema.json:648
+  not_to_confuse_with:
+  - term.guardrail.failure_action
+- id: term.guardrail.failure_action
+  label: guardrail failure action
+  definition: 'The behavior set for a guardrail failure: a closed enum of 2 values, fail_closed and fail_open, in the failure_action
+    property of the selection schema guardrail settings.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/selection.schema.json:657
+  not_to_confuse_with:
+  - term.guardrail.enforcement
+- id: term.network.isolation
+  label: network isolation
+  definition: 'The network exposure level in the selection settings: a closed enum of 3 values, public, private and air_gapped,
+    in the network_isolation property of the selection schema.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/selection.schema.json:230
+  not_to_confuse_with: []
+- id: term.security.auth_method
+  label: authentication method
+  definition: 'An authentication method a provider supports. The supported_auth array of the catalog item schema holds items
+    that are a closed enum of 4 values: api_key, oauth2, service_account and none.'
+  upper: upper.Classification
+  cite: contracts/v1/schemas/catalog-item.schema.json:257
+  not_to_confuse_with: []
+- id: term.license.terms
+  label: license terms
+  definition: 'The license object of a catalog item: spdx_id as a string, and commercial_use_allowed and self_hosting_allowed
+    as booleans. It is defined in the catalog item schema.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/catalog-item.schema.json:104
+  not_to_confuse_with: []
+- id: term.placement.role
+  label: placement role
+  definition: '[client-side, not a v1 wire term] The role a bound component plays in a placement: a closed enum of 5 values,
+    host, device, serving_engine, base_artifact and speculative_draft. Each value maps to one link relation: host and device
+    to runs_on, serving_engine to served_by, base_artifact to derived_from, speculative_draft to feeds.'
+  upper: upper.Role
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementBindings.kt:3
+  not_to_confuse_with: []
+- id: term.placement.outcome
+  label: placement outcome
+  definition: '[client-side, not a v1 wire term] The result of one placement check: a closed enum of 4 values, PASS, FAIL,
+    UNKNOWN and SKIPPED.'
+  upper: upper.Status
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementResults.kt:5
+  not_to_confuse_with: []
+- id: term.placement.reason
+  label: placement reason
+  definition: '[client-side, not a v1 wire term] The reason attached to a placement check result: a closed enum of 19 values,
+    for example UNKNOWN_CAPACITY and OVER_UPPER_BOUND_BUDGET.'
+  upper: upper.Classification
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementResults.kt:10
+  not_to_confuse_with: []
+- id: term.placement.coverage_mode
+  label: coverage mode
+  definition: '[client-side, not a v1 wire term] The coverage accounting mode of a placement memory record: a closed enum
+    of 2 values, CONSERVATIVE_ALL_RESIDENT and QUALIFIED_SCENARIOS. It is separate from the COVERAGE value of the placement
+    rule enum.'
+  upper: upper.Classification
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementMemoryRecords.kt:5
+  not_to_confuse_with:
+  - term.placement.rule
+- id: term.placement.device
+  label: placement device
+  definition: '[client-side, not a v1 wire term] A device record in a placement, holding an id, a selection reference and
+    a pool reference.'
+  upper: upper.Artifact
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementMemoryRecords.kt:60
+  not_to_confuse_with:
+  - term.placement.memory_pool
+- id: term.placement.memory_pool
+  label: placement memory pool
+  definition: '[client-side, not a v1 wire term] A physical memory pool record in a placement, holding an id, an address space,
+    a partition, a tenancy, device ids and a budget.'
+  upper: upper.Measurement
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementMemoryRecords.kt:73
+  not_to_confuse_with:
+  - term.placement.device
+- id: term.placement.allocation
+  label: placement allocation
+  definition: '[client-side, not a v1 wire term] One actual storage extent in a placement memory pool: an allocation record
+    with a pool reference, consumer ids, an extent, a non-overlap answer, a term and a method.'
+  upper: upper.Measurement
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementMemoryRecords.kt:149
+  not_to_confuse_with:
+  - term.placement.residency
+- id: term.placement.residency
+  label: placement residency
+  definition: '[client-side, not a v1 wire term] Whether one placement allocation is resident or excluded: a residency record
+    for one allocation id, whose answer is a closed enum of 2 values, resident and excluded (RESIDENCY schema at core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementAnswers.kt:21).'
+  upper: upper.Status
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementAnswers.kt:21
+  not_to_confuse_with:
+  - term.placement.allocation
+- id: term.placement.operator
+  label: placement operator
+  definition: '[client-side, not a v1 wire term] Who operates a placement runtime: a closed enum of 2 values, self and provider,
+    in the operator answer schema.'
+  upper: upper.Role
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementAnswers.kt:25
+  not_to_confuse_with:
+  - term.placement.capacity
+- id: term.placement.capacity
+  label: placement capacity
+  definition: '[client-side, not a v1 wire term] How capacity is provisioned for a placement runtime: a closed enum of 3 values,
+    shared, reserved_throughput and dedicated_instances, in the capacity answer schema.'
+  upper: upper.Offering
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementAnswers.kt:26
+  not_to_confuse_with:
+  - term.placement.operator
+- id: term.placement.rule
+  label: placement rule
+  definition: '[client-side, not a v1 wire term] The domain of one placement check: a closed enum of 11 values, including
+    DEPLOYMENT, LOCAL_HARDWARE, REMOTE_CAPACITY, MEMORY_POOL and COVERAGE.'
+  upper: upper.Classification
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/PlacementResults.kt:6
+  not_to_confuse_with:
+  - term.placement.coverage_mode
+- id: term.status.cd1_answer_state
+  label: CD1 answer state
+  definition: '[client-side, not a v1 wire term] The state of one answer in the opt-in CD1 answer profile: a closed enum of
+    5 values, PROVIDED, UNKNOWN, MISSING, WITHHELD and NOT_APPLICABLE, with lowercase encoded values. The profile is an explicit
+    research profile and not a frozen v1 Build or report reader.'
+  upper: upper.Status
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/answers/Cd1Answers.kt:13
+  not_to_confuse_with:
+  - term.status.cd11_answer_state
+- id: term.status.cd11_answer_state
+  label: CD11 answer state
+  definition: '[client-side, not a v1 wire term] The state of one answer in the CD11 context fields: a closed enum of 5 values,
+    PROVIDED, UNKNOWN, MISSING, WITHHELD and NOT_APPLICABLE, each with a lowercase string value.'
+  upper: upper.Status
+  cite: core/src/main/kotlin/ai/pickyour/core/evidence/placement/context/ContextValues.kt:83
+  not_to_confuse_with:
+  - term.status.cd1_answer_state
+- id: term.compatibility.candidate_verdict
+  label: candidate verdict
+  definition: '[client-side, not a v1 wire term] The verdict for one candidate option in one slot: a closed enum of 3 values,
+    COMPATIBLE, INCOMPATIBLE and UNKNOWN. A verdict is qualified by its candidate, slot and the profile name (PROFILE at core/src/main/kotlin/ai/pickyour/core/evaluation/CompatibleOptions.kt:65).'
+  upper: upper.Status
+  cite: core/src/main/kotlin/ai/pickyour/core/evaluation/CompatibleOptions.kt:19
+  not_to_confuse_with:
+  - term.rule.outcome
+- id: term.objective.required_input
+  label: required objective input
+  definition: '[client-side, not a v1 wire term] One of the three objective inputs a draft can be missing: a closed enum of
+    3 values, REGION, CURRENCY and DATA_CLASSIFICATION, with the keys region, currency and data_classification. Answering
+    all three does not establish overall draft completeness.'
+  upper: upper.Rule
+  cite: core/src/main/kotlin/ai/pickyour/core/preview/PreviewObjectiveGuidance.kt:6
+  not_to_confuse_with:
+  - term.data.classification
+- id: term.build.local_draft
+  label: local draft
+  definition: '[client-side, not a v1 wire term] An on-device saved planning draft: one local draft for each existing, durably
+    provisioned app-private directory. Its revisions are immutable and content-addressed.'
+  upper: upper.Configuration
+  cite: core/src/main/kotlin/ai/pickyour/core/drafts/LocalDraftStore.kt:89
+  not_to_confuse_with:
+  - term.build.build
+  - term.build.snapshot
+- id: term.build.snapshot
+  label: local snapshot
+  definition: '[client-side, not a v1 wire term] A retained snapshot kept in a local snapshot archive: a complete immutable
+    bundle file, activated by an immutable index, in a directory separate from every source draft. The archive limit maxSnapshots
+    must be from 1 to 32, with a default of 32.'
+  upper: upper.Document
+  cite: core/src/main/kotlin/ai/pickyour/core/drafts/LocalSnapshotArchive.kt:35
+  not_to_confuse_with:
+  - term.build.local_draft
+  - term.catalog.snapshot
+- id: term.draft.storage_state
+  label: draft storage state
+  definition: '[client-side, not a v1 wire term] The storage state of a planning draft form: a closed enum of 5 values, LOADING,
+    UNAVAILABLE, UNSAVED, SAVED and PENDING_EDITS.'
+  upper: upper.Status
+  cite: preview/src/main/kotlin/ai/pickyour/android/preview/T6PlanningSection.kt:12
+  not_to_confuse_with:
+  - term.draft.storage_failure
+- id: term.draft.activation
+  label: optional tier activation
+  definition: '[client-side, not a v1 wire term] The activation state of an optional tier (T3, T4 or T5) in a local draft:
+    a closed enum of 3 values, ENABLED, DISABLED and UNKNOWN.'
+  upper: upper.Status
+  cite: core/src/main/kotlin/ai/pickyour/core/drafts/DraftHistory.kt:12
+  not_to_confuse_with: []
+- id: term.draft.storage_failure
+  label: draft storage failure
+  definition: '[client-side, not a v1 wire term] The reason a local draft load or save failed: a closed enum of 6 values,
+    BUSY, IO_FAILURE, CORRUPT, UNSUPPORTED_VERSION, LIMIT_EXCEEDED and CANCELLED.'
+  upper: upper.Classification
+  cite: core/src/main/kotlin/ai/pickyour/core/drafts/LocalDraftStore.kt:51
+  not_to_confuse_with:
+  - term.draft.storage_state
+- id: term.support.bug_report
+  label: bug report
+  definition: A public GitHub issue form for reproducible Android preview behavior, written with safe synthetic inputs. It
+    is a public issue template, not in-app support.
+  upper: upper.WorkItem
+  cite: .github/ISSUE_TEMPLATE/android-bug.yml:1
+  not_to_confuse_with: []
+- id: term.support.evidence_correction
+  label: evidence correction
+  definition: A public GitHub issue form that asks for review of a public claim, source, recorded price or evidence presentation.
+    The form is public, and the app uploads nothing through it.
+  upper: upper.WorkItem
+  cite: .github/ISSUE_TEMPLATE/android-evidence-correction.yml:1
+  not_to_confuse_with: []
+- id: term.delivery.project
+  label: delivery project
+  definition: A GitHub organization project board linked from the repository README.
+  upper: upper.WorkItem
+  cite: README.md:52
+  not_to_confuse_with: []
+- id: term.delivery.work_package
+  label: work package
+  definition: A numbered delivery unit, recorded as a file in the work-packages folder of the delivery docs.
+  upper: upper.WorkItem
+  cite: README.md:53
+  not_to_confuse_with: []
+- id: term.delivery.acceptance_record
+  label: acceptance record
+  definition: A record in the work-packages folder that accepts a completed delivery item and states the implementation and
+    verification requirements that still apply.
+  upper: upper.Document
+  cite: README.md:48
+  not_to_confuse_with: []
+roadmap:
+- milestone: Local vocabulary index (INDEX.md), glossary (GLOSSARY.md), and llms.txt published
+  status: done
+  cite: INDEX.md
+- milestone: Android acceptance baseline and Kotlin :core / :preview work packages
+  status: in_progress
+  cite: docs/ACCEPTANCE_BASELINE.md
+- milestone: Publish local roadmap and reference frozen Knowledge-Base SSoT in AGENTS.md
+  status: planned
+  cite: https://github.com/Pick-Your-AI/pick-your-ai-android/issues/788
+freeze_request: []
+codeowners:
+- '@Pick-Your-AI/lead-maintainers-android'
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - AGENTS.md
+  - .github/workflows/pullfrog.yml
+  - .github/ISSUE_TEMPLATE/android-bug.yml
+  - .github/ISSUE_TEMPLATE/android-evidence-correction.yml
+  inoculation_adopted: true
+  fixture_candidates:
+  - contracts/v1/
+  - scripts/check_text_input_privacy.py
+  - scripts/check_packaged_secrets.py
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+notes: Grounded in Pick-Your-AI/pick-your-ai-android main (INDEX.md, GLOSSARY.md, llms.txt, AGENTS.md, docs/ACCEPTANCE_BASELINE.md).
+  Handback stays draft until a dedicated local roadmap path is published and @Pick-Your-AI/lead-maintainers-android approves
+  freezing terms.

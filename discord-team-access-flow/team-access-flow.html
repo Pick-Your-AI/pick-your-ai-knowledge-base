@@ -840,19 +840,26 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
   <div>
     <h2>Your Pick Your AI mailbox: ask for one, forward it, and get back in if you're locked out</h2>
 <h3>Asking for a mailbox</h3>
-<p>Linked members who contribute to, maintain or lead a team can ask for a mailbox. The team normally votes first, then one owner signs off. The bridge creates the mailbox on sync under the approved name.</p>
+<p>Linked members who contribute to, maintain or lead a team can ask for a mailbox. Usually the team votes first, then an owner approves. The request goes straight to an owner when the team has no eligible reviewers, or when the team has not decided within three days. The bridge creates the mailbox on sync under the approved name.</p>
     <ul class="rules">
 <li>Run <code>/mail-request mailbox:jane team:&lt;your team&gt;</code>. Choose one of your eligible teams, then enter a reason of 20–500 characters in the form. Followers must first join a GitHub team through <b>Ask to join</b>.</li>
       <li><b>Step 1, team vote:</b> a vote card goes to that team's leads channel. Its leads and maintainers vote by majority, each with a reason. The request ends when a yes majority is no longer possible.</li>
-      <li><b>Step 2, owner:</b> once the team approves, the card moves to <code>#owners-desk</code>, where any owner approves or declines with a reason. Owners can also decline at step 1.</li>
-      <li>A team with no leads or maintainers goes straight to step 2.</li>
+      <li><b>Step 2, owner:</b> once the team approves, when the team has no eligible reviewers, or after three days without a team decision, the card goes to <code>#owners-desk</code>, where an owner approves or declines with a reason. Owners can also decline at step 1.</li>
+      <li>A team with no eligible reviewers (no leads or maintainers who can vote on the request) goes straight to step 2.</li>
 <li><b>Approved</b> requests go to sync for provisioning. The bridge DMs a temporary password to change at first sign-in.</li>
 <li><b>Declined</b> requests receive a DM with the reasons. The member can ask again after seven days.</li>
       <li>The name has to be free and follow the usual rules. Owners can approve with a different name, which the requester is told.</li>
-<li>After three days without a team decision, the request goes to the owners. After three days waiting at the owner stage, the bridge pings them again.</li>
+<li>After three days without a team decision, the request goes straight to the owners. After three days waiting at the owner stage, the bridge pings them again.</li>
       <li><b>Existing mailboxes stay as they are.</b> Everyone who has one today keeps it, and nobody needs to ask again.</li>
 <li>Leaving the org disables a managed mailbox. Rejoining re-enables an existing disabled mailbox with its password intact.</li>
     </ul>
+    <div class="card" style="margin:14px 0 14px" role="img" aria-label="Example step 1 team vote card for a mailbox request">
+      <div class="who"><div class="av">P</div><div><span class="name">Pick Your AI Sync</span><span class="bot">APP</span></div></div>
+      📬 <span class="mention">@Jane Doe</span> (GitHub <code>janedoe</code>) asks for <b>jane@pickyour.ai</b>.<br>
+      <div class="small" style="margin-top:6px;color:var(--color-text)">Step 1: team vote in #benchmarks-leads · Why: "I'm contacting dataset owners for the benchmarks team and want to write from a project address."</div>
+      <div class="btns"><button class="btn g" type="button">Approve</button><button class="btn r" type="button">Decline</button></div>
+    </div>
+    <p class="note" style="margin-top:-6px;margin-bottom:16px">Step 1 team vote card (skipped when the team has no eligible reviewers, or escalated after 3 days undecided). Example data; the buttons here are illustrations.</p>
     <div class="card" style="margin:14px 0 22px" role="img" aria-label="Example owner card for a mailbox request with the reason and approve and decline buttons">
       <div class="who"><div class="av">P</div><div><span class="name">Pick Your AI Sync</span><span class="bot">APP</span></div></div>
       📬 <span class="mention">@Jane Doe</span> (GitHub <code>janedoe</code>) asks for <b>jane@pickyour.ai</b>.<br>
@@ -860,7 +867,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
       <div class="btns"><button class="btn g" type="button">Approve</button><button class="btn r" type="button">Decline</button></div>
       <div class="small" style="margin-top:8px">Approve or Decline opens a form for your reason.</div>
     </div>
-    <p class="note" style="margin-top:-10px;margin-bottom:22px">The owner card in #owners-desk. Example data; the buttons here are illustrations.</p>
+    <p class="note" style="margin-top:-10px;margin-bottom:22px">The owner card in #owners-desk (arrives after team approval, or directly when there are no eligible team reviewers or after a 3-day team timeout). Example data; the buttons here are illustrations.</p>
     <h3>Forwarding</h3>
     <p>Anyone with a Pick Your AI mailbox can forward it to a personal or business address with <code>/mail-forward</code>. It's their own mailbox, so no one approves it; a one-time code proves the address is theirs.</p>
     <ul class="rules">
@@ -1117,12 +1124,12 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
         <tr><td data-l="Event">Maintainer or lead volunteer, at each level</td><td data-l="Requester">Private reply, then DM at the end</td><td data-l="Leads">Card for that level + ping</td><td data-l="Owners">Alert on any decline; final vote</td></tr>
         <tr><td data-l="Event">Someone leaves a team or role</td><td data-l="Requester">Private confirmation</td><td data-l="Leads">—</td><td data-l="Owners">Short note</td></tr>
         <tr><td data-l="Event">A maintainer or lead steps down</td><td data-l="Requester">—</td><td data-l="Leads">Call for volunteers in the team channel (again after 7 days if still empty)</td><td data-l="Owners">Short note</td></tr>
-        <tr><td data-l="Event">Mailbox requested</td><td data-l="Requester">Private reply, then DM with the decision and reasons</td><td data-l="Leads">Vote card + ping (step 1)</td><td data-l="Owners">Card after the team approves (step 2); alert on any decline</td></tr>
+        <tr><td data-l="Event">Mailbox requested</td><td data-l="Requester">Private reply, then DM with the decision and reasons</td><td data-l="Leads">Vote card + ping (step 1, when eligible reviewers exist)</td><td data-l="Owners">Card after team approval, or directly if no eligible team reviewers or after 3 days undecided; alert on any decline</td></tr>
         <tr><td data-l="Event">Org request sent</td><td data-l="Requester">Private reply</td><td data-l="Leads">—</td><td data-l="Owners">Card</td></tr>
         <tr><td data-l="Event">Team request sent</td><td data-l="Requester">Private reply</td><td data-l="Leads">Card + ping</td><td data-l="Owners">Copy card</td></tr>
         <tr><td data-l="Event">Approve vote</td><td data-l="Requester">—</td><td data-l="Leads">Tally + reason</td><td data-l="Owners">Tally + reason</td></tr>
         <tr><td data-l="Event">Decline vote</td><td data-l="Requester">—</td><td data-l="Leads">Tally + reason</td><td data-l="Owners">Alert with reason</td></tr>
-        <tr><td data-l="Event">3 days, undecided</td><td data-l="Requester">—</td><td data-l="Leads">Next review level notified</td><td data-l="Owners">Oversight copy or final ballot (closes after 3 days if 0 eligible owners)</td></tr>
+        <tr><td data-l="Event">3 days, undecided</td><td data-l="Requester">—</td><td data-l="Leads">Next review level notified</td><td data-l="Owners">Oversight copy, final ballot, or direct owner card (mailbox; closes after 3 days if 0 eligible owners)</td></tr>
         <tr><td data-l="Event">Approved / declined</td><td data-l="Requester">DM with reasons</td><td data-l="Leads">Card closed</td><td data-l="Owners">Card closed</td></tr>
       </tbody>
     </table></div>

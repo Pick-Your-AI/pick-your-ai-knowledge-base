@@ -70,6 +70,8 @@ index:
     what: Reference OpenAPI 3.1.0 HTTP resource contract
   - path: contracts/v1/sql/postgres_reference.sql
     what: Optional PostgreSQL 15+ immutable-snapshot DDL (ai_builder schema)
+  - path: worker/migrations/0001_training.sql
+    what: D1 schema for opt-in training records (sessions and turns tables)
   - path: docs/SYSTEM_ARCHITECTURE.md
     what: Browser/server/external-service split, spoken-turn pipeline, storage, privacy, and latency benchmarks
   - path: docs/PICKER_ARCHITECTURE.md
@@ -220,13 +222,13 @@ terms:
     definition: Calibrated per-layer routing and kernel dispatch latency in microseconds (moeLayerUs) multiplied by MoE block count (moeBlocks) per decode step in app/estimator.js (superseding the older flat moeStepMs description in docs/DATA_SOURCES.md:109).
     unit: us/layer
     upper: upper.Measurement
-    cite: app/estimator.js:560-600
+    cite: app/estimator.js:638-682
   - id: term.voice_builder.headroom_reserve
     label: headroom reserve
     alt_labels: [memory headroom]
-    definition: Memory and thread reservation withheld from model placement so the host remains usable for other apps; toggled via the reserve boolean slot (app/schema.json:3617-3622) applying a catalog-assumed reserveGb, with numeric GB settings proposed in docs/CONTRACT_PROPOSAL_DRAFT.md:20,34.
+    definition: Memory and thread reservation withheld from model placement so the host remains usable for other apps; toggled via the reserve boolean slot (app/schema.json:4338-4363) applying a catalog-assumed reserveGb, with numeric GB settings proposed in docs/CONTRACT_PROPOSAL_DRAFT.md:20,34.
     upper: upper.Scope
-    cite: app/schema.json:3617-3622
+    cite: app/schema.json:4338-4363
   - id: term.voice_builder.kv_cache_quantization
     label: KV cache quantization
     alt_labels: [kvCache dtype]

@@ -6,7 +6,8 @@ Checks
      and replacement chains have no cycles.
   2. vocab/<repo>.yaml hand-back files: shape, required issue links, attachments resolve, and a
      CODEOWNERS entry for the exact path that names the file's lead (so a renamed or new hand-back
-     path cannot merge without its lead's review or miss its tracker row silently).
+     path cannot merge without its lead's review or miss its tracker row silently). An unquoted value
+     that ` #` cuts short (`Project #11`) is an error, because YAML drops the rest as a comment.
   3. Freeze (with --base <git ref>): a concept that is `frozen` on the base branch may not be removed or
      changed. The only allowed change is `frozen` -> `deprecated` with `deprecated_by` pointing at a live concept.
 
@@ -47,6 +48,21 @@ errors, notes = [], []
 
 def err(msg):
     errors.append(msg)
+
+
+def check_cut_values(text, where):
+    """Fail on an unquoted value followed by `#` and text, which YAML reads as a comment and drops.
+
+    A comment written with a space after the `#` is left alone.
+    """
+    lines = text.splitlines()
+    for token in yaml.scan(text):
+        if isinstance(token, yaml.ScalarToken) and token.plain:
+            end = token.end_mark
+            rest = lines[end.line][end.column:].strip() if end.line < len(lines) else ""
+            if re.match(r"#\S", rest):
+                err(f"{where}:{end.line + 1}: quote this value, YAML drops everything from {rest[:40]!r} as a comment "
+                    "(for a real comment, put a space after the #)")
 
 
 def load_json_text(text, where):
@@ -192,10 +208,12 @@ def check_vocab(all_ids):
     for p in files:
         where = f"vocab/{p.name}"
         try:
-            v = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+            text = p.read_text(encoding="utf-8")
+            v = yaml.safe_load(text) or {}
         except yaml.YAMLError as e:
             err(f"{where}: invalid YAML: {e}")
             continue
+        check_cut_values(text, where)
         if v.get("repo") != p.stem:
             err(f"{where}: repo must equal the file name ({p.stem})")
         if not v.get("lead"):

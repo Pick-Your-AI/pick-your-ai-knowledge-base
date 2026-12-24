@@ -93,7 +93,7 @@ index:
   - path: src/domain/invalidation.ts
     what: Bidirectional dependency-graph invalidation (affectedByChange)
   - path: src/domain/share.ts
-    what: BuildExport (pickyour.ai/build-export v1), MAX_IMPORT_BYTES (512 KiB), and #b1. URL-fragment sharing
+    what: "BuildExport (pickyour.ai/build-export v1), MAX_IMPORT_BYTES (512 KiB), and #b1. URL-fragment sharing"
   - path: src/lib/layers.ts
     what: Seven UI LAYERS mapped 1:1 to contract T0-T6 tiers
   - path: src/lib/catalog-view.ts
@@ -273,7 +273,7 @@ terms:
 
   - id: term.website.evidence_date
     label: evidence date
-    definition: Descriptive (checkedAt, basis) record (source_check, item_update, capture) displayed without age-based TTL or expiry (Research #41); age alone never marks a record stale.
+    definition: "Descriptive (checkedAt, basis) record (source_check, item_update, capture) displayed without age-based TTL or expiry (Research #41); age alone never marks a record stale."
     upper: upper.Evidence
     cite: src/domain/freshness.ts:7-29
 
@@ -297,7 +297,7 @@ terms:
 
   - id: term.website.build_export
     label: build export
-    definition: Portable JSON envelope (format pickyour.ai/build-export, formatVersion 1, MAX_IMPORT_BYTES 512 KiB) or #b1.<base64url> URL-fragment share payload validated strictly against BuildSnapshot schema on import.
+    definition: "Portable JSON envelope (format pickyour.ai/build-export, formatVersion 1, MAX_IMPORT_BYTES 512 KiB) or #b1.<base64url> URL-fragment share payload validated strictly against BuildSnapshot schema on import."
     upper: upper.Document
     cite: src/domain/share.ts:11-135
     not_to_confuse_with:
@@ -395,7 +395,7 @@ llms:
   inoculation_adopted: false
   fixture_candidates:
     - Catalog item descriptions, provenance[].notes, and vendor/source prose (src/data/fixture/catalog.ts, contracts/v1/schemas/catalog-item.schema.json)
-    - Imported build export JSON envelopes and #b1. URL-fragment share payloads (src/domain/share.ts)
+    - "Imported build export JSON envelopes and #b1. URL-fragment share payloads (src/domain/share.ts)"
     - HTTP API catalog, pricebook, and evaluation finding text (src/data/http/providers.ts)
     - GitHub issue and pull request bodies/comments read by Pullfrog (.github/workflows/pullfrog.yml)
 

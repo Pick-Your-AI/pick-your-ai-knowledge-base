@@ -13,9 +13,9 @@ local_docs:
   roadmap: ROADMAP.md
 index:
   - path: README.md
-    what: Repository scope, four research areas, Project #2 coordination, evidence citation fields, handoff rules, and ownership boundaries with pick-your-ai-research and pick-your-ai-catalog-pipeline.
+    what: "Repository scope, four research areas, Project #2 coordination, evidence citation fields, handoff rules, and ownership boundaries with pick-your-ai-research and pick-your-ai-catalog-pipeline."
   - path: CONTRIBUTING.md
-    what: Submission rules, primary-source and access-date rules, evidence manifests, Research #40 contract-change boundary, Refs/Closes rules, escalation ladder, dispositions, and private routing snapshot bounds.
+    what: "Submission rules, primary-source and access-date rules, evidence manifests, Research #40 contract-change boundary, Refs/Closes rules, escalation ladder, dispositions, and private routing snapshot bounds."
   - path: AGENTS.md
     what: Contributor instructions, ownership and routing constraints, and local decision boundaries.
   - path: SUPPORT.md
@@ -23,7 +23,7 @@ index:
   - path: research/ces-2027/discovery-route.md
     what: CES 2027 discovery route, seven-field stop record, program description vs attended distinction, unit/baseline/exclusion rules, and Research/Sustainability handoff targets.
   - path: research/ces-2027/public-observation.md
-    what: CES 2027 public-observation field card, nine-field observation row template, evidence classes, not stated / not observable placeholders, hypotheses H1-H3, and Research #63 fieldwork gate.
+    what: "CES 2027 public-observation field card, nine-field observation row template, evidence classes, not stated / not observable placeholders, hypotheses H1-H3, and Research #63 fieldwork gate."
   - path: .github/PULL_REQUEST_TEMPLATE.md
     what: PR review template distinguishing local validation, research acceptance, and deployed behavior, plus optional routing context.
   - path: .github/ISSUE_TEMPLATE/question.md

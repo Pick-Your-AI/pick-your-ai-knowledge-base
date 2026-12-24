@@ -1,4 +1,4 @@
-"""Hand-back path coverage: a vocab file must have a CODEOWNERS entry naming its lead."""
+"""Hand-back files: a CODEOWNERS entry naming the lead, and no value cut short by an unquoted `#`."""
 import shutil
 import subprocess
 import sys
@@ -59,6 +59,24 @@ class HandbackPathTests(unittest.TestCase):
         self.vocab("example")
         self.codeowners("# /vocab/example.yaml @Pick-Your-AI/lead-maintainers-example\n")
         self.assertEqual(self.gate()[0], 1)
+
+    def gate_with_index(self, *entries):
+        self.vocab("example")
+        self.codeowners("/vocab/example.yaml  @Pick-Your-AI/lead-maintainers-example\n")
+        with (self.root / "vocab/example.yaml").open("a", encoding="utf-8") as f:
+            f.write("index:\n" + "".join(f"  - path: README.md\n    what: {e}\n" for e in entries))
+        return self.gate()
+
+    def test_unquoted_hash_that_cuts_a_value_fails(self):
+        code, out = self.gate_with_index("GitHub Project #11 configuration", "Share links and #b1. payloads")
+        self.assertEqual(code, 1)
+        self.assertIn("vocab/example.yaml:12: quote this value", out)
+        self.assertIn("'#11 configuration'", out)
+        self.assertIn("vocab/example.yaml:14: quote this value", out)
+
+    def test_quoted_hash_attached_hash_and_real_comment_pass(self):
+        code, out = self.gate_with_index('"GitHub Project #11 configuration"', "See Knowledge-Base#10", "Overview  # a note")
+        self.assertEqual(code, 0, out)
 
 
 if __name__ == "__main__":

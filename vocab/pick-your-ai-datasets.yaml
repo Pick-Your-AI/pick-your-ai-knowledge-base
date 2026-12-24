@@ -106,38 +106,92 @@ index:
     what: Issue form for reporting corrections to metadata or rights claims
   - path: .github/ISSUE_TEMPLATE/work-package.yml
     what: Issue form for proposing a new work package under an epic
+  - path: docs/IDENTITY_MODEL.md
+    what: "Proposed DATA-04.01/DATA-04.02 identity and version model: stable identity, version evidence, subsets, configurations, splits, formats and reported sizes"
+  - path: docs/METADATA_LAYOUT.md
+    what: "Proposed DATA-09.01 metadata layout: record locations, JSON registry, and validation and schema-change rules"
+  - path: docs/DISCOVERY_PROTOCOL.md
+    what: "Proposed DATA-02.01 discovery protocol: separated permissions, source-class methods and per-source review"
+  - path: docs/AGENT_INOCULATION.md
+    what: "Shared data-quality#9 inoculation block, its mapping to record fields, agent entry points and fixture candidates"
+  - path: schemas/taxonomy.schema.json
+    what: "Schema for planning/taxonomy.json term definitions, scope notes, task_families and domains"
+  - path: planning/taxonomy.json
+    what: "Proposed DATA-01.02 vocabulary: definitions for the 96 Project field options, plus task_families and domains"
+  - path: scripts/taxonomy.py
+    what: "DATA-01.02 vocabulary checks for Project options and registered task_families and domains"
+  - path: scripts/identity_model.py
+    what: "Offline DATA-04.01/DATA-04.02 identity checks"
+  - path: scripts/reviewlib.py
+    what: "Review and decision consistency checks, including automation-account reviewers"
+  - path: scripts/json_registry.py
+    what: "JSON registration and schema checks for every checked-out .json file"
+  - path: templates/source-use-review.md
+    what: "Proposed source-use review template: scope, evidence, method, controls and disposition"
 
 terms:
   - id: term.dataset.dataset
     label: dataset
-    definition: "A publisher-named, citable collection of examples that is meaningful without reference to any single scoring protocol, identified by dataset.<slug> (kind: dataset). Metadata only; contents are never stored."
+    definition: "A publisher-named, citable collection of examples that is meaningful without reference to any single scoring protocol, identified by dataset.<slug> (kind: \"dataset\"). Metadata only; contents are never stored in this repository."
     upper: upper.Artifact
     cite: "docs/TAXONOMY.md:121-123; docs/charter.md:65-80; schemas/dataset-record.schema.json:10-20"
     not_to_confuse_with:
       - term.benchmark.suite
       - term.dataset.version
       - term.dataset.split
+      - term.dataset.subset
   - id: term.dataset.version
     label: dataset version
     alt_labels: [versioned dataset]
-    definition: "A publisher-labelled state of a dataset (or an immutable host revision when the publisher provides no label), identified by <record_id>@<version_label>; identical re-hosts use mirrors rather than a new version."
+    definition: "A publisher-labelled state of a dataset (or an immutable host revision when the publisher provides no label), identified by <record_id>@<version_label>; the stated marker is copied exactly into version_label. Re-hosts of identical content use a mirrors relationship rather than a new version."
     upper: upper.Artifact
     cite: "docs/TAXONOMY.md:124; docs/charter.md:82-113; schemas/dataset-record.schema.json:117-134"
     not_to_confuse_with:
       - term.dataset.dataset
       - term.dataset.unversioned
+      - term.dataset.identity_evidence
+  - id: term.dataset.identity_evidence
+    label: version identity evidence
+    alt_labels: [identity_evidence]
+    definition: "Optional per-version object {kind, marker, source_id} (or null) that cites where a version marker comes from. kind is publisher_version or immutable_host_revision; the marker must equal version_label, and the cited source must belong to the version. Explicit null records unknown evidence and blocks eligibility and publication; an absent field is legacy_unclassified. An unversioned reference cannot carry identity evidence."
+    upper: upper.Evidence
+    cite: "docs/IDENTITY_MODEL.md:32-55; schemas/dataset-record.schema.json:313-322,704-728"
+    not_to_confuse_with:
+      - term.dataset.version
+      - term.evidence.source
   - id: term.dataset.split
     label: dataset split
     alt_labels: [split]
-    definition: "A named partition (such as train, validation, test) scoped inside exactly one dataset or benchmark version (split_id pattern [a-z0-9][a-z0-9._-]*). A standalone citable partition is its own dataset linked via subset_of."
+    definition: "A named partition (e.g., train, validation, test) scoped inside exactly one dataset or benchmark version (split_id pattern [a-z0-9][a-z0-9._-]*), addressed as <version_id>#split/<split_id>. A split may name the subset_id and config_id it belongs to. A partition released as its own standalone citable artifact is a separate dataset linked via subset_of."
     upper: upper.Artifact
     cite: "docs/TAXONOMY.md:125; docs/charter.md:115-137; schemas/dataset-record.schema.json:187-274; docs/IDENTITY_MODEL.md:66-72"
     not_to_confuse_with:
       - term.dataset.dataset
+      - term.dataset.subset
+      - term.dataset.config
       - term.dataset.relationship
+  - id: term.dataset.subset
+    label: dataset subset
+    alt_labels: [subsets]
+    definition: "A publisher-described selection inside one version, recorded in versions[].subsets as {subset_id, name, source_id} and addressed as <version_id>#subset/<subset_id>. A subset never creates a standalone record; a separately citable artifact gets its own record and a reviewed subset_of relationship instead."
+    upper: upper.Artifact
+    cite: "docs/IDENTITY_MODEL.md:57-72; schemas/dataset-record.schema.json:323-329,659-679"
+    not_to_confuse_with:
+      - term.dataset.split
+      - term.dataset.config
+      - term.dataset.relationship
+  - id: term.dataset.config
+    label: dataset configuration
+    alt_labels: [configs]
+    definition: "A publisher configuration inside one version, recorded in versions[].configs as {config_id, name, source_id} with an optional nullable subset_id, and addressed as <version_id>#config/<config_id>. A split's subset must agree with its configuration's stated subset."
+    upper: upper.Artifact
+    cite: "docs/IDENTITY_MODEL.md:59-72; schemas/dataset-record.schema.json:330-336,680-703"
+    not_to_confuse_with:
+      - term.dataset.subset
+      - term.dataset.split
   - id: term.dataset.split_size
     label: split size
-    definition: "Reported item count {value, unit} for one split (integer >= 0 or null, non-empty free-text unit string in schema 0.1.0 such as examples). Unknown split size must be null, never 0."
+    definition: "Reported size {value, unit} for a single split, where value is a number >= 0 or null and unit is a controlled token (see GLOSSARY.md Section 4). Count units such as examples or tokens require whole numbers; duration and storage units accept fractions; decimal and binary storage units stay distinct and are never converted. other requires unit_notes, and unknown requires a null value. An unknown size is null, never 0."
     upper: upper.Measurement
     cite: "schemas/dataset-record.schema.json:200-256; docs/IDENTITY_MODEL.md:82-88; examples/synthetic-dataset-record.json:20-21; docs/RESEARCH_METHOD.md:21"
     not_to_confuse_with:
@@ -146,35 +200,16 @@ terms:
   - id: term.dataset.unversioned
     label: unversioned reference
     alt_labels: [unversioned]
-    definition: "Boolean version flag (unversioned: true with version_label: null) marking a reference without a publisher version label or immutable revision; ambiguous and rejected by publication gates."
+    definition: "Boolean version flag (unversioned: true paired with version_label: null) marking a reference without a publisher version label or immutable revision; ambiguous by definition and rejected by publication gates."
     upper: upper.Status
     cite: "docs/RESEARCH_METHOD.md:19; docs/PUBLICATION_POLICY.md:11; scripts/validate_catalog.py:102-109; docs/IDENTITY_MODEL.md:49-51"
     not_to_confuse_with:
       - term.dataset.version
-  - id: term.dataset.modality
-    label: dataset modality
-    alt_labels: [modality]
-    definition: "Closed controlled data modality list (Text, Code, Image, Video, Speech & Audio, Multimodal, Time Series, Tabular, Geospatial, Robotics, Scientific, Graph & Structured; planning adds Cross-modal and Not Applicable)."
-    upper: upper.Classification
-    cite: "docs/TAXONOMY.md:96-100; planning/project-backlog.json:72-91; scripts/validate_catalog.py:89-91"
-  - id: term.dataset.category
-    label: dataset category
-    alt_labels: [category]
-    definition: "Closed controlled purpose category (Training Corpus, Fine-tuning & Instruction, Evaluation Benchmark, Retrieval & Embedding Corpus, Safety & Red-team, Synthetic, Domain/Specialized; planning adds Cross-category and Not Applicable)."
-    upper: upper.Classification
-    cite: "docs/TAXONOMY.md:102-104; planning/project-backlog.json:92-106; scripts/validate_catalog.py:92-93"
-    not_to_confuse_with:
-      - term.benchmark.suite
-  - id: term.dataset.relationship
-    label: dataset relationship
-    alt_labels: [lineage predicate]
-    definition: "Sourced directed link between records or versions using derived_from, subset_of, superseded_by, translated_from, mirrors, or evaluates_with. Lineage predicates (first four) must be acyclic."
-    upper: upper.Rule
-    cite: "docs/TAXONOMY.md:134-136; schemas/dataset-record.schema.json:433-464; scripts/validate_catalog.py:30,160-168"
+      - term.dataset.identity_evidence
   - id: term.benchmark.suite
     label: benchmark suite
     alt_labels: [benchmark]
-    definition: "A named evaluation instrument with a described task, stated scoring or grading protocol, and citable description (kind: benchmark, ID benchmark.<slug>). Distinct from the Evaluation Benchmark category and from runs/results."
+    definition: "A named evaluation instrument with a described task, a stated scoring or grading protocol, and a citable description (kind: \"benchmark\", ID benchmark.<slug>). Distinct from the Evaluation Benchmark category value and from individual runs/scores."
     upper: upper.Artifact
     cite: "docs/TAXONOMY.md:126; docs/charter.md:139-155; schemas/dataset-record.schema.json:10-20"
     not_to_confuse_with:
@@ -184,7 +219,7 @@ terms:
       - term.measurement.benchmark_result
   - id: term.benchmark.run
     label: benchmark run
-    definition: "One evaluation event of one system on one benchmark version under a stated harness and protocol; owned outside pick-your-ai-datasets and never stored in catalog records."
+    definition: "One evaluation event of a specific system on a specific benchmark version under a stated harness and protocol. Owned outside pick-your-ai-datasets and referenced only (never stored in catalog records)."
     upper: upper.Activity
     cite: "docs/TAXONOMY.md:127-132; docs/charter.md:157-174"
     not_to_confuse_with:
@@ -192,7 +227,7 @@ terms:
       - term.measurement.benchmark_result
   - id: term.measurement.benchmark_result
     label: benchmark result
-    definition: "A reported score or measurement attributed to a benchmark run, benchmark version, split, metric definition, and system; owned outside this repository and never stored here."
+    definition: "A reported score or measurement attributed to a benchmark run, benchmark version, split, metric definition, and evaluated system. Owned by the benchmark or reporting publication and never stored in this repository."
     upper: upper.Measurement
     cite: "docs/TAXONOMY.md:128-132; docs/charter.md:176-187"
     not_to_confuse_with:
@@ -200,14 +235,15 @@ terms:
       - term.benchmark.run
   - id: term.benchmark.comparability
     label: benchmark comparability
-    definition: "Evaluation-integrity rule stating that benchmark results are comparable only when they share the exact same benchmark version, split, metric definition, harness, and aggregation (DATA-08.03)."
+    definition: "Evaluation-integrity rule stating that two benchmark results are comparable only when they share the exact same benchmark version, split, metric definition, harness, and aggregation (DATA-08.03); non-comparable results must never be ranked together."
     upper: upper.Rule
     cite: "docs/RESEARCH_METHOD.md:30-32; docs/PUBLICATION_POLICY.md:32"
     not_to_confuse_with:
       - term.measurement.benchmark_result
   - id: term.identifier.record_id
     label: record ID
-    definition: "Canonical identifier of a dataset or benchmark record matching (dataset|benchmark).[a-z0-9][a-z0-9._-]*; unique across proposals and never reused after withdrawal."
+    alt_labels: [record_id]
+    definition: "Canonical repository identifier of a dataset or benchmark record matching (dataset|benchmark)\\.[a-z0-9][a-z0-9._-]*; stable when a title changes, unique within each catalog collection, and never reused (see term.integrity.withdrawal)."
     upper: upper.Identifier
     cite: "schemas/dataset-record.schema.json:10-13; scripts/validate_catalog.py:59-63; docs/IDENTITY_MODEL.md:11-16"
     not_to_confuse_with:
@@ -215,14 +251,69 @@ terms:
   - id: term.identifier.external_id
     label: external ID
     alt_labels: [external_ids]
-    definition: "An identifier issued outside Pick Your AI (kind in doi, host_id, arxiv, url, other), carrying value and issuer."
+    definition: "An identifier issued outside Pick Your AI (kind in doi, host_id, arxiv, url, other), carrying value and issuer exactly as issued, with an optional version_id scope and source_id citation. A paper DOI or arXiv ID identifies a paper, not a dataset version, and a shared identifier is a candidate signal, never an automatic merge."
     upper: upper.Identifier
     cite: "schemas/dataset-record.schema.json:50-96; docs/IDENTITY_MODEL.md:18-25"
     not_to_confuse_with:
       - term.identifier.record_id
+  - id: term.dataset.party_role
+    label: party role
+    alt_labels: [party, publisher, maintainers, hosts]
+    definition: "The three source-cited roles a named organization or group can hold for a record: publisher (the issuer, required), maintainers (optional, those stated to maintain it) and hosts (optional distribution hosts). Each party is {name, source_id}. One party may hold several roles, but a host is never inferred to be the publisher or a maintainer, and a missing optional list means unrecorded, not none."
+    upper: upper.Role
+    cite: "docs/IDENTITY_MODEL.md:27-30; schemas/dataset-record.schema.json:32-49,587-600,623-640"
+    not_to_confuse_with:
+      - term.evidence.source
+      - term.identifier.external_id
+  - id: term.dataset.modality
+    label: dataset modality
+    alt_labels: [modality]
+    definition: "Closed controlled list of data modalities (Text, Code, Image, Video, Speech & Audio, Multimodal, Time Series, Tabular, Geospatial, Robotics, Scientific, Graph & Structured; Project planning adds Cross-modal and Not Applicable, and records may not use Not Applicable). Multimodal records must also list component modalities."
+    upper: upper.Classification
+    cite: "docs/TAXONOMY.md:96-100; planning/project-backlog.json:72-91; scripts/validate_catalog.py:89-91"
+  - id: term.dataset.category
+    label: dataset category
+    alt_labels: [category]
+    definition: "Closed controlled purpose category (Training Corpus, Fine-tuning & Instruction, Evaluation Benchmark, Retrieval & Embedding Corpus, Safety & Red-team, Synthetic, Domain/Specialized; Project planning adds Cross-category and Not Applicable, and records may not use Not Applicable). Distinct from entity kind."
+    upper: upper.Classification
+    cite: "docs/TAXONOMY.md:102-104; planning/project-backlog.json:92-106; scripts/validate_catalog.py:92-93"
+    not_to_confuse_with:
+      - term.benchmark.suite
+  - id: term.dataset.task_family
+    label: task family
+    alt_labels: [task_families]
+    definition: "Proposed DATA-01.02 record vocabulary naming what a dataset or benchmark is used to do (classification, regression, clustering, generation, retrieval, ranking, question-answering, translation, summarization, recognition, detection, segmentation, reasoning, planning-control, representation-learning, unknown). The array is optional; when present it is nonempty, unique and uses registered terms, and unknown must appear alone. Omission means unassessed. Not accepted until a reviewed decision adopts it."
+    upper: upper.Classification
+    cite: "docs/TAXONOMY.md:26-32; planning/taxonomy.json:134-151; schemas/dataset-record.schema.json:110; scripts/taxonomy.py:39-51"
+    not_to_confuse_with:
+      - term.dataset.category
+      - term.dataset.domain
+  - id: term.dataset.domain
+    label: subject domain
+    alt_labels: [domains]
+    definition: "Proposed DATA-01.02 record vocabulary naming the subject area a dataset or benchmark covers (general, software, health, science, finance, law, education, geospatial, industry, security, unknown). The array is optional; when present it is nonempty, unique and uses registered terms, and unknown must appear alone. Omission means unassessed and is never converted to general. Not accepted until a reviewed decision adopts it."
+    upper: upper.Classification
+    cite: "docs/TAXONOMY.md:26-32; planning/taxonomy.json:152-164; schemas/dataset-record.schema.json:111; scripts/taxonomy.py:39-51"
+    not_to_confuse_with:
+      - term.dataset.category
+      - term.dataset.modality
+  - id: term.dataset.distribution_format
+    label: distribution format
+    alt_labels: [formats]
+    definition: "Controlled lowercase tokens in versions[].formats naming the serialization or container formats a version is distributed in (see GLOSSARY.md Section 4). other requires format_notes that preserve the stated format, and unknown cannot be combined with stated formats. Format equality never establishes version or content equality."
+    upper: upper.Classification
+    cite: "schemas/dataset-record.schema.json:146-186,337-340; docs/IDENTITY_MODEL.md:76-80"
+    not_to_confuse_with:
+      - term.model.format
+  - id: term.dataset.relationship
+    label: dataset relationship
+    alt_labels: [lineage predicate]
+    definition: "Sourced directed link between records or versions using one of six predicates (derived_from, subset_of, superseded_by, translated_from, mirrors, evaluates_with), each citing a source_id. Lineage predicates (derived_from, subset_of, superseded_by, translated_from) must be acyclic."
+    upper: upper.Rule
+    cite: "docs/TAXONOMY.md:134-136; schemas/dataset-record.schema.json:433-464; scripts/validate_catalog.py:30,160-168"
   - id: term.rights.access_classification
     label: access classification
-    definition: "Closed classification of how a dataset is accessed (Open, Registration Required, Gated/Approval, Restricted/Sensitive, Commercial/Paid, Mixed, Not Assessed; planning adds Not Applicable)."
+    definition: "Closed controlled classification of how a dataset is accessed (Open, Registration Required, Gated/Approval, Restricted/Sensitive, Commercial/Paid, Mixed, Not Assessed; Project adds Not Applicable). Not Assessed blocks publication."
     upper: upper.Rule
     cite: "docs/TAXONOMY.md:106-108; docs/PUBLICATION_POLICY.md:12; planning/project-backlog.json:107-120; scripts/validate_catalog.py:147-148"
     not_to_confuse_with:
@@ -230,7 +321,7 @@ terms:
   - id: term.rights.status
     label: rights status
     alt_labels: [license/rights status]
-    definition: "Closed rights-review disposition (Not Assessed, Under Review, Permitted for Metadata Use, Conditional, Restricted, Withdrawn/Disputed; planning adds Not Applicable). Permitted for Metadata Use covers metadata description only."
+    definition: "Closed controlled rights-review disposition (Not Assessed, Under Review, Permitted for Metadata Use, Conditional, Restricted, Withdrawn/Disputed; Project adds Not Applicable). Permitted for Metadata Use authorizes metadata description only, never training or redistribution."
     upper: upper.Status
     cite: "docs/TAXONOMY.md:110-114; docs/PUBLICATION_POLICY.md:12; planning/project-backlog.json:121-133"
     not_to_confuse_with:
@@ -246,13 +337,13 @@ terms:
   - id: term.rights.decision
     label: rights decision
     alt_labels: [permission decision]
-    definition: "Closed per-use permission outcome (allowed, conditional, prohibited, unknown) paired with conditions[], source_id, and boolean reviewed."
+    definition: "Closed per-use permission outcome (allowed, conditional, prohibited, unknown), paired with conditions[], cited source_id, and boolean reviewed. conditional requires non-empty conditions; metadata_display must be allowed or conditional and reviewed: true before publication, and every recorded permission must be reviewed."
     upper: upper.Rule
     cite: "schemas/dataset-record.schema.json:383-405; scripts/validate_catalog.py:118-124,149-153"
   - id: term.license.terms
     label: version license
     alt_labels: [custom license, SPDX license]
-    definition: "Per-version license metadata {spdx, name, source_id} citing the license text source; SPDX is used only on an exact match, otherwise spdx is null with the custom name."
+    definition: "Per-version license metadata {spdx, name, source_id} citing the source of the license text. An SPDX ID is recorded only on an exact license match; custom licenses set spdx: null and record the stated name and text source."
     upper: upper.Rule
     cite: "docs/SOURCE_RIGHTS.md:8; schemas/dataset-record.schema.json:275-304; examples/synthetic-dataset-record.json:23"
     not_to_confuse_with:
@@ -260,8 +351,8 @@ terms:
       - term.rights.consent
   - id: term.rights.consent
     label: consent and opt-out
-    alt_labels: [sensitivity flag]
-    definition: "What a dataset's documentation states about participant consent, de-identification, and opt-out (or unknown if silent), paired with a sensitivity flag (DATA-05.03) for personal or sensitive data."
+    alt_labels: [consent, sensitivity flag]
+    definition: "Evidence-backed record of what a dataset's own documentation states about participant consent, de-identification, and opt-out (or unknown if silent), plus a sensitivity flag (DATA-05.03) for personal or sensitive data. Public availability or a license never implies consent."
     upper: upper.Evidence
     cite: "docs/SOURCE_RIGHTS.md:28-30; AGENTS.md:34"
     not_to_confuse_with:
@@ -269,28 +360,28 @@ terms:
   - id: term.evidence.source
     label: evidence source
     alt_labels: [source record, source role]
-    definition: "Cited public artifact supporting a claim, identified by source.<slug> with credential-free HTTPS url, publisher, ISO accessed_on date, and role (publisher_page, dataset_card, paper, license_text, terms_of_use, notice, host_page)."
+    definition: "Cited public artifact supporting a claim, identified by source.<slug> with credential-free HTTPS url, publisher, ISO accessed_on date, and role (publisher_page, dataset_card, paper, license_text, terms_of_use, notice, host_page). Distinct from the five discovery source classes (Academic and preprint, Official and government, Commercial and vendor, Community hubs, Specialized domains)."
     upper: upper.Evidence
     cite: "schemas/dataset-record.schema.json:465-509; docs/SOURCE_RIGHTS.md:11-26"
   - id: term.evidence.confidence
     label: evidence confidence
-    definition: "Four-level ordinal epistemic grade (Unverified, Low, Medium, High) applied to a specific claim about a specific version."
+    definition: "Four-level ordinal epistemic grade (Unverified, Low, Medium, High) attached to a specific claim about a specific version, reflecting whether publisher primary sources and independent corroboration were checked."
     upper: upper.Status
     cite: "docs/RESEARCH_METHOD.md:5-14; planning/project-backlog.json:134-143"
   - id: term.evidence.freshness
     label: source freshness
-    definition: "Five-state monitoring status (Not Collected, Current, Due for Refresh, Stale, Not Applicable) tracking source refresh targets under DATA-12.02."
+    definition: "Five-state monitoring status (Not Collected, Current, Due for Refresh, Stale, Not Applicable) tracking whether a record's cited sources remain within work-package DATA-12.02 refresh targets."
     upper: upper.Status
     cite: "docs/MAINTENANCE.md:3-5; planning/project-backlog.json:144-154"
   - id: term.time.checked_at
     label: access date
     alt_labels: [accessed_on]
-    definition: "ISO 8601 calendar date (YYYY-MM-DD, never future) on which a primary source was read (sources[].accessed_on) or a coverage denominator was counted."
+    definition: "ISO 8601 calendar date (YYYY-MM-DD, never in the future) on which a primary source was read (sources[].accessed_on) or a coverage denominator was counted (denominator_counted_on)."
     upper: upper.Scope
     cite: "schemas/dataset-record.schema.json:482-485; scripts/validate_catalog.py:82-83; planning/coverage-matrix.json:16"
   - id: term.publication.state
     label: publication state
-    definition: "Closed five-state publication lifecycle (candidate, withheld, eligible, published, withdrawn); only eligible and published records pass publication gates."
+    definition: "Closed five-state publication lifecycle (candidate, withheld, eligible, published, withdrawn). Only eligible and published records may be handed to downstream consumers; withheld records cannot be released; withdrawn requires an authoritative notice source and dated tombstone."
     upper: upper.Status
     cite: "docs/PUBLICATION_POLICY.md:5,7-20; schemas/dataset-record.schema.json:510-519"
     not_to_confuse_with:
@@ -299,52 +390,52 @@ terms:
   - id: term.integrity.withdrawal
     label: withdrawal tombstone
     alt_labels: [withdrawal, takedown]
-    definition: "Dated, sourced takedown event {announced_on, source_id, reason} citing an authoritative notice source paired with publication_state: withdrawn; record IDs are never reused."
+    definition: "Dated, sourced event {announced_on, source_id, reason} (citing a notice source) paired with publication_state: \"withdrawn\". The record remains as an immutable tombstone and its record_id is never reused."
     upper: upper.Activity
     cite: "docs/MAINTENANCE.md:11-13; docs/PUBLICATION_POLICY.md:22-24; schemas/dataset-record.schema.json:520-548; scripts/validate_catalog.py:131-138"
   - id: term.coverage.denominator
     label: coverage denominator
-    definition: "Named, dated count against which a coverage-matrix row measures candidate and accepted coverage; remains null until counted from a cited source and never defaults to 0."
+    definition: "Named, dated count against which a planning/coverage-matrix.json row's candidate and accepted record coverage is measured. Remains null until counted from a cited denominator_source on denominator_counted_on; uncounted is never 0."
     upper: upper.Measurement
     cite: "docs/RESEARCH_METHOD.md:26-28; planning/coverage-matrix.json:14-16"
   - id: term.data.synthetic
     label: synthetic fixture flag
     alt_labels: [synthetic]
-    definition: "Boolean flag marking a non-real fixture record (synthetic: true); restricted to examples/ or tests/ and rejected in catalog/proposals/."
+    definition: "Boolean flag (synthetic: true) marking a non-real fixture record. Synthetic records belong strictly in examples/ or tests/ and are rejected in catalog/proposals/."
     upper: upper.Status
     cite: "examples/synthetic-dataset-record.json:6; scripts/validate_catalog.py:72-74; AGENTS.md:35"
   - id: term.status.unknown
     label: unknown value
     alt_labels: [not assessed, not counted]
-    definition: "Explicit state for unstated, unverified, or uncounted values (unknown, Not Assessed, Not Collected, or null); never coerced to 0, false, or allowed."
+    definition: "Explicit representation of missing or unverified evidence (\"unknown\", \"Not Assessed\", \"Not Collected\", or null). Never coerced to 0, false, allowed, or complete coverage."
     upper: upper.Status
     cite: "docs/RESEARCH_METHOD.md:21; AGENTS.md:33; docs/IDENTITY_MODEL.md:88"
   - id: term.review.kind
     label: review kind
-    definition: "Closed three-value record review domain (rights, editorial, evidence) required independently before eligible or published status."
+    definition: "Closed three-value review domain (rights, editorial, evidence) required independently on a record before it can enter eligible or published."
     upper: upper.Classification
     cite: "schemas/dataset-record.schema.json:554-561; docs/PUBLICATION_POLICY.md:14; scripts/validate_catalog.py:154-156"
   - id: term.review.outcome
     label: review decision
-    definition: "Closed two-value review outcome (accepted, changes_requested) paired with a non-proposer reviewer and ISO reviewed_on date."
+    definition: "Closed two-value outcome (accepted, changes_requested) on a record review, paired with reviewer (must differ from proposed_by and must not be an automation account) and reviewed_on date."
     upper: upper.Status
     cite: "schemas/dataset-record.schema.json:566-572; scripts/reviewlib.py:40-68"
   - id: term.role.decision_role
     label: decision role
     alt_labels: [proposer, independent reviewer, approver]
-    definition: "Governance role (Proposer, Independent reviewer, Approver) separate from GitHub access roles; an Approver must be a person and neither proposer nor PR author."
+    definition: "Functional governance role (Proposer, Independent reviewer, Approver) separate from GitHub access roles (Contributor, Early contributor, Maintainer, Organization admin). An Approver must be a person (never an automation account) and neither the proposer nor the PR author."
     upper: upper.Role
     cite: "docs/GOVERNANCE.md:22-27,40-44,91-96"
   - id: term.work.work_package
     label: work package
     alt_labels: [DATA-NN.NN]
-    definition: "Repo-internal planning item (DATA-NN.NN) under a DATA-NN epic in planning/project-backlog.json; stable DATA-* IDs are independent of GitHub issue numbers."
+    definition: "Repo-internal planning unit (DATA-NN.NN) under a DATA-NN epic in planning/project-backlog.json, carrying checklist tasks (Tn) and subtasks (Sm). Stable DATA-* IDs are independent of GitHub issue numbers (planning/issue-map.json) and belong to the planning module, not dataset records."
     upper: upper.WorkItem
     cite: "docs/DELIVERY_PLAN.md:9-82; scripts/planlib.py:18-24; AGENTS.md:27"
   - id: term.work.decision_register_entry
     label: decision register entry
     alt_labels: [DEC-NNN]
-    definition: "Governance decision entry in planning/decision-register.json with status proposed, accepted, superseded, or rejected, evidence pointers, and acceptance_requirement."
+    definition: "Governance decision record in planning/decision-register.json with status proposed, accepted, superseded, or rejected, evidence pointers, and acceptance_requirement. Kept in the planning/governance module outside product/dataset checks."
     upper: upper.WorkItem
     cite: "docs/GOVERNANCE.md:113-134; planning/decision-register.json:1-130"
 
@@ -394,6 +485,8 @@ agents_md:
   inoculation_adopted: true
 
 notes: >-
+  terms match GLOSSARY.md on pick-your-ai-datasets main e7976ad: labels,
+  definitions, upper classes and citations.
   Updated llms and agents_md blocks to match merged
   Pick-Your-AI/pick-your-ai-datasets#111 (verified on main at e7976ad).
   llms.txt, AGENTS.md, and docs/AGENT_INOCULATION.md carry the shared

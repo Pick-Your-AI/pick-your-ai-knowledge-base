@@ -72,6 +72,10 @@ index:
     what: Optional PostgreSQL 15+ immutable-snapshot DDL (ai_builder schema)
   - path: worker/migrations/0001_training.sql
     what: D1 schema for opt-in training records (sessions and turns tables)
+  - path: worker/src/training.js
+    what: Opt-in recording routes and the 12-month deletion job
+  - path: docs/PRIVACY.md
+    what: Hosted demo privacy notice covering consent, what is stored, retention, withdrawal and deletion
   - path: docs/SYSTEM_ARCHITECTURE.md
     what: Browser/server/external-service split, spoken-turn pipeline, storage, privacy, and latency benchmarks
   - path: docs/PICKER_ARCHITECTURE.md
@@ -206,9 +210,9 @@ terms:
   - id: term.voice_builder.session_recording
     label: session recording
     alt_labels: [turn trace]
-    definition: Gitignored local JSONL log (app/sessions/<id>.jsonl) capturing per-turn transcript text, Jev answers, latency timings, and before/after build state for offline replay evaluation; disabled on hosted deployments.
+    definition: "Per-turn text record (transcript or typed text, written and spoken reply, step, choices, latency timings) kept only with the visitor's opt-in consent and scrubbed of PII: locally as gitignored JSONL (app/sessions/<id>.jsonl) for replay evaluation, and on the hosted demo as rows in the D1 database voicedemo-training for up to 12 months. Audio is never stored."
     upper: upper.Evidence
-    cite: docs/SYSTEM_ARCHITECTURE.md:105-113
+    cite: "docs/PRIVACY.md:9-28,45-50; docs/SYSTEM_ARCHITECTURE.md:106-107; app/recording-policy.js:6-10"
   - id: term.voice_builder.decode_efficiency
     label: decode efficiency
     alt_labels: [bandwidth efficiency factor]
@@ -251,9 +255,9 @@ terms:
   - id: term.voice_builder.access_jwt_gate
     label: Access JWT gate
     alt_labels: [Cloudflare Access verification]
-    definition: Fail-closed Worker authentication check (worker/src/access.js) verifying Cf-Access-Jwt-Assertion RS256 JWKS signatures alongside same-origin checks before proxying paid ElevenLabs or TypeSafe Jev calls.
+    definition: "Optional Worker authentication check (worker/src/access.js), on only when REQUIRE_ACCESS is not false (off for the public demo). When on, it fails closed: it verifies Cf-Access-Jwt-Assertion RS256 JWKS signatures alongside same-origin checks before proxying paid ElevenLabs or TypeSafe Jev calls."
     upper: upper.Rule
-    cite: worker/src/access.js:71-182
+    cite: "worker/src/access.js:71-182; docs/DEPLOYMENT.md:42,147"
   - id: term.voice_builder.provenance_manifest
     label: contract provenance manifest
     alt_labels: [PROVENANCE.json]

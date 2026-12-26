@@ -1,0 +1,4 @@
+# Keep the bytes used by the showcase provenance hashes stable across checkouts.
+/.github/showcase.yml text eol=lf
+/README.md text eol=lf
+/docs/images/card.svg text eol=lf

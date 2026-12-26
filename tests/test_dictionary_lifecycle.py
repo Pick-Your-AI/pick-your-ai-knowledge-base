@@ -13,6 +13,26 @@ from typing import NotRequired, TypedDict
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def readme_commands(section: str) -> list[list[str]]:
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    body = readme.split(f'## {section}\n', 1)[1].split('\n## ', 1)[0]
+    code = body.split('```bash\n', 1)[1].split('\n```', 1)[0]
+    return [shlex.split(line) for line in code.splitlines() if line.strip()]
+
+
+class ReadmeSetupTests(unittest.TestCase):
+    def test_readme_uses_a_virtual_environment_for_local_checks(self):
+        install = readme_commands('Install')
+        create_venv = ['python3', '-m', 'venv', '.venv']
+        self.assertIn(create_venv, install)
+        self.assertIn(['.venv/bin/python', '-m', 'pip', 'install', 'pyyaml'],
+                      install[install.index(create_venv) + 1:])
+        quick_start = readme_commands('Quick Start')
+        self.assertEqual(2, len(quick_start))
+        for command in quick_start:
+            self.assertEqual('.venv/bin/python', command[0])
+
+
 class Concept(TypedDict):
     id: str
     pref_label: str
@@ -71,10 +91,8 @@ class DictionaryLifecycleTests(unittest.TestCase):
         self.run_gate(0)
 
     def test_readme_quick_start_rejects_a_frozen_edit(self):
-        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-        quick_start = readme.split('## Quick Start\n', 1)[1].split('\n## ', 1)[0]
-        command = next(line for line in quick_start.splitlines()
-                       if line.startswith('python3 scripts/check_dictionary.py'))
+        command = next(command for command in readme_commands('Quick Start')
+                       if command[1:2] == ['scripts/check_dictionary.py'])
         subprocess.run(
             ['git', 'update-ref', 'refs/remotes/origin/main', self.base],
             cwd=self.root, check=True, capture_output=True, text=True,
@@ -84,7 +102,7 @@ class DictionaryLifecycleTests(unittest.TestCase):
         self.write_concepts('terms.json', terms)
 
         result = subprocess.run(
-            [sys.executable, *shlex.split(command)[1:]], cwd=self.root,
+            [sys.executable, *command[1:]], cwd=self.root,
             capture_output=True, text=True, timeout=30,
         )
         self.assertEqual(1, result.returncode, result.stdout + result.stderr)

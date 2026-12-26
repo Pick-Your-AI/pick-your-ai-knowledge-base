@@ -2,6 +2,9 @@
 import hashlib
 import json
 import re
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -16,6 +19,35 @@ class ShowcaseDocsTests(unittest.TestCase):
         for path, evidence in outputs.items():
             with self.subTest(path=path):
                 self.assertEqual(evidence['sha256'], hashlib.sha256((ROOT / path).read_bytes()).hexdigest())
+
+    def test_showcase_text_hashes_survive_autocrlf_checkout(self):
+        manifest = json.loads((ROOT / 'docs/images/.showcase.json').read_text(encoding='utf-8'))
+        evidence = manifest['evidence']
+        hashes = {
+            'README.md': evidence['outputs']['README.md']['sha256'],
+            'docs/images/card.svg': evidence['outputs']['docs/images/card.svg']['sha256'],
+            '.github/showcase.yml': evidence['inputs']['override_sha256'],
+        }
+        with tempfile.TemporaryDirectory(prefix='showcase-checkout-') as temporary:
+            checkout = Path(temporary)
+            attrs = ROOT / '.gitattributes'
+            if attrs.is_file():
+                shutil.copyfile(attrs, checkout / attrs.name)
+            for path in hashes:
+                target = checkout / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, target)
+
+            git = ['git', '-c', 'core.autocrlf=true']
+            subprocess.run([*git, 'init', '-q'], cwd=checkout, check=True, capture_output=True)
+            subprocess.run([*git, 'add', '--all'], cwd=checkout, check=True, capture_output=True)
+            for path in hashes:
+                (checkout / path).unlink()
+            subprocess.run([*git, 'checkout-index', '--all'], cwd=checkout, check=True, capture_output=True)
+
+            for path, digest in hashes.items():
+                with self.subTest(path=path):
+                    self.assertEqual(digest, hashlib.sha256((checkout / path).read_bytes()).hexdigest())
 
     def test_social_preview_has_provenance_for_the_current_png(self):
         asset = 'assets/social-preview.png'

@@ -47,21 +47,24 @@ The shared reference library for **Pick Your AI** (a volunteer project that is b
 
 ## Install
 
-Use Python 3.12 or later and install PyYAML for dictionary and hand-back validation.
+Use Python 3.12 or later and install PyYAML in a virtual environment for dictionary and hand-back validation. On Debian or Ubuntu, install the `python3-venv` package if your Python is missing virtual environment support.
 
 ```bash
 git clone https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base.git
 cd pick-your-ai-knowledge-base
-python3 -m pip install pyyaml
+python3 -m venv .venv
+.venv/bin/python -m pip install pyyaml
 ```
+
+On Windows, create the environment with `py -3 -m venv .venv` and use `.\.venv\Scripts\python.exe` in place of `.venv/bin/python` for installation and Quick Start.
 
 ## Quick Start
 
 Check frozen concepts against `origin/main` and verify vocabulary hand-back CODEOWNERS coverage locally.
 
 ```bash
-python3 scripts/check_dictionary.py --base origin/main
-python3 -m unittest discover -s tests -v
+.venv/bin/python scripts/check_dictionary.py --base origin/main
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 ## Usage

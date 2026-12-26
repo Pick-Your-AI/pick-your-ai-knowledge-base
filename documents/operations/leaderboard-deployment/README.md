@@ -103,7 +103,7 @@ In `Pick-Your-AI/pick-your-ai-leaderboard` → **Settings → Environments → `
 | `PRODUCTION_URL` | `https://leaderboard.pickyour.ai` |
 | `GODADDY_HOST` | `[server address]` |
 | `GODADDY_PORT` | `22` |
-| `GODADDY_USERNAME` | `[hosting account]` |
+| `GODADDY_USERNAME` | `[account name]` |
 
 #### Repository variable (repository level, not inside `production`)
 
@@ -179,4 +179,4 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-Copy of [docs/DEPLOYMENT.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/DEPLOYMENT.md) in `pick-your-ai-leaderboard`, version `dffe842`. The original is the official version.
+Copy of [docs/DEPLOYMENT.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/DEPLOYMENT.md) in `pick-your-ai-leaderboard`, version `4c8b92c`. The original is the official version.

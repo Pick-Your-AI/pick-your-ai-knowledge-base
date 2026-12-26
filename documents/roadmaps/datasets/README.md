@@ -16,4 +16,4 @@ Local delivery milestones for `Pick-Your-AI/pick-your-ai-datasets`, grounded in 
 
 ---
 
-Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/ROADMAP.md) in `pick-your-ai-datasets`, version `7e4b8b7`. The original is the official version.
+Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/ROADMAP.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

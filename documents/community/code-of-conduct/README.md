@@ -41,4 +41,4 @@ Owners may update this document. Proposed changes go through a pull request.
 
 ---
 
-Copy of [CODE_OF_CONDUCT.md](https://github.com/Pick-Your-AI/.github/blob/main/CODE_OF_CONDUCT.md) in `.github`, version `b31b600`. The original is the official version.
+Copy of [CODE_OF_CONDUCT.md](https://github.com/Pick-Your-AI/.github/blob/main/CODE_OF_CONDUCT.md) in `.github`, version `5421875`. The original is the official version.

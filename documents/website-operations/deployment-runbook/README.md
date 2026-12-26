@@ -120,4 +120,4 @@ Prefer the `workflow_dispatch` rollback over manual `activate`, so GitHub record
 
 ---
 
-Copy of [docs/operations/deployment-runbook.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/deployment-runbook.md) in `pick-your-ai-website`, version `5ca0c53`. The original is the official version.
+Copy of [docs/operations/deployment-runbook.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/deployment-runbook.md) in `pick-your-ai-website`, version `cee33db`. The original is the official version.

@@ -35,4 +35,4 @@ Link follow-up issues and actual accepted ownership. Sensitive incidents follow 
 
 ---
 
-Copy of [templates/correction-event.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/correction-event.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [templates/correction-event.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/correction-event.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

@@ -85,4 +85,4 @@ Completing this record does not automatically update an opportunity, mark a rese
 
 ---
 
-Copy of [templates/sponsorship-neutrality-review.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/sponsorship-neutrality-review.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/sponsorship-neutrality-review.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/sponsorship-neutrality-review.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

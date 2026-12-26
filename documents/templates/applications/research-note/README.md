@@ -45,4 +45,4 @@ Exact artifact/version, consumer, actual review reference or pending decision.
 
 ---
 
-Copy of [templates/research-note.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/templates/research-note.md) in `pick-your-ai-applications`, version `87fa787`. The original is the official version.
+Copy of [templates/research-note.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/templates/research-note.md) in `pick-your-ai-applications`, version `432bc90`. The original is the official version.

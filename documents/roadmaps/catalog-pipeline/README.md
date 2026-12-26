@@ -19,4 +19,4 @@ The Knowledge-Base hand-back should point to these local paths and retain propos
 
 ---
 
-Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/ROADMAP.md) in `pick-your-ai-catalog-pipeline`, version `4ea80a1`. The original is the official version.
+Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/ROADMAP.md) in `pick-your-ai-catalog-pipeline`, version `c5e8d28`. The original is the official version.

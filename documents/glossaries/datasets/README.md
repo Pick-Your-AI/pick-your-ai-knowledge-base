@@ -35,7 +35,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.Artifact`
 - **Definition:** A publisher-named, citable collection of examples that is meaningful without reference to any single scoring protocol, identified by `dataset.<slug>` (`kind: "dataset"`). Metadata only; contents are never stored in this repository.
 - **Datatype / Pattern:** `identifier` (`dataset\.[a-z0-9][a-z0-9._-]*`)
-- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L30-L32), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L63-L79), [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L10-L19)
+- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L30-L32), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L65-L81), [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L10-L19)
 - **Not to confuse with:** `term.benchmark.suite`, `term.dataset.version`, `term.dataset.split`
 
 #### `term.dataset.version`
@@ -43,7 +43,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.Artifact`
 - **Definition:** A publisher-labelled state of a dataset (or an immutable host revision when the publisher provides no label), identified by `<record_id>@<version_label>`; re-hosts of identical content use a `mirrors` relationship rather than a new version.
 - **Datatype / Pattern:** `identifier` (`(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*@[A-Za-z0-9._+-]+`)
-- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L33), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L80-L112), [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L101-L115)
+- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L33), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L82-L114), [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L101-L115)
 - **Not to confuse with:** `term.dataset.dataset`, `term.dataset.unversioned`
 
 #### `term.dataset.split`
@@ -51,7 +51,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.Artifact`
 - **Definition:** A named partition (e.g., `train`, `validation`, `test`) scoped inside exactly one dataset or benchmark version (`split_id` pattern `[a-z0-9][a-z0-9._-]*`). A partition released as its own standalone citable artifact is a separate `dataset` linked via `subset_of`.
 - **Datatype / Pattern:** `object` (`split_id`, `name`, `size`)
-- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L34), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L113-L135), [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L138-L184)
+- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L34), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L115-L137), [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L138-L184)
 - **Not to confuse with:** `term.dataset.dataset`, `term.dataset.relationship`
 
 #### `term.dataset.split_size`
@@ -59,7 +59,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.Measurement`
 - **Definition:** Reported item count `{value, unit}` for a single split (`value` integer >= 0 or `null`, `unit` non-empty string such as `"examples"`). An unknown split size must be recorded as `null`, never `0`.
 - **Datatype:** `object` (`{value: integer|null, unit: string}`)
-- **Cite:** [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L151-L175), [`examples/synthetic-dataset-record.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/examples/synthetic-dataset-record.json#L20-L21), [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L19)
+- **Cite:** [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L151-L175), [`examples/synthetic-dataset-record.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/examples/synthetic-dataset-record.json#L20-L21), [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L21)
 - **Not to confuse with:** `term.model.parameters`, `term.status.unknown`
 
 #### `term.dataset.unversioned`
@@ -67,7 +67,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.Status`
 - **Definition:** Boolean version flag (`unversioned: true` paired with `version_label: null`) marking a reference without a publisher version label or immutable revision; ambiguous by definition and rejected by publication gates.
 - **Datatype:** `boolean`
-- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L17), [`docs/PUBLICATION_POLICY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md#L9), [`scripts/validate_catalog.py`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/scripts/validate_catalog.py#L89-L96)
+- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L19), [`docs/PUBLICATION_POLICY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md#L9), [`scripts/validate_catalog.py`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/scripts/validate_catalog.py#L89-L96)
 - **Not to confuse with:** `term.dataset.version`
 
 #### `term.benchmark.suite`
@@ -75,28 +75,28 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.Artifact`
 - **Definition:** A named evaluation instrument with a described task, a stated scoring or grading protocol, and a citable description (`kind: "benchmark"`, ID `benchmark.<slug>`). Distinct from the `Evaluation Benchmark` category value and from individual runs/scores.
 - **Datatype / Pattern:** `identifier` (`benchmark\.[a-z0-9][a-z0-9._-]*`)
-- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L35), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L137-L154), [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L10-L19)
+- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L35), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L139-L156), [`schemas/dataset-record.schema.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/schemas/dataset-record.schema.json#L10-L19)
 - **Not to confuse with:** `term.dataset.dataset`, `term.dataset.category`, `term.benchmark.run`, `term.measurement.benchmark_result`
 
 #### `term.benchmark.run`
 - **Label:** `benchmark run`
 - **Upper class:** `upper.Activity`
 - **Definition:** One evaluation event of a specific system on a specific benchmark version under a stated harness and protocol. Owned outside `pick-your-ai-datasets` and referenced only (never stored in catalog records).
-- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L36-L41), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L155-L173)
+- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L36-L41), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L157-L175)
 - **Not to confuse with:** `term.benchmark.suite`, `term.measurement.benchmark_result`
 
 #### `term.measurement.benchmark_result`
 - **Label:** `benchmark result`
 - **Upper class:** `upper.Measurement`
 - **Definition:** A reported score or measurement attributed to a `benchmark run`, benchmark version, split, metric definition, and evaluated system. Owned by the benchmark or reporting publication and never stored in this repository.
-- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L37-L41), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L174-L186)
+- **Cite:** [`docs/TAXONOMY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md#L37-L41), [`docs/charter.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md#L176-L188)
 - **Not to confuse with:** `term.benchmark.suite`, `term.benchmark.run`
 
 #### `term.benchmark.comparability`
 - **Label:** `benchmark comparability`
 - **Upper class:** `upper.Rule`
 - **Definition:** Evaluation-integrity rule stating that two benchmark results are comparable only when they share the exact same benchmark version, split, metric definition, harness, and aggregation (`DATA-08.03`); non-comparable results must never be ranked together.
-- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L28-L30), [`docs/PUBLICATION_POLICY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md#L28)
+- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L30-L32), [`docs/PUBLICATION_POLICY.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/PUBLICATION_POLICY.md#L28)
 - **Not to confuse with:** `term.measurement.benchmark_result`
 
 #### `term.identifier.record_id`
@@ -200,7 +200,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.Status`
 - **Definition:** Four-level ordinal epistemic grade (`Unverified`, `Low`, `Medium`, `High`) attached to a specific claim about a specific version, reflecting whether publisher primary sources and independent corroboration were checked.
 - **Datatype:** `enum`
-- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L3-L13), [`planning/project-backlog.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/project-backlog.json#L135-L143)
+- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L5-L15), [`planning/project-backlog.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/project-backlog.json#L135-L143)
 
 #### `term.evidence.freshness`
 - **Label:** `source freshness`
@@ -236,7 +236,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.Measurement`
 - **Definition:** Named, dated count against which a `planning/coverage-matrix.json` row's candidate and accepted record coverage is measured. Remains `null` until counted from a cited `denominator_source` on `denominator_counted_on`; uncounted is never `0`.
 - **Datatype:** `integer|null`
-- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L24-L27), [`planning/coverage-matrix.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/coverage-matrix.json#L14-L21)
+- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L26-L29), [`planning/coverage-matrix.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/coverage-matrix.json#L14-L21)
 
 #### `term.data.synthetic`
 - **Label:** `synthetic fixture flag` (alt: `synthetic`)
@@ -249,7 +249,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Label:** `unknown value` (alt: `not assessed`, `not counted`)
 - **Upper class:** `upper.Status`
 - **Definition:** Explicit representation of missing or unverified evidence (`"unknown"`, `"Not Assessed"`, `"Not Collected"`, or `null`). Never coerced to `0`, `false`, `allowed`, or complete coverage.
-- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L19-L26), [`AGENTS.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/AGENTS.md#L24)
+- **Cite:** [`docs/RESEARCH_METHOD.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md#L21-L28), [`AGENTS.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/AGENTS.md#L24)
 
 ### Review, Roles & Planning (`WorkItem` kept separate from domain data)
 
@@ -271,7 +271,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Label:** `decision role` (alt: `proposer`, `independent reviewer`, `approver`)
 - **Upper class:** `upper.Role`
 - **Definition:** Functional governance role (`Proposer`, `Independent reviewer`, `Approver`) separate from GitHub access roles (`Contributor`, `Early contributor`, `Maintainer`, `Organization admin`). An `Approver` must be a person (never an automation account) and neither the proposer nor the PR author.
-- **Cite:** [`docs/GOVERNANCE.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L12-L40), [`docs/GOVERNANCE.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L75-L103)
+- **Cite:** [`docs/GOVERNANCE.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L14-L42), [`docs/GOVERNANCE.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L77-L105)
 
 #### `term.work.work_package`
 - **Label:** `work package` (alt: `DATA-NN.NN`)
@@ -285,7 +285,7 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 - **Upper class:** `upper.WorkItem`
 - **Definition:** Governance decision record in `planning/decision-register.json` with status `proposed`, `accepted`, `superseded`, or `rejected`, `evidence` pointers, and `acceptance_requirement`. Kept in the planning/governance module outside product/dataset checks.
 - **Datatype / Pattern:** `identifier` (`DEC-\d{3}`)
-- **Cite:** [`docs/GOVERNANCE.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L105-L126), [`planning/decision-register.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/decision-register.json#L1-L115)
+- **Cite:** [`docs/GOVERNANCE.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md#L107-L128), [`planning/decision-register.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/decision-register.json#L1-L115)
 
 ---
 
@@ -332,4 +332,4 @@ Every concept below is grounded in files on `main`, attached to one `upper.*` cl
 
 ---
 
-Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/GLOSSARY.md) in `pick-your-ai-datasets`, version `7e4b8b7`. The original is the official version.
+Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/GLOSSARY.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

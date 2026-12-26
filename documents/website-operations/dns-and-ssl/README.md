@@ -51,7 +51,7 @@ Added 2026-12-10. Both domains send visitors to the matching page on `pickyour.a
 - **Before:** registered at GoDaddy on 2026-12-09, parked on GoDaddy nameservers, no working HTTPS.
 - **After:** each domain is its own Cloudflare zone in the same account as `pickyour.ai`, on `arya.ns.cloudflare.com` and `bart.ns.cloudflare.com`. Universal SSL covers the apex and one level of subdomain.
 - **Why redirect:** serving the site on three hosts would split saved builds (kept in each host's `localStorage`) and search ranking.
-- **DNS:** the apex and `*` point at placeholder addresses (`[server address]`, `100::`) and `www` is a CNAME to the apex, all proxied. There is no origin behind these zones: a Redirect Rule answers at the edge. Turning the proxy off breaks the domain, and nothing needs adding to cPanel or `public/.htaccess`.
+- **DNS:** the apex and `*` point at placeholder addresses (`192.0.2.1`, `100::`) and `www` is a CNAME to the apex, all proxied. There is no origin behind these zones: a Redirect Rule answers at the edge. Turning the proxy off breaks the domain, and nothing needs adding to cPanel or `public/.htaccess`.
 - **New subdomains:** a subdomain added to `pickyour.ai` works on both alias domains with no extra change. Deeper names (`a.b.pickyour.si`) get no certificate.
 - **Email:** MX is `mail.pickyour.ai`. Mail is delivered once the domain is added as a domain alias in SmarterMail: done for `pickyoursi.com`, **still pending for `pickyour.si`** (its mail is refused until then). Receive only: SPF (`-all`) and DMARC (`p=reject`) tell other servers to reject mail sent from these domains, so send from `@pickyour.ai`.
 
@@ -108,4 +108,4 @@ The CSP blocks both, which is intended (no third-party trackers), but they show 
 
 ---
 
-Copy of [docs/operations/dns-and-ssl.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/dns-and-ssl.md) in `pick-your-ai-website`, version `5ca0c53`. The original is the official version.
+Copy of [docs/operations/dns-and-ssl.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/dns-and-ssl.md) in `pick-your-ai-website`, version `cee33db`. The original is the official version.

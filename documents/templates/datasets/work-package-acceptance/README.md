@@ -15,4 +15,4 @@ Download: [PDF](Pick-Your-AI-Datasets-Work-Package-Acceptance-Template.pdf) · [
 
 ---
 
-Copy of [templates/work-package-acceptance.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/work-package-acceptance.md) in `pick-your-ai-datasets`, version `7e4b8b7`. The original is the official version.
+Copy of [templates/work-package-acceptance.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/work-package-acceptance.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

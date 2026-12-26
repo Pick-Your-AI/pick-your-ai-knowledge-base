@@ -5,7 +5,7 @@ def add(group,repo,path,name,title=None): DOCS.append((group,name,title,repo,pat
 for p,n,t in [('CONTRIBUTING.md','contributing','Contributing'),('CODE_OF_CONDUCT.md','code-of-conduct',None),('SECURITY.md','security-policy','Security policy — organization files'),('SUPPORT.md','support','Support and decisions'),('docs/governance/ESCALATION.md','escalation','Escalation and current responsibility'),('docs/NAMING.md','naming-register',None)]: add('community','.github',p,n,t)
 add('getting-started','Knowledge-Base','_MeMyselfandI/START-HERE.md','start-here')
 add('getting-started','Knowledge-Base','_MeMyselfandI/community/how-to-contribute.md','how-to-contribute')
-add('getting-started','Knowledge-Base','documents/build/sources/user-onboarding.md','user-onboarding','User onboarding')
+add('getting-started','Knowledge-Base','documents/sources/user-onboarding.md','user-onboarding','User onboarding')
 add('getting-started',R+'volunteers','docs/volunteer-guide.md','volunteer-guide')
 add('getting-started',R+'volunteers','docs/conduct.md','volunteer-conduct')
 S=R+'sustainability'

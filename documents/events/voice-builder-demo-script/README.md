@@ -196,4 +196,4 @@ Each step: what to say, what to click if not speaking, and what to point at. "Nu
 
 ---
 
-Copy of [docs/DEMO_SCRIPT.md](https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/docs/DEMO_SCRIPT.md) in `pick-your-ai-voice-builder`, version `2125acc`. The original is the official version.
+Copy of [docs/DEMO_SCRIPT.md](https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/docs/DEMO_SCRIPT.md) in `pick-your-ai-voice-builder`, version `72ad961`. The original is the official version.

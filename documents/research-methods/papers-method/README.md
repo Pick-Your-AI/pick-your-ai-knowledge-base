@@ -57,4 +57,4 @@ Offline checks can reject malformed identities, broken local references, invalid
 
 ---
 
-Copy of [docs/RESEARCH_METHOD.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/docs/RESEARCH_METHOD.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [docs/RESEARCH_METHOD.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/docs/RESEARCH_METHOD.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

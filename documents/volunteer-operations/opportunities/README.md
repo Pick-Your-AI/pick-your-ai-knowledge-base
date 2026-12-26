@@ -18,4 +18,4 @@ No confirmed recruiting capacity is recorded yet. You can submit an expression o
 
 ---
 
-Copy of [docs/opportunities.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/opportunities.md) in `pick-your-ai-volunteers`, version `46a777a`. The original is the official version.
+Copy of [docs/opportunities.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/opportunities.md) in `pick-your-ai-volunteers`, version `38f648f`. The original is the official version.

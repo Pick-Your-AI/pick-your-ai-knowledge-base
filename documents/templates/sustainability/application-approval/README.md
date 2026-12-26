@@ -79,4 +79,4 @@ Unfilled values do not imply approval. The [synthetic unapproved walkthrough](ht
 
 ---
 
-Copy of [templates/application-approval.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/application-approval.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/application-approval.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/application-approval.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

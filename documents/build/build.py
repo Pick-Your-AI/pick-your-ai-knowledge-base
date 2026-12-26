@@ -82,13 +82,15 @@ def absolute(url,repo,path,img=False):
 def one(doc):
     group,name,title,repo,path=doc; src=CL/repo/path
     t=src.read_text(); sha=sh('git','-C',str(CL/repo),'log','-1','--format=%h','--',path).strip()
-    # Leave server addresses and hosting account paths out of the copies.
-    if True:
-        for acct in set(re.findall(r'/home/([a-z0-9]{6,})\b',t)+re.findall(r'`([a-z0-9]{8,})` (?:@|cPanel)',t)): t=re.sub(rf'/home/{acct}\b','~',t); t=re.sub(rf'\b{acct}\b','[hosting account]',t)
-        t=re.sub(r'\b(?!127\.|10\.|0\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:\d{1,3}\.){3}\d{1,3}\b(?!\.\d)','[server address]',t); t=re.sub(r'SHA256:\S+?(?=`)','[host key]',t)
-        t=re.sub(r'(GODADDY_USER(?:NAME)?`?\s*\|[^|\n]*\|\s*)`[^`]+`',r'\1`[account name]`',t)
+    if not sha: raise ValueError(f'no committed git history for {repo}/{path}; commit the source file before building')
+    # Leave server addresses, hosting account names and host keys out of the copies.
+    accts=set(re.findall(r'/home/([a-z0-9]{6,})/public_html\b',t)+re.findall(r'`([a-z0-9]{8,})` (?:@|cPanel)',t))
+    t=re.sub(r'\b(?!127\.|10\.|0\.|192\.168\.|192\.0\.2\.|198\.51\.100\.|203\.0\.113\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:\d{1,3}\.){3}\d{1,3}\b(?!\.\d)','[server address]',t)
+    t=re.sub(r'SHA256:\S+?(?=`)','[host key]',t)
+    for acct in accts: t=re.sub(rf'/home/{acct}\b','~',t); t=re.sub(rf'\b{acct}\b','[hosting account]',t)
+    t=re.sub(r'(GODADDY_USER(?:NAME)?`?\s*\|(?:[^`|\n]*\|)?\s*)`[^`]+`',r'\1`[account name]`',t)
     t=re.sub(r'^---\n.*?\n---\n','',t,flags=re.S) if t.startswith('---\n') else t
-    fences=re.split(r'(^```.*?^```[^\n]*$|^~~~.*?^~~~[^\n]*$)',t,flags=re.S|re.M)
+    fences=re.split(r'(^[ \t]*```.*?^[ \t]*```[^\n]*$|^[ \t]*~~~.*?^[ \t]*~~~[^\n]*$)',t,flags=re.S|re.M)
     for i in range(0,len(fences),2):
         s=re.sub(r'<!--.*?-->','',fences[i],flags=re.S); s=re.sub(r'<script.*?</script>','',s,flags=re.S|re.I)
         s=re.sub(r'(`[^`\n]*`)|<(/?)(?!(?:a|b|i|u|em|strong|code|kbd|sub|sup|br|hr|p|div|span|img|picture|source|details|summary|table|thead|tbody|tr|td|th|ul|ol|li|h[1-6]|pre|blockquote|dl|dt|dd|small|mark|ins|del|s|abbr|figure|figcaption|video|audio|wbr)\b)([A-Za-z][\w.:-]*)>',lambda m:m[1] or f'&lt;{m[2]}{m[3]}&gt;',s)
@@ -136,7 +138,8 @@ def main():
     if not only:
         out=['# Documents','','Branded copies of Pick Your AI\'s standard documents. Each original stays in its own repository and is the official version.','']
         last=None
-        for d in DOCS:
+        order=list(dict.fromkeys(d[0] for d in DOCS))
+        for d in sorted(DOCS,key=lambda d:order.index(d[0])):
             r=done.get((d[0],d[1]))
             if not r: continue
             if r[0]!=last:

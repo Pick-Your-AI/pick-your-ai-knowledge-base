@@ -75,4 +75,4 @@ The parent [research audit](https://github.com/Pick-Your-AI/pick-your-ai-researc
 
 ---
 
-Copy of [docs/charter.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/charter.md) in `pick-your-ai-catalog-pipeline`, version `4ea80a1`. The original is the official version.
+Copy of [docs/charter.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/charter.md) in `pick-your-ai-catalog-pipeline`, version `c5e8d28`. The original is the official version.

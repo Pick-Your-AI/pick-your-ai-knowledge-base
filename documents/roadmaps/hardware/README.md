@@ -21,4 +21,4 @@ Dated prices and GPU-hour rates continue in [PR #6](https://github.com/Pick-Your
 
 ---
 
-Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-hardware/blob/main/ROADMAP.md) in `pick-your-ai-hardware`, version `3bce0f6`. The original is the official version.
+Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-hardware/blob/main/ROADMAP.md) in `pick-your-ai-hardware`, version `fddd8c6`. The original is the official version.

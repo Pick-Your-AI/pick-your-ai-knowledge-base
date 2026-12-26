@@ -89,4 +89,4 @@ The provider's maximum award, credit face value, prepared report and a completed
 
 ---
 
-Copy of [templates/award-report.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/award-report.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/award-report.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/award-report.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

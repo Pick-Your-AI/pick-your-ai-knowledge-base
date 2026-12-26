@@ -43,4 +43,4 @@ Name the follow-up issue/owner for each gap. Link confirmed handoff reviews; do 
 
 ---
 
-Copy of [templates/research-note.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/templates/research-note.md) in `pick-your-ai-research`, version `1bf6b26`. The original is the official version.
+Copy of [templates/research-note.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/templates/research-note.md) in `pick-your-ai-research`, version `bfc802d`. The original is the official version.

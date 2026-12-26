@@ -61,4 +61,4 @@ Publication, offline schema validation and a completed template are not independ
 
 ---
 
-Copy of [templates/freshness-review.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/freshness-review.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/freshness-review.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/freshness-review.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

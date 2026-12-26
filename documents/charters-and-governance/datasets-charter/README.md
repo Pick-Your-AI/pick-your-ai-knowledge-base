@@ -207,4 +207,4 @@ path are defined in [GOVERNANCE.md](https://github.com/Pick-Your-AI/pick-your-ai
 
 ---
 
-Copy of [docs/charter.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md) in `pick-your-ai-datasets`, version `7e4b8b7`. The original is the official version.
+Copy of [docs/charter.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

@@ -22,4 +22,4 @@ The local [AGENTS.md](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/
 
 ---
 
-Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/ROADMAP.md) in `pick-your-ai-cloud-agents`, version `1d5ae8c`. The original is the official version.
+Copy of [ROADMAP.md](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/ROADMAP.md) in `pick-your-ai-cloud-agents`, version `ce30d67`. The original is the official version.

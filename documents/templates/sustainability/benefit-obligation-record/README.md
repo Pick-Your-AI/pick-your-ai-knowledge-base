@@ -96,4 +96,4 @@ Use the [award report](https://github.com/Pick-Your-AI/pick-your-ai-sustainabili
 
 ---
 
-Copy of [templates/benefit-obligation-record.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/benefit-obligation-record.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/benefit-obligation-record.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/benefit-obligation-record.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

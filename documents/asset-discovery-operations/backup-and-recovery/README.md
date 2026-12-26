@@ -8,4 +8,4 @@ Define backups and retention for PostgreSQL, raw object references, signed deplo
 
 ---
 
-Copy of [docs/operations/backup-and-recovery.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/backup-and-recovery.md) in `universal-asset-discovery`, version `5a6ae00`. The original is the official version.
+Copy of [docs/operations/backup-and-recovery.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/backup-and-recovery.md) in `universal-asset-discovery`, version `8acfb12`. The original is the official version.

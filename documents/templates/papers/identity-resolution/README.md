@@ -35,4 +35,4 @@ Record actual reviewer, reviewed commit, source scope, decision date, accepted l
 
 ---
 
-Copy of [templates/identity-resolution.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/identity-resolution.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [templates/identity-resolution.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/identity-resolution.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

@@ -78,4 +78,4 @@ This mapping preserves the existing IDs without asserting that the draft hierarc
 
 ---
 
-Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/GLOSSARY.md) in `pick-your-ai-research`, version `1bf6b26`. The original is the official version.
+Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/GLOSSARY.md) in `pick-your-ai-research`, version `bfc802d`. The original is the official version.

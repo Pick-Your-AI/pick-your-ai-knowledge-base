@@ -128,4 +128,4 @@ Run the repository's required Python planning, unit and generated-document check
 
 ---
 
-Copy of [docs/metric-recognition-policy.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/metric-recognition-policy.md) in `pick-your-ai-leaderboard`, version `f42949b`. The original is the official version.
+Copy of [docs/metric-recognition-policy.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/metric-recognition-policy.md) in `pick-your-ai-leaderboard`, version `4c8b92c`. The original is the official version.

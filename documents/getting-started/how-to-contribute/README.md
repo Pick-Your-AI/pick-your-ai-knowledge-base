@@ -56,4 +56,4 @@ From the org [CONTRIBUTING](https://github.com/Pick-Your-AI/.github/blob/main/CO
 
 ---
 
-Copy of [_MeMyselfandI/community/how-to-contribute.md](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/_MeMyselfandI/community/how-to-contribute.md) in `Knowledge-Base`, version `c8ad9c0`. The original is the official version.
+Copy of [_MeMyselfandI/community/how-to-contribute.md](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/_MeMyselfandI/community/how-to-contribute.md) in `Knowledge-Base`, version `de48464`. The original is the official version.

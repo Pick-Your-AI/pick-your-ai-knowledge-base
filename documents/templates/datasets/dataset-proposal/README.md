@@ -21,4 +21,4 @@ Do not paste dataset contents, samples, personal data or credentials.
 
 ---
 
-Copy of [templates/dataset-proposal.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/dataset-proposal.md) in `pick-your-ai-datasets`, version `7e4b8b7`. The original is the official version.
+Copy of [templates/dataset-proposal.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/dataset-proposal.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

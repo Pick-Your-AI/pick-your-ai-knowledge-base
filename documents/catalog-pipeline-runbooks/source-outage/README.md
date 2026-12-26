@@ -24,4 +24,4 @@ No universal retry budget, freshness TTL, coverage denominator, SLO, external no
 
 ---
 
-Copy of [docs/runbooks/source-outage.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/runbooks/source-outage.md) in `pick-your-ai-catalog-pipeline`, version `4ea80a1`. The original is the official version.
+Copy of [docs/runbooks/source-outage.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/runbooks/source-outage.md) in `pick-your-ai-catalog-pipeline`, version `c5e8d28`. The original is the official version.

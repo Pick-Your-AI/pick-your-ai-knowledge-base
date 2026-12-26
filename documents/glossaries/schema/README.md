@@ -25,4 +25,4 @@ Basis: **defined** = this repository states the meaning; **named** = the word is
 
 ---
 
-Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/main/GLOSSARY.md) in `pick-your-ai-schema`, version `668db30`. The original is the official version.
+Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/main/GLOSSARY.md) in `pick-your-ai-schema`, version `906f3ea`. The original is the official version.

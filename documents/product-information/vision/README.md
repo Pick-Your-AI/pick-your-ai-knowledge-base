@@ -48,4 +48,4 @@ repositories. Merged proposals are not automatically published production data.
 
 ---
 
-Copy of [docs/vision.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/vision.md) in `pick-your-ai-research`, version `713d220`. The original is the official version.
+Copy of [docs/vision.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/vision.md) in `pick-your-ai-research`, version `bfc802d`. The original is the official version.

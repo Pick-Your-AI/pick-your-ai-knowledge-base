@@ -115,4 +115,4 @@ None required. This policy governs review inside this repository and changes no 
 
 ---
 
-Copy of [docs/REVIEW_POLICY.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/REVIEW_POLICY.md) in `pick-your-ai-applications`, version `9a1deaf`. The original is the official version.
+Copy of [docs/REVIEW_POLICY.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/REVIEW_POLICY.md) in `pick-your-ai-applications`, version `432bc90`. The original is the official version.

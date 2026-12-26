@@ -115,4 +115,4 @@ The source disposition offered is acceptance after that actual review. The synth
 
 ---
 
-Copy of [docs/workflow-and-authorization.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/workflow-and-authorization.md) in `pick-your-ai-sustainability`, version `041c08f`. The original is the official version.
+Copy of [docs/workflow-and-authorization.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/workflow-and-authorization.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

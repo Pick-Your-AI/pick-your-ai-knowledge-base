@@ -153,4 +153,4 @@ register change together; a change to one without the other is incomplete.
 
 ---
 
-Copy of [docs/GOVERNANCE.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md) in `pick-your-ai-datasets`, version `7e4b8b7`. The original is the official version.
+Copy of [docs/GOVERNANCE.md](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md) in `pick-your-ai-datasets`, version `0bdc680`. The original is the official version.

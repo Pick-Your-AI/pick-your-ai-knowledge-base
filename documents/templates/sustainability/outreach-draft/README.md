@@ -27,4 +27,4 @@ Before sending: verify recipient, current program/terms, applicant authority, ev
 
 ---
 
-Copy of [templates/outreach-draft.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/outreach-draft.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [templates/outreach-draft.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/outreach-draft.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

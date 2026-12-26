@@ -41,4 +41,4 @@ Use a reproducible, bounded method: queries, sources, date, language and region,
 
 ---
 
-Copy of [docs/RESEARCH_METHOD.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/RESEARCH_METHOD.md) in `pick-your-ai-applications`, version `87fa787`. The original is the official version.
+Copy of [docs/RESEARCH_METHOD.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/RESEARCH_METHOD.md) in `pick-your-ai-applications`, version `432bc90`. The original is the official version.

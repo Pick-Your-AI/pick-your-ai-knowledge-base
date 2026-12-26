@@ -49,4 +49,4 @@ curl -sI --resolve "pickyour.ai:443:$GODADDY_HOST" https://pickyour.ai/   # expe
 
 ---
 
-Copy of [docs/operations/troubleshooting.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/troubleshooting.md) in `pick-your-ai-website`, version `5ca0c53`. The original is the official version.
+Copy of [docs/operations/troubleshooting.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/troubleshooting.md) in `pick-your-ai-website`, version `cee33db`. The original is the official version.

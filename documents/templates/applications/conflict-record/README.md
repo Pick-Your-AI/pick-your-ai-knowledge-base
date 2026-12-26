@@ -87,4 +87,4 @@ Sensitive vulnerability data, secrets, private customer information and restrict
 
 ---
 
-Copy of [templates/conflict-record.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/templates/conflict-record.md) in `pick-your-ai-applications`, version `87fa787`. The original is the official version.
+Copy of [templates/conflict-record.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/templates/conflict-record.md) in `pick-your-ai-applications`, version `432bc90`. The original is the official version.

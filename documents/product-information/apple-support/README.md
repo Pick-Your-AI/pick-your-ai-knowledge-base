@@ -127,4 +127,4 @@ no private reporting destination.
 
 ---
 
-Copy of [SUPPORT.md](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/SUPPORT.md) in `pick-your-ai-apple`, version `67d8e0c`. The original is the official version.
+Copy of [SUPPORT.md](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/SUPPORT.md) in `pick-your-ai-apple`, version `fa027ea`. The original is the official version.

@@ -8,4 +8,4 @@ For incomplete inventory, confirm enrollment scope, current collector policy, su
 
 ---
 
-Copy of [docs/operations/troubleshooting.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/troubleshooting.md) in `universal-asset-discovery`, version `5a6ae00`. The original is the official version.
+Copy of [docs/operations/troubleshooting.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/troubleshooting.md) in `universal-asset-discovery`, version `8acfb12`. The original is the official version.

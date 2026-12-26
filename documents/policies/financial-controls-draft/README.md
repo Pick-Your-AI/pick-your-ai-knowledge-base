@@ -144,4 +144,4 @@ The remaining actual operating decisions are entity/host selection, applicable a
 
 ---
 
-Copy of [docs/operations/financial-controls-draft.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations/financial-controls-draft.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [docs/operations/financial-controls-draft.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations/financial-controls-draft.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.

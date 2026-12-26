@@ -51,10 +51,12 @@ The [donation-channel comparison](https://github.com/Pick-Your-AI/pick-your-ai-s
 
 ## Known calendar facts
 
+NLnet opened its second Restack and CodeSupply calls on November 3, 2026, when the first calls closed. The second-call deadlines below were verified December 14 against the program pages and [NLnet’s dated announcement](https://nlnet.nl/news/2026/20261103-call.html).
+
 | Record | Published external date | Qualification consequence |
 |---|---|---|
-| [NLnet Restack](https://nlnet.nl/restack/) | 2026-11-03 at 12:00 CET (11:00 UTC) | Ordinary AI-builder scope excluded; date does not create immediate action |
-| [NLnet CodeSupply](https://nlnet.nl/codesupply/) | 2026-11-03 at 12:00 CET (11:00 UTC) | Scope, contributor and application gates unresolved |
+| [NLnet Restack](https://nlnet.nl/restack/) | 2027-01-03 at 12:00 CET (11:00 UTC) | Ordinary AI-builder scope excluded; date does not create immediate action |
+| [NLnet CodeSupply](https://nlnet.nl/codesupply/) | 2027-01-03 at 12:00 CET (11:00 UTC) | Scope, contributor and application gates unresolved |
 | [NSF PESOSE](https://www.nsf.gov/funding/opportunities/pesose-pathways-enable-secure-open-source-ecosystems/nsf26-506/solicitation) | 2027-03-02 at 17:00 submitting organization local time | Eligible organization/PI path unverified |
 
 Closed programs, invitations and recognition-only routes remain visible in the register. No P0 is inferred from a deadline without eligible scope and feasible capacity. Internal action dates and people assignments remain null.
@@ -101,4 +103,4 @@ The Google and NSF rows now match the proposed canonical receiving records, with
 
 ---
 
-Copy of [docs/funding-pipeline.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding-pipeline.md) in `pick-your-ai-sustainability`, version `041c08f`. The original is the official version.
+Copy of [docs/funding-pipeline.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding-pipeline.md) in `pick-your-ai-sustainability`, version `141415d`. The original is the official version.

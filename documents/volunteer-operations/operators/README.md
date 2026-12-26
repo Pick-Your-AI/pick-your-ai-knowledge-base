@@ -34,4 +34,4 @@ Read the [v2 identity, consent and migration contract](https://github.com/Pick-Y
 
 ---
 
-Copy of [docs/operators.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/operators.md) in `pick-your-ai-volunteers`, version `46a777a`. The original is the official version.
+Copy of [docs/operators.md](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/operators.md) in `pick-your-ai-volunteers`, version `38f648f`. The original is the official version.

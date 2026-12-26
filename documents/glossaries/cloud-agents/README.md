@@ -36,4 +36,4 @@ Routing dispositions such as unresolved, vacant, pending-acceptance and inaccess
 
 ---
 
-Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/GLOSSARY.md) in `pick-your-ai-cloud-agents`, version `1d5ae8c`. The original is the official version.
+Copy of [GLOSSARY.md](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/GLOSSARY.md) in `pick-your-ai-cloud-agents`, version `ce30d67`. The original is the official version.

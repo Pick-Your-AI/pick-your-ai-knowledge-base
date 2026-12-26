@@ -34,4 +34,4 @@ State what this handoff completes and which issue criteria remain. Acceptance of
 
 ---
 
-Copy of [templates/handoff.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/handoff.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [templates/handoff.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/handoff.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

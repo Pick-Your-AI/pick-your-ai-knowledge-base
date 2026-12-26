@@ -46,4 +46,4 @@ Research completion, organizational setup, software implementation, editorial ac
 
 ---
 
-Copy of [docs/charter.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/docs/charter.md) in `pick-your-ai-papers`, version `4753c87`. The original is the official version.
+Copy of [docs/charter.md](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/docs/charter.md) in `pick-your-ai-papers`, version `47a584b`. The original is the official version.

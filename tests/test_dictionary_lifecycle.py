@@ -56,7 +56,7 @@ class DictionaryLifecycleTests(unittest.TestCase):
                 {'id': prefix + suffixes[0], 'pref_label': 'Synthetic draft',
                  'definition': 'A synthetic draft meaning.', 'status': 'draft'},
                 {'id': prefix + suffixes[1], 'pref_label': 'Synthetic frozen',
-                 'definition': 'A synthetic frozen meaning.', 'status': 'frozen'},
+                 'definition': 'A synthetic frozen meaning…', 'status': 'frozen'},
                 {'id': prefix + suffixes[2], 'pref_label': 'Synthetic retired',
                  'definition': 'A synthetic historical meaning.', 'status': 'deprecated',
                  'deprecated_by': prefix + suffixes[1]},
@@ -72,7 +72,9 @@ class DictionaryLifecycleTests(unittest.TestCase):
         self.base = subprocess.check_output(['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip()
 
     def write_concepts(self, filename: str, concepts: list[Concept]) -> None:
-        (self.root / 'dictionary' / filename).write_text(json.dumps({'concepts': concepts}), encoding='utf-8')
+        (self.root / 'dictionary' / filename).write_text(
+            json.dumps({'concepts': concepts}, ensure_ascii=False), encoding='utf-8',
+        )
 
     def run_gate(self, expected: int) -> str:
         paths = sorted((self.root / 'dictionary').glob('*.json'))
@@ -101,12 +103,26 @@ class DictionaryLifecycleTests(unittest.TestCase):
         terms[1]['definition'] = 'Changed frozen meaning'
         self.write_concepts('terms.json', terms)
 
-        result = subprocess.run(
-            [sys.executable, *command[1:]], cwd=self.root,
-            capture_output=True, text=True, timeout=30,
-        )
-        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
-        self.assertIn('frozen concept changed', result.stdout)
+        # Emulate Windows subprocess decoding without relying on installed locales.
+        launcher = '''
+import locale
+import runpy
+import sys
+from unittest.mock import patch
+
+code_page, script, *args = sys.argv[1:]
+sys.argv = [script, *args]
+with patch.object(locale, 'getencoding', return_value=code_page):
+    runpy.run_path(script, run_name='__main__')
+'''
+        for code_page in ('cp936', 'cp949'):
+            with self.subTest(code_page=code_page):
+                result = subprocess.run(
+                    [sys.executable, '-X', 'utf8=0', '-c', launcher, code_page, *command[1:]],
+                    cwd=self.root, capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+                self.assertIn('frozen concept changed', result.stdout, result.stderr)
 
     def test_unavailable_base_cannot_skip_a_frozen_edit(self):
         terms = self.documents['terms.json']

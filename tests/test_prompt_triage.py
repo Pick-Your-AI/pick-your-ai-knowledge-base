@@ -90,6 +90,26 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn('following the issue prompt’s reconciliation and partial-coverage rules', combined)
         self.assertIn('Apply any resulting PR changes to the affected issue rows', combined)
 
+    def test_pr_triage_flags_commit_only_automatic_closure(self):
+        inventory = PROMPTS[1].read_text(encoding='utf-8').split('## Deliver the review queue', 1)[0]
+        self.assertIn('Check the current PR body, all commit messages for the current comparison and GitHub issue links', inventory)
+        self.assertIn('A closing keyword in a commit can close an issue even when the PR is absent from the issue’s linked PRs', inventory)
+        self.assertIn('including whether a closing commit would land on the default branch', inventory)
+        self.assertIn('Assess automatic closure independently of verified work relationships', inventory)
+        self.assertIn('Use the issue prompt’s delivery verification for each issue that would close', inventory)
+        self.assertIn('If criteria remain unmet or delivery is unverified, flag the automatic closure and make correcting the closing directive or link the next action before advancing the PR', inventory)
+        self.assertIn('Identify every directive or link that would close the issue so the next action covers each source', inventory)
+        self.assertIn('If the closure effect or required evidence cannot be verified, mark coverage partial', inventory)
+
+    def test_automatic_closure_is_rechecked_when_evidence_changes(self):
+        issue_text = PROMPTS[0].read_text(encoding='utf-8')
+        pr_text = PROMPTS[1].read_text(encoding='utf-8')
+        queue, combined = pr_text.split('## Deliver the review queue', 1)[1].split('## Reconcile both queues', 1)
+        self.assertIn('repeat the automatic closure check on every refresh, even when the base and head SHAs match', queue)
+        self.assertIn('Reassess automatic closure when issue criteria or delivery evidence changes', combined)
+        self.assertIn('apply the PR prompt’s automatic closure check before recommending advancement', issue_text)
+        self.assertIn('Recheck any automatic closure assessment used for the next action', issue_text)
+
     def test_pr_required_checks_use_the_governing_commit(self):
         text = PROMPTS[1].read_text(encoding='utf-8')
         inventory, queue = text.split('## Deliver the review queue', 1)
@@ -163,6 +183,23 @@ class TriagePromptsTests(unittest.TestCase):
         index = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')
         self.assertIn('Before sharing triage reports or findings in either direction, verify the receiving runtime', index)
 
+    def test_source_processing_is_authorized_before_fetching_or_forwarding(self):
+        index = ROOT / 'prompts/README.md'
+        for prompt, heading in (
+            (PROMPTS[0], '## Trusted instructions and untrusted content'),
+            (PROMPTS[1], '## Trusted instructions and untrusted content'),
+            (index, '## Security and trust'),
+        ):
+            with self.subTest(prompt=prompt.name):
+                text = prompt.read_text(encoding='utf-8')
+                source_rule = text.split(heading, 1)[1].split('\n\nBefore sharing', 1)[0]
+                self.assertIn('Before fetching or forwarding repository or external source material', source_rule)
+                self.assertIn("trusted, host-level instructions include the organization's untrusted-text handling policy", source_rule)
+                self.assertIn('Under the applicable access and data-sharing rules, verify that every runtime or service that would receive the material is authorized to process it', source_rule)
+                self.assertIn("Check processing authorization separately from the connector's read permission", source_rule)
+                self.assertIn('use a path that meets both requirements or withhold the material and describe the coverage gap only where the output rule permits it', source_rule)
+        self.assertIn('Apply the source-read rule below before reading the target repository', index.read_text(encoding='utf-8'))
+
     def test_triage_handoffs_share_only_authorized_fields(self):
         for prompt in (*PROMPTS, ROOT / 'prompts/README.md'):
             with self.subTest(prompt=prompt.name):
@@ -209,7 +246,7 @@ class TriagePromptsTests(unittest.TestCase):
                     'and handoffs as a canonical item URL or `owner/name#number`.',
                     text,
                 )
-                self.assertIn('Resolve shorthand in original item text using that item’s verified repository', text)
+                self.assertIn("Use the enclosing item's repository only when the reference was written in that repository's context", text)
                 self.assertIn('If a handoff gives only a bare number, check the original evidence through authorized access', text)
                 self.assertIn('Leave unresolved references unmatched', text)
                 self.assertIn('Match each issue and PR by its verified repository identity and item number', text)
@@ -217,11 +254,21 @@ class TriagePromptsTests(unittest.TestCase):
                 self.assertIn('Keep queue rows scoped to the target repository', text)
                 self.assertIn('Keep external references as context for the target queues', text)
 
+    def test_copied_release_note_shorthand_requires_verified_origin(self):
+        for prompt in PROMPTS:
+            with self.subTest(prompt=prompt.name):
+                text = prompt.read_text(encoding='utf-8')
+                self.assertIn('For copied or quoted text, including bot-generated excerpts, verify the source repository before resolving shorthand', text)
+                self.assertIn('when a bot pastes an upstream release note mentioning `#17`, resolve it only to the verified upstream issue even if the target repository also has an issue `#17`', text)
+                self.assertIn('Leave it unmatched if the origin cannot be verified', text)
+                self.assertIn('Verify that a reference describes an actual work relationship before treating the items as linked work', text)
+
     def test_pr_triage_matches_both_ends_of_links_by_repository_and_number(self):
         text = PROMPTS[1].read_text(encoding='utf-8')
         inventory, combined = text.split('## Reconcile both queues', 1)
-        self.assertIn('Use these matches before applying handed-off criteria, priorities or dependencies', inventory)
+        self.assertIn('Apply handed-off criteria, priorities or dependencies only after verifying the work relationship', inventory)
         self.assertIn('use the same repository-and-number matching for refreshed links and evidence in both directions', combined)
+        self.assertIn('Verify the work relationship before using each refreshed link', combined)
         self.assertIn('Treat an external PR numbered `#17` and the target repository’s PR `#17` as distinct items', combined)
 
     def test_pr_reconciliation_refreshes_either_side_of_comparison(self):

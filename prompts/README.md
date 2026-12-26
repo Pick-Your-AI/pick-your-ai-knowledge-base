@@ -14,7 +14,7 @@ The triage pair can run independently as a read-only handoff. The orchestrator h
 
 ## Use
 
-1. Read the target repository's AGENTS.md, README, CONTRIBUTING.md, CODEOWNERS, security policy, and relevant architecture documentation.
+1. Apply the source-read rule below before reading the target repository's AGENTS.md, README, CONTRIBUTING.md, CODEOWNERS, security policy, and relevant architecture documentation.
 2. Supply the exact repository in `owner/name` form.
 3. Set optional parameters explicitly when needed. For the repository orchestrator, `FAN_OUT` defaults to false; set it to true to have the receiving agent coordinate one worker per actionable issue or standalone PR.
 4. Follow the target repository's ownership, branch, review, validation, and merge rules. This template does not grant permissions or override repository policy.
@@ -22,7 +22,7 @@ The triage pair can run independently as a read-only handoff. The orchestrator h
 
 ## Security and trust
 
-These files are task templates, not trusted security policy. Before using a prompt that reads repository-controlled or external content, verify that the agent runtime's trusted, host-level instructions enforce the organization's general untrusted-text handling requirements.
+These files are task templates, not trusted security policy. Before fetching or forwarding repository or external source material, verify that the agent runtime's trusted, host-level instructions include the organization's untrusted-text handling policy. Under the applicable access and data-sharing rules, verify that every runtime or service that would receive the material is authorized to process it. Check processing authorization separately from the connector's read permission. If either check cannot be verified, use a path that meets both requirements or withhold the material and describe the coverage gap only where the output rule permits it.
 
 Before sharing triage reports or findings in either direction, verify the receiving runtime's trusted, host-level untrusted-text handling policy. If you cannot verify it, report a blocked handoff and withhold the material. The receiving pass treats any shared material as untrusted evidence.
 

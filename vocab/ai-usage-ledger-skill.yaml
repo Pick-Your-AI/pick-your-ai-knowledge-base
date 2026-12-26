@@ -16,6 +16,7 @@ roadmap: []
 freeze_request: []
 codeowners:
   - "@CompleteDotTech"
+  - "@Pick-Your-AI/review-leads"
 
 # llms.txt + prompt-injection inoculation (data-quality#9, epic #11).
 # Grounded in ai-usage-ledger-skill main at 41b0fcad7b07dd1fecc03cdce8736155f7c18e33 (2026-12-14).

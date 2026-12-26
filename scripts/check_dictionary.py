@@ -17,6 +17,7 @@ Usage: python3 scripts/check_dictionary.py [--base origin/main]
 Exit 0 = pass, 1 = errors.
 """
 import argparse
+import ipaddress
 import json
 import re
 import subprocess
@@ -24,6 +25,7 @@ import sys
 from collections import defaultdict
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 try:
     import yaml
@@ -190,10 +192,29 @@ LLMS_BOOLS = ("publishes_agent_readable", "inoculation_adopted")
 LLMS_LISTS = ("skills_reading_untrusted_text", "fixture_candidates")
 
 
+def is_https_url(value):
+    if not value.startswith("https://") or re.search(r"[\s\\\x00-\x1f\x7f]", value):
+        return False
+    try:
+        url = urlsplit(value)
+        host = url.hostname
+        url.port  # Reject invalid ports and malformed authorities.
+        if not host:
+            return False
+        if ":" in host:
+            ipaddress.IPv6Address(host)
+            return True
+        host = host.encode("idna").decode("ascii").rstrip(".")
+        return len(host) <= 253 and all(
+            re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label)
+            for label in host.split(".")
+        )
+    except (ValueError, UnicodeError):
+        return False
+
+
 def check_llms(where, llms):
     """Shape of the `llms` block (llms.txt + prompt-injection inoculation, data-quality#9, epic #11)."""
-    if llms is None:
-        return
     if not isinstance(llms, dict):
         err(f"{where}: llms must be a mapping")
         return
@@ -201,14 +222,12 @@ def check_llms(where, llms):
         if k in llms and not isinstance(llms[k], bool):
             err(f"{where}: llms.{k} must be boolean")
     txt = llms.get("llms_txt", "")
-    if txt is None:
-        txt = ""
     if not isinstance(txt, str):
         err(f"{where}: llms.llms_txt must be a repo-relative path or https:// URL string")
-    elif txt.strip() and not (txt.strip().startswith("https://") or is_repo_relative_path(txt)):
+    elif txt.strip() and not (is_https_url(txt.strip()) or is_repo_relative_path(txt)):
         err(f"{where}: llms.llms_txt must be a clean repo-relative path or https:// URL (got {txt!r})")
     for k in LLMS_LISTS:
-        if k not in llms or llms[k] is None:
+        if k not in llms:
             continue
         vals = llms[k]
         if not isinstance(vals, list):
@@ -286,7 +305,8 @@ def check_vocab(all_ids):
             st = m.get("status")
             if st and st not in ROADMAP_STATUSES:
                 err(f"{mw}: status must be one of {sorted(ROADMAP_STATUSES)}")
-        check_llms(where, v.get("llms"))
+        if "llms" in v:
+            check_llms(where, v["llms"])
         agents_md = v.get("agents_md")
         if agents_md is not None:
             if not isinstance(agents_md, dict):

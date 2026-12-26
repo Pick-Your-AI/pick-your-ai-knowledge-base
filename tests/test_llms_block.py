@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 ISSUES = "\n".join(f"  {s}: https://github.com/Pick-Your-AI/example/issues/{i}"
                    for i, s in enumerate(("index", "glossary", "codeowners", "dictionary", "llms"), 1))
@@ -51,7 +53,38 @@ class LlmsBlockTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_https_url_passes(self):
-        self.assertEqual(self.gate("llms:\n  llms_txt: https://example.invalid/llms.txt\n")[0], 0)
+        for url in ("https://example.invalid/llms.txt", "https://[::1]:443/llms.txt"):
+            with self.subTest(url=url):
+                self.assertEqual(self.gate(f"llms:\n  llms_txt: '{url}'\n")[0], 0)
+
+    def test_invalid_https_hosts_fail(self):
+        for url in ("https://", "https:///llms.txt", "https://:443/llms.txt",
+                    "https://bad..host/llms.txt", "https://-bad.example/llms.txt",
+                    "https://[invalid]/llms.txt", "https://example.invalid:bad/llms.txt"):
+            with self.subTest(url=url):
+                code, out = self.gate(f"llms:\n  publishes_agent_readable: true\n  llms_txt: '{url}'\n")
+                self.assertEqual(code, 1, out)
+                self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
+    def test_null_block_and_fields_fail(self):
+        for block, message in (
+            ("llms: null\n", "llms must be a mapping"),
+            ("llms:\n  fixture_candidates: null\n", "llms.fixture_candidates must be a list"),
+            ("llms:\n  skills_reading_untrusted_text: null\n", "llms.skills_reading_untrusted_text must be a list"),
+            ("llms:\n  llms_txt: null\n", "llms.llms_txt must be a repo-relative path"),
+        ):
+            with self.subTest(block=block):
+                code, out = self.gate(block)
+                self.assertEqual(code, 1, out)
+                self.assertIn(message, out)
+
+    def test_review_team_is_in_handback_and_codeowners(self):
+        handback = yaml.safe_load((ROOT / "vocab/ai-usage-ledger-skill.yaml").read_text())
+        team = "@Pick-Your-AI/review-leads"
+        self.assertIn(team, handback["codeowners"])
+        owners = (ROOT / ".github/CODEOWNERS").read_text().splitlines()
+        self.assertTrue(any(line.split()[:1] == ["/vocab/ai-usage-ledger-skill.yaml"]
+                            and team in line.split()[1:] for line in owners))
 
     def test_not_a_mapping_fails(self):
         code, out = self.gate("llms: yes\n")

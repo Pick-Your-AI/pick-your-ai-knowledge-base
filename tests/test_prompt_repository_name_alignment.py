@@ -42,6 +42,21 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('omit private repository identifiers and file links', self.text)
         self.assertIn('unverified or lacks access', self.text)
 
+    def test_reused_input_is_checked_before_target_selection(self):
+        establish = self.text.split('## Establish the name')[1].split('## Trace current references')[0]
+        self.assertIn('available lifecycle and rename records for the supplied slug', establish)
+        self.assertIn('before selecting the target', establish)
+        self.assertIn('records and live resolution identify different repository IDs', establish)
+        self.assertIn('stop until the operator confirms the intended immutable ID', establish)
+
+    def test_reused_former_slug_requires_match_intent(self):
+        trace = self.text.split('## Trace current references')[1].split('## Act and verify')[0]
+        self.assertIn('live repository ID of each former slug', trace)
+        self.assertIn('intended destination of each match', trace)
+        self.assertIn('preserve references intended for the current holder', trace)
+        self.assertIn('leave ambiguous matches for owner review', trace)
+        self.assertIn('before proposing or applying edits', trace)
+
     def test_index_lists_inputs(self):
         index = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')
         self.assertIn('optional: `MODE`, `REPOSITORY_ID`', index)

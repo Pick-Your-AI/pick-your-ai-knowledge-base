@@ -52,6 +52,26 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn('Use the same check selection and reporting rules as in the initial inventory', queue)
         self.assertNotIn('required checks for the current head', text)
 
+    def test_pr_required_checks_include_current_merge_group(self):
+        text = PROMPTS[1].read_text(encoding='utf-8')
+        inventory, queue = text.split('## Deliver the review queue', 1)
+        queue, _ = queue.split('## Reconcile both queues', 1)
+        self.assertIn('required checks GitHub uses for the current comparison before queuing', inventory)
+        self.assertIn('Verify current merge queue membership for every PR', inventory)
+        self.assertIn('verify its current merge-group SHA and the required check results GitHub uses for that group', inventory)
+        self.assertIn('Record merge queue membership, merge-group SHA and check results separately from the pre-queue checks', queue)
+        self.assertIn('mark queue evidence unavailable', inventory)
+        self.assertIn('Use the current merge-group results when assessing queue blockers', inventory)
+
+    def test_pr_refresh_rechecks_queue_evidence_at_unchanged_shas(self):
+        text = PROMPTS[1].read_text(encoding='utf-8')
+        refresh = text.split('Even when the base branch and both SHAs are unchanged', 1)[1]
+        refresh = refresh.split('Recheck the inventory and row evidence after applying changes', 1)[0]
+        self.assertIn('on every refresh, even when the base and head SHAs match', refresh)
+        self.assertIn('On every refresh also recheck merge queue membership and, for a queued PR, its current merge-group SHA and required check results', refresh)
+        self.assertIn('Use the same check selection and reporting rules as in the initial inventory', refresh)
+        self.assertIn('Reassess the disposition and next action whenever that evidence changes', refresh)
+
     def test_triage_handoffs_require_receiver_verification_before_transfer(self):
         for prompt in PROMPTS:
             with self.subTest(prompt=prompt.name):
@@ -68,6 +88,23 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn('follow the handoff rule above before sharing these findings', pr_handoff)
         index = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')
         self.assertIn('Before sharing triage reports or findings in either direction, verify the receiving runtime', index)
+
+    def test_triage_handoffs_share_only_authorized_fields(self):
+        for prompt in (*PROMPTS, ROOT / 'prompts/README.md'):
+            with self.subTest(prompt=prompt.name):
+                text = prompt.read_text(encoding='utf-8')
+                self.assertIn('Before each transfer in either direction', text)
+                self.assertIn('the sender must verify that both the recipient and the receiving runtime or service are authorized to receive each field', text)
+                self.assertIn('including links, excerpts and summaries', text)
+                self.assertIn('Share only fields whose authorization is verified', text)
+                self.assertIn('If required evidence must be withheld, report a partial handoff', text)
+                self.assertIn('report a blocked handoff if no usable handoff can proceed', text)
+                self.assertIn('without revealing withheld details', text)
+
+    def test_combined_reconciliation_checks_authorization_in_both_directions(self):
+        text = PROMPTS[1].read_text(encoding='utf-8').split('## Reconcile both queues', 1)[1]
+        self.assertIn('Follow the handoff rule above before each transfer of updated evidence in either direction', text)
+        self.assertIn('If withheld evidence is needed to reconcile the reports and cannot be verified through authorized access, report combined coverage as partial', text)
 
     def test_pr_reconciliation_refreshes_either_side_of_comparison(self):
         text = PROMPTS[1].read_text(encoding='utf-8')

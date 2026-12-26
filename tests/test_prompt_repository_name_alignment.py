@@ -38,9 +38,20 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
 
     def test_private_findings_are_protected_in_all_outputs(self):
         self.assertIn('both modes and all outputs', self.text)
-        self.assertIn('verify that every recipient has access', self.text)
+        self.assertIn('verify that every recipient has access', self.text.casefold())
         self.assertIn('omit private repository identifiers and file links', self.text)
         self.assertIn('unverified or lacks access', self.text)
+
+    def test_all_outputs_sanitize_sensitive_values_and_check_specific_access(self):
+        trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
+        reporting = next(line for line in trust.splitlines() if line.startswith('For both modes and all outputs'))
+        self.assertIn('strip credentials, signed parameters and other sensitive values', reporting)
+        self.assertIn('regardless of repository visibility', reporting)
+        self.assertIn('an authorized location and a sanitized reference', reporting)
+        self.assertIn('access to the specific protected information being disclosed', reporting)
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('Defer any edit whose publication would reproduce a sensitive value', act)
+        self.assertIn('Subject to the audience and sanitization rules above, report the live name and ID', act)
 
     def test_outbound_lookups_require_authorized_recipients_in_both_modes(self):
         trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
@@ -52,6 +63,16 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('Disable automatic redirects and avoid automatic loading', trust)
         self.assertIn('Check authorization at each hop before sending the request', trust)
         self.assertIn('If you cannot verify authorization, skip that request', trust)
+
+    def test_protected_reads_require_an_authorized_response_path(self):
+        trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
+        self.assertIn('In both modes, before reading or retrieving protected content', trust)
+        self.assertIn('verify authorization for the expected response data', trust)
+        self.assertIn('every tool or service that can receive, log or retain it', trust)
+        self.assertIn('including connectors, the agent runtime and telemetry services', trust)
+        self.assertIn('Treat data of unknown sensitivity as protected', trust)
+        self.assertIn('approved path with verified logging and retention controls', trust)
+        self.assertIn('skip the read and report the verification gap', trust)
 
     def test_identity_and_reference_checks_use_trusted_github_endpoints(self):
         trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
@@ -159,6 +180,18 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('Include called actions and workflows and the code they fetch and execute', act)
         self.assertIn('require a verified control that binds execution to the reviewed revision', act)
         self.assertIn('A one-time check of a mutable branch or tag is insufficient', act)
+
+    def test_executable_reference_approval_expires_when_merge_or_execution_changes(self):
+        act = self.text.split('## Act and verify')[1]
+        approval = next((line for line in act.splitlines() if line.startswith('  Bind approval')), '')
+        self.assertIn('Bind approval to the exact merge candidate and its effective execution configuration', approval)
+        self.assertIn('Before publishing, verify a trusted gate or an enforced maintainer process', approval)
+        self.assertIn('independent of the proposed changes', approval)
+        self.assertIn('reverify a changed merge candidate before merge', approval)
+        self.assertIn('check the workflow revision and effective configuration at execution against the approval', approval)
+        self.assertIn('caller, policies, permissions, inputs or secret grants', approval)
+        self.assertIn('before the job can receive privileged access or protected data', approval)
+        self.assertIn('If you cannot verify that this control is enforced, defer the fix', approval)
 
     def test_fix_requires_a_verified_contribution_branch_and_pr(self):
         act = self.text.split('## Act and verify')[1]

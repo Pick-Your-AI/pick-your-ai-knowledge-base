@@ -111,8 +111,8 @@ Stepping down moves you one level: lead to maintainer, or maintainer to contribu
 
 Once the sub-team update is deployed, `/leave-team` also lists each sub-team you're on.
 
-- Leaving a sub-team removes only that sub-team, on GitHub and in Discord. You stay on its parent team.
-- Leaving a parent team still removes you from its sub-teams too.
+- Once the sub-team update is deployed, leaving a sub-team ends only that membership on GitHub and in Discord. Any existing parent-team membership stays.
+- Once the sub-team update is deployed, leaving a parent team also removes you from its sub-teams.
 
 ## If you go quiet
 

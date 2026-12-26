@@ -641,8 +641,8 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     <ol class="rules">
       <li>After accepting your GitHub organization invitation, open <a href="https://discord.com/channels/1571261716690637011/1578497560686100542">#opt-in-channels in Discord</a>.</li>
       <li>Find the area you want, such as <b>Mobile Apps</b>. Open <b>🙋 Ask to join a team (contribute)</b> and choose one team, such as <b>#android</b>.</li>
-      <li>To request another team, reopen the picker or use another area’s post. You can request <b>#apple-ios</b> while Android is still pending. Each team gets its own decision.</li>
-      <li>After the bridge’s sub-team update is deployed, if the team has sub-teams, such as Android’s <b>UI/UX</b>, a second picker lets you ask for one of them. It’s optional: choose <b>Join Android only</b> to skip it. Already on the team? Pick it again to ask for a sub-team you aren’t on yet.</li>
+      <li>After the bridge’s sub-team update is deployed, choosing a team with sub-teams opens a second picker. Choose a sub-team, such as Android’s <b>UI/UX</b>, to submit a request for it, or choose <b>Join Android only</b> to request just Android. If you’re already on the team, you can use this step to request a sub-team you haven’t joined.</li>
+      <li>After you submit the first request, reopen the picker or use another area’s post to request another team. You can request <b>#apple-ios</b> while your Android request is awaiting a decision. Each request gets its own decision.</li>
     </ol>
     <p><b>Repository access comes through the GitHub team.</b> Approval gives you the permissions that team has on its repositories. The picker lists teams by their Discord channel names. Following a channel gives you Discord access only.</p>
     <h3 id="subteams">Sub-teams and their threads</h3>
@@ -828,7 +828,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     <ul class="rules">
       <li><b>Stepping down</b> goes one level down: a lead stays on as a maintainer, a maintainer as a contributor. They can step down further, or leave the team, in the same list.</li>
       <li><b>Leaving a team</b> also ends any maintainer or lead role on that team.</li>
-      <li><b>Sub-teams:</b> Once the bridge’s sub-team update is deployed, leaving a team also removes you from its sub-teams. Sub-teams are listed one by one; leaving one removes only that sub-team, on GitHub and in Discord, and keeps you on its parent team.</li>
+      <li><b>Sub-teams:</b> Once the bridge’s sub-team update is deployed, leaving a team also removes you from its sub-teams. The picker lists each sub-team you’re on. After deployment, leaving a sub-team ends only that membership on GitHub and in Discord. Any existing parent-team membership stays.</li>
       <li><b>Unfollowing</b> works from <code>/leave-team</code> or by picking the channel again on the board.</li>
       <li><b>A step-down opens a call for volunteers.</b> The bot posts in that team's channel, where every follower and contributor sees it, with <b>🛠 Volunteer to maintain</b> and <b>⭐ Volunteer to lead</b> buttons (the role that opened first). Both open the same "why would you be a good fit" form and the usual approval chain. It doesn't say who left.</li>
       <li>If nobody volunteers within 7 days and nobody holds the role any more, the call is posted once more; the role keeps its ⭐ <i>wanted</i> marker on the board until it's filled.</li>

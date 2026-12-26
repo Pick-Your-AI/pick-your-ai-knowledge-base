@@ -200,6 +200,30 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn('Follow the handoff rule above before each transfer of updated evidence in either direction', text)
         self.assertIn('If withheld evidence is needed to reconcile the reports and cannot be verified through authorized access, report combined coverage as partial', text)
 
+    def test_both_passes_preserve_repository_identity_in_reports_and_handoffs(self):
+        for prompt in PROMPTS:
+            with self.subTest(prompt=prompt.name):
+                text = prompt.read_text(encoding='utf-8')
+                self.assertIn(
+                    'Apply the output rule to references. Record each authorized issue or PR reference in reports '
+                    'and handoffs as a canonical item URL or `owner/name#number`.',
+                    text,
+                )
+                self.assertIn('Resolve shorthand in original item text using that item’s verified repository', text)
+                self.assertIn('If a handoff gives only a bare number, check the original evidence through authorized access', text)
+                self.assertIn('Leave unresolved references unmatched', text)
+                self.assertIn('Match each issue and PR by its verified repository identity and item number', text)
+                self.assertIn('For a PR from a fork, use the repository that owns the PR number', text)
+                self.assertIn('Keep queue rows scoped to the target repository', text)
+                self.assertIn('Keep external references as context for the target queues', text)
+
+    def test_pr_triage_matches_both_ends_of_links_by_repository_and_number(self):
+        text = PROMPTS[1].read_text(encoding='utf-8')
+        inventory, combined = text.split('## Reconcile both queues', 1)
+        self.assertIn('Use these matches before applying handed-off criteria, priorities or dependencies', inventory)
+        self.assertIn('use the same repository-and-number matching for refreshed links and evidence in both directions', combined)
+        self.assertIn('Treat an external PR numbered `#17` and the target repository’s PR `#17` as distinct items', combined)
+
     def test_pr_reconciliation_refreshes_either_side_of_comparison(self):
         text = PROMPTS[1].read_text(encoding='utf-8')
         self.assertIn('base branches, current base SHAs and current head SHAs', text)

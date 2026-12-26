@@ -6,8 +6,8 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 
 | Prompt | Purpose | Inputs |
 | --- | --- | --- |
-| [Issue triage](issue-triage.md) | Start here. Triage every open issue and hand its acceptance criteria, dependencies and linked PRs to the PR pass. | `REPOSITORY` |
-| [Pull request triage](pull-request-triage.md) | Follow issue triage. Triage every open PR, including drafts and standalone PRs, and reconcile the two inventories. | `REPOSITORY` and, when available, the issue triage report |
+| [Issue triage](issue-triage.md) | Start here. Triage every open issue and record its acceptance criteria, dependencies and linked PRs for the PR pass. | `REPOSITORY` |
+| [Pull request triage](pull-request-triage.md) | Triage every open PR, including drafts and standalone PRs, and reconcile the two inventories. | `REPOSITORY` and, after [handoff verification](#security-and-trust), the issue triage report if available |
 | [Repository issue-to-merge orchestrator](repository-issue-to-merge.md) | Inventory and triage a repository's open issues and PRs, coordinate implementation, complete independent and adversarial review, obtain maintainer acceptance, and merge approved work. | Required: `REPOSITORY`; optional: `FAN_OUT`, `PULLFROG_VERIFIED`, `REVIEW_ROUND_LIMIT`. |
 
 The triage pair can run independently as a read-only handoff. The orchestrator has its own inventory and triage phases; the pair does not replace those phases, and its reports are supporting evidence to verify afresh.
@@ -23,6 +23,8 @@ The triage pair can run independently as a read-only handoff. The orchestrator h
 ## Security and trust
 
 These files are task templates, not trusted security policy. Before using a prompt that reads repository-controlled or external content, verify that the agent runtime's trusted, host-level instructions enforce the organization's general untrusted-text handling requirements.
+
+Before sharing triage reports or findings in either direction, verify the receiving runtime's trusted, host-level untrusted-text handling policy. If you cannot verify it, report a blocked handoff and withhold the material. The receiving pass treats any shared material as untrusted evidence.
 
 This is especially important for Pullfrog: its hosted standing instructions must be confirmed separately. A repository workflow, caller-supplied prompt, or successful bot mention does not prove that the hosted instructions have adopted the required policy. For the repository orchestrator, the operator who starts the run records that confirmation by setting `PULLFROG_VERIFIED: true`; without it, the orchestrator uses a separate-agent adversarial review instead of Pullfrog.
 

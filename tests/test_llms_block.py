@@ -63,6 +63,27 @@ class LlmsBlockTests(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertEqual(self.gate(f"llms:\n  llms_txt: '{url}'\n")[0], 0)
 
+    def test_https_scheme_is_case_insensitive(self):
+        for scheme in ("HTTPS", "hTtPs"):
+            with self.subTest(scheme=scheme):
+                code, out = self.gate(f"llms:\n  llms_txt: '{scheme}://example.invalid/llms.txt'\n")
+                self.assertEqual(code, 0, out)
+
+    def test_percent_encoded_hostnames_pass(self):
+        for host in ("b%C3%BCcher.example", "fa%c3%9f.example", "example%E3%80%82b%C3%BCcher"):
+            with self.subTest(host=host):
+                code, out = self.gate(f"llms:\n  llms_txt: 'https://{host}/llms.txt'\n")
+                self.assertEqual(code, 0, out)
+
+    def test_invalid_percent_encoded_hostnames_fail(self):
+        for host in ("b%FCcher.example", "bad%2Fhost.example", "bad%40host.example",
+                     "bad%3A443.example", "bad%00host.example", "b%25C3%25BCcher.example",
+                     "%78n--a.example", "%32%35%36.0.0.1"):
+            with self.subTest(host=host):
+                code, out = self.gate(f"llms:\n  llms_txt: 'https://{host}/llms.txt'\n")
+                self.assertEqual(code, 1, out)
+                self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
     def test_invalid_https_hosts_fail(self):
         for url in ("https://", "https:///llms.txt", "https://:443/llms.txt",
                     "https://bad..host/llms.txt", "https://-bad.example/llms.txt",
@@ -142,6 +163,20 @@ class LlmsBlockTests(unittest.TestCase):
                 code, out = self.gate(f"llms:\n  llms_txt: {bad}\n")
                 self.assertEqual(code, 1)
                 self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
+    def test_scheme_values_require_a_valid_https_url(self):
+        for value in ("file:/llms.txt", "https:/example.invalid/llms.txt", "hTtPs:llms.txt",
+                      "git+ssh:llms.txt", "v1.docs-test:llms.txt"):
+            with self.subTest(value=value):
+                code, out = self.gate(f"llms:\n  llms_txt: '{value}'\n")
+                self.assertEqual(code, 1, out)
+                self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
+    def test_colons_in_literal_relative_paths_pass(self):
+        for path in ("./file:/llms.txt", "./release:llms.txt", "docs/release:llms.txt"):
+            with self.subTest(path=path):
+                code, out = self.gate(f"llms:\n  llms_txt: '{path}'\n")
+                self.assertEqual(code, 0, out)
 
     def test_list_fields_must_be_lists_of_strings(self):
         code, out = self.gate("llms:\n  fixture_candidates: README.md\n")

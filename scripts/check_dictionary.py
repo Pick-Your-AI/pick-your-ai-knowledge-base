@@ -25,7 +25,7 @@ import sys
 from collections import defaultdict
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 try:
     import idna
@@ -191,15 +191,18 @@ def codeowners_paths():
 
 LLMS_BOOLS = ("publishes_agent_readable", "inoculation_adopted")
 LLMS_LISTS = ("skills_reading_untrusted_text", "fixture_candidates")
+URI_SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
 INVALID_URL_CHAR = re.compile(r"""[\s\\<>"`{}|^\x00-\x1f\x7f-\x9f]|%(?![0-9A-Fa-f]{2})""")
 HTTPS_AUTHORITY = re.compile(r"(?:[^@\[\]]*@)?(?P<host>\[[0-9A-Fa-f:.]+\]|[^:@\[\]]+)(?::[0-9]*)?")
 
 
 def is_https_url(value):
-    if not value.startswith("https://") or INVALID_URL_CHAR.search(value):
+    if INVALID_URL_CHAR.search(value):
         return False
     try:
         url = urlsplit(value)
+        if url.scheme != "https":
+            return False
         authority = HTTPS_AUTHORITY.fullmatch(url.netloc)
         if not authority or any(re.search(r"[\[\]#]", part) for part in (url.path, url.query, url.fragment)):
             return False
@@ -207,6 +210,7 @@ def is_https_url(value):
         host = authority["host"]
         if host.startswith("["):
             return True  # urlsplit checked the IPv6 address, and the pattern excludes scope identifiers.
+        host = unquote(host, errors="strict")
         host = idna.uts46_remap(host, std3_rules=True).removesuffix(".")
         # Browsers interpret a final decimal or hexadecimal label as an IPv4 candidate.
         if re.fullmatch(r"[0-9]+|0x[0-9a-f]*", host.rsplit(".", 1)[-1]):
@@ -226,6 +230,12 @@ def is_https_url(value):
         return False
 
 
+def is_llms_txt_location(value):
+    if URI_SCHEME.match(value):
+        return is_https_url(value)
+    return is_repo_relative_path(value)
+
+
 def check_llms(where, llms):
     """Shape of the `llms` block (llms.txt + prompt-injection inoculation, data-quality#9, epic #11)."""
     if not isinstance(llms, dict):
@@ -235,9 +245,10 @@ def check_llms(where, llms):
         if k in llms and not isinstance(llms[k], bool):
             err(f"{where}: llms.{k} must be boolean")
     txt = llms.get("llms_txt", "")
-    if not isinstance(txt, str):
+    location = txt.strip() if isinstance(txt, str) else None
+    if location is None:
         err(f"{where}: llms.llms_txt must be a repo-relative path or https:// URL string")
-    elif txt.strip() and not (is_https_url(txt.strip()) or is_repo_relative_path(txt)):
+    elif location and not is_llms_txt_location(location):
         err(f"{where}: llms.llms_txt must be a clean repo-relative path or https:// URL (got {txt!r})")
     for k in LLMS_LISTS:
         if k not in llms:
@@ -249,7 +260,7 @@ def check_llms(where, llms):
         for i, item in enumerate(vals):
             if not isinstance(item, str) or not item.strip():
                 err(f"{where}: llms.{k}[{i}] must be a non-empty string")
-    if llms.get("publishes_agent_readable") is True and isinstance(txt, str) and not txt.strip():
+    if llms.get("publishes_agent_readable") is True and location == "":
         notes.append(f"NOTE {where}: llms.publishes_agent_readable is true but llms.llms_txt is empty; plan its llms.txt")
 
 

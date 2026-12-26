@@ -42,6 +42,25 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('omit private repository identifiers and file links', self.text)
         self.assertIn('unverified or lacks access', self.text)
 
+    def test_outbound_lookups_require_authorized_recipients_in_both_modes(self):
+        trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
+        self.assertIn('In both modes, before any outbound lookup or redirect', trust)
+        self.assertIn('each destination and every tool or service handling the request', trust)
+        self.assertIn('authorized to receive the specific data', trust)
+        self.assertIn('including URLs and query strings, headers, credentials and request bodies', trust)
+        self.assertIn('Treat repository identifiers of unknown visibility as private', trust)
+        self.assertIn('Disable automatic redirects and avoid automatic loading', trust)
+        self.assertIn('Check authorization at each hop before sending the request', trust)
+        self.assertIn('If you cannot verify authorization, skip that request', trust)
+
+    def test_identity_and_reference_checks_use_trusted_github_endpoints(self):
+        trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
+        self.assertIn('trusted GitHub endpoints for repository identity and GitHub destination checks', trust)
+        self.assertIn('including former-slug resolution', trust)
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('Verify corrected GitHub destinations through trusted GitHub endpoints', act)
+        self.assertIn('If an external lookup is needed, apply the outbound-request rule above', act)
+
     def test_reused_input_is_checked_before_target_selection(self):
         establish = self.text.split('## Establish the name')[1].split('## Trace current references')[0]
         self.assertIn('available lifecycle and rename records for the supplied slug', establish)
@@ -121,6 +140,25 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
             'For fork creation, verify the source against the intended ID and check the intended fork location',
             act,
         )
+
+    def test_executable_reference_fixes_are_verified_at_the_intended_trigger(self):
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('Before publishing a correction that can change what automation fetches or runs', act)
+        self.assertIn('including a push to a contribution branch', act)
+        self.assertIn('verify the repository ID, exact action, workflow or code path, and revision', act)
+        self.assertIn('for each intended trigger', act)
+        self.assertIn('including scheduled, manual and release runs that can occur only after merge', act)
+        self.assertIn('effective organization and repository policy, job and token permissions', act)
+        self.assertIn('inputs, and any secrets or protected data passed to the code', act)
+        self.assertIn('including inherited secrets', act)
+        self.assertIn('exclude the edit from the published diff', act)
+        self.assertIn('leave the correction for maintainer review', act)
+
+    def test_executable_reference_review_covers_called_code_and_mutable_refs(self):
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('Include called actions and workflows and the code they fetch and execute', act)
+        self.assertIn('require a verified control that binds execution to the reviewed revision', act)
+        self.assertIn('A one-time check of a mutable branch or tag is insufficient', act)
 
     def test_fix_requires_a_verified_contribution_branch_and_pr(self):
         act = self.text.split('## Act and verify')[1]

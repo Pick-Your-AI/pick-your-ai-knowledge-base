@@ -198,6 +198,17 @@ terms:
     definition: "The `/join-org` flow: GitHub OAuth sign-in, a one-time confirmation code, then Continue in Discord. It replaced `/link-github`."
     upper: upper.Activity
     cite: "worker/linking.js:1-4; README.md:581-586"
+  # These two recovery terms were checked against bridge main 737d23b.
+  - id: term.link.early_retry
+    label: "Early join retry"
+    definition: "An owner can allow one new organization request before the 24-hour wait ends. The member signs in again with /join-org and an owner reviews the new request. Team, volunteer and mailbox limits stay the same."
+    upper: upper.Rule
+    cite: "README.md:662-667"
+  - id: term.link.reset
+    label: "GitHub link reset"
+    definition: "An owner releases a specific Discord and GitHub account pairing after confirming the GitHub account has neither membership nor a pending invitation. This requests a role sync and never transfers team access or mailboxes."
+    upper: upper.Activity
+    cite: "README.md:679-684; worker/join-recovery.js:164-189"
   - id: term.link.store
     label: "account link store"
     definition: "The `AccountLinks` Durable Object in the Worker that holds verified account pairs."
@@ -310,7 +321,6 @@ freeze_request:
 
 codeowners:
   - "@Pick-Your-AI/organization-maintainers"
-  - "@Pick-Your-AI/review-leads"
 
 llms:
   publishes_agent_readable: false
@@ -324,4 +334,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Draft. terms now hold all 41 entries of the bridge GLOSSARY.md (bridge #10 and #12); none reuses an existing term.* ID because none has the same meaning. Before handback: ready, the bridge needs a local roadmap (local_docs.roadmap), CODEOWNERS for its lead (bridge #11) and the llms block (bridge #13)."
+notes: "Draft. terms now hold all 43 entries of the bridge GLOSSARY.md (bridge #10 and #12); none reuses an existing term.* ID because none has the same meaning. Before handback: ready, the bridge needs a local roadmap (local_docs.roadmap), CODEOWNERS for its lead (bridge #11) and the llms block (bridge #13)."

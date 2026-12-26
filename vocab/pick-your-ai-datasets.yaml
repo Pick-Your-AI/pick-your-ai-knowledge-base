@@ -376,30 +376,29 @@ codeowners:
   - "@Pick-Your-AI/lead-maintainers-datasets-benchmarks"
 
 llms:
-  publishes_agent_readable: false
+  publishes_agent_readable: true
   llms_txt: llms.txt
   skills_reading_untrusted_text:
     - .github/workflows/pullfrog.yml
-  inoculation_adopted: false
+  inoculation_adopted: true
   fixture_candidates:
     - catalog/proposals/*.json
     - examples/synthetic-dataset-record.json
     - docs/SOURCE_RIGHTS.md (external source metadata)
+    - planning/project-backlog.json
     - GitHub issues and PRs read by Pullfrog
 
 agents_md:
   path: AGENTS.md
-  references_kb_ssot: false
-  inoculation_adopted: false
+  references_kb_ssot: true
+  inoculation_adopted: true
 
 notes: >-
-  Paired open PR in Pick-Your-AI/pick-your-ai-datasets:
-  https://github.com/Pick-Your-AI/pick-your-ai-datasets/pull/111 .
-  Baseline on main is 0.1.0-foundation (unreleased, publishes_records: false,
-  catalog/proposals/ empty, DEC-001 through DEC-007 proposed). All index: paths
-  and term cite: references above are verified on origin/main. Pre-merge on main,
-  llms.inoculation_adopted, agents_md.references_kb_ssot, and
-  agents_md.inoculation_adopted remain false until PR #111 merges. Lead review
+  Updated llms and agents_md blocks to match merged
+  Pick-Your-AI/pick-your-ai-datasets#111 (verified on main at e7976ad).
+  llms.txt, AGENTS.md, and docs/AGENT_INOCULATION.md carry the shared
+  data-quality#9 inoculation block, and AGENTS.md references the local
+  vocabulary docs and pinned Knowledge-Base dictionary. Lead review
   (@Pick-Your-AI/lead-maintainers-datasets-benchmarks, noting vacancy/escalation
   context in docs/GOVERNANCE.md and .github#18) is requested before setting
   handback: ready and populating freeze_request (#104).

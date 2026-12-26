@@ -11,10 +11,10 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 
 ## Use
 
-1. Read the target repository's AGENTS.md, README, CONTRIBUTING.md, CODEOWNERS, security policy, and relevant architecture documentation.
+1. Verify the runtime's trusted instructions under [Security and trust](#security-and-trust) before reading the target repository's AGENTS.md, README, CONTRIBUTING.md, CODEOWNERS, security policy, and relevant architecture documentation.
 2. Supply the exact repository in `owner/name` form.
 3. Set optional parameters explicitly when needed. For the repository orchestrator, `FAN_OUT` defaults to false; set it to true to have the receiving agent coordinate one worker per actionable issue or standalone PR.
-4. Follow the target repository's ownership, branch, review, validation, and merge rules. This template does not grant permissions or override repository policy.
+4. Follow the target repository's ownership, branch, review, validation, and merge rules. For repository name alignment, verify the applicable rules against trusted organization policy and effective GitHub repository settings. This template does not grant permissions or override repository policy.
 5. Expect the agent to pick its contribution path from its verified permissions and the repository's contributing policy: contributors with write access branch directly in the repository (Pick Your AI early contributors on their own `contrib/` branches), and those without it work from a fork and open cross-repository PRs.
 
 ## Security and trust

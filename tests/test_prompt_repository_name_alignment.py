@@ -112,7 +112,7 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('creating a fork, creating a remote branch, pushing commits', writes)
         self.assertIn('opening or updating a pull request', writes)
         self.assertIn('including the source repository when creating a fork', writes)
-        self.assertIn('meet the same controls', writes)
+        self.assertIn('verify those controls at each job boundary', writes)
         self.assertIn(
             'If you cannot determine what will run or verify the controls, defer the write and report why',
             writes,
@@ -121,6 +121,47 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
             'For fork creation, verify the source against the intended ID and check the intended fork location',
             act,
         )
+
+    def test_fix_requires_a_verified_contribution_branch_and_pr(self):
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('Verify the contribution path against trusted organization policy', act)
+        self.assertIn('effective GitHub repository settings and permissions', act)
+        self.assertIn("Open a pull request against the verified target's default branch", act)
+        self.assertIn('from a contribution branch in the target or in a permitted fork', act)
+        self.assertIn('Push commits only to that contribution branch', act)
+        self.assertIn('Leave default branches and merging to maintainers', act)
+        self.assertIn('If you cannot verify a permitted branch-and-PR path, defer the write', act)
+        index = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')
+        self.assertIn('verify the applicable rules against trusted organization policy', index)
+
+    def test_local_fix_preparation_and_publication_isolate_credentials(self):
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('throughout checkout, branch switching, editing, committing and pushing', act)
+        self.assertIn('hooks, filters, Git helpers and editor tasks', act)
+        self.assertIn('isolate that execution from privileged credentials', act)
+        self.assertIn('Pass only the reviewed and revision-bound change and PR metadata', act)
+        self.assertIn('trusted publisher with narrowly scoped contribution credentials', act)
+        self.assertIn('using trusted tools and configuration outside the target worktree', act)
+        self.assertIn('without loading repository-controlled Git metadata or executing repository code', act)
+
+    def test_github_writes_verify_private_data_recipients(self):
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('For each GitHub write, identify all automatic recipients of private data', act)
+        self.assertIn('repository and organization webhooks and installed GitHub Apps', act)
+        self.assertIn('even if Actions is disabled', act)
+        self.assertIn('verify that each recipient and destination is authorized for the specific data', act)
+        self.assertIn('If you cannot verify the recipients, destinations or their access, defer the write', act)
+
+    def test_triggered_workflows_can_use_a_separate_trusted_publisher(self):
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('verify those controls at each job boundary', act)
+        self.assertIn('Keep untrusted code away from privileged credentials', act)
+        self.assertIn('Limit access to protected data to the specific inputs authorized for that job', act)
+        self.assertIn('A separate, verified publisher may use narrowly scoped write permissions', act)
+        self.assertIn('Run the publisher from a trusted revision', act)
+        self.assertIn('validate the results as data for the exact revision being published', act)
+        self.assertIn('without executing candidate code or sharing its execution state', act)
+        self.assertIn('apply the same private-data network and output controls', act)
 
     def test_index_lists_inputs(self):
         index = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')

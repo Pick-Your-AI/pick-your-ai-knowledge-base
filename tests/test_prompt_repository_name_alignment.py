@@ -112,6 +112,16 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('leave ambiguous matches for owner review', trace)
         self.assertIn('before proposing or applying edits', trace)
 
+    def test_audit_validation_is_read_only(self):
+        act = self.text.split('## Act and verify')[1]
+        audit, _, fix = act.partition('### Fix workflow')
+        self.assertIn('Limit validation to static inspection, read-only lookups and existing CI results', audit)
+        self.assertIn('Do not execute repository-controlled code or start, rerun or otherwise trigger CI', audit)
+        self.assertIn('Report any verification gaps', audit)
+        self.assertIn('Until the intended ID is verified, apply the audit limits above', fix)
+        self.assertIn('Run repository-controlled checks only in an isolated environment', fix)
+        self.assertIn('Dispatch CI only after verifying the write controls below', fix)
+
     def test_repository_checks_are_isolated_from_contribution_credentials(self):
         act = self.text.split('## Act and verify')[1]
         self.assertIn(
@@ -161,6 +171,20 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
             'For fork creation, verify the source against the intended ID and check the intended fork location',
             act,
         )
+
+    def test_fix_writes_require_an_independent_gate_at_workflow_execution(self):
+        act = self.text.split('## Act and verify')[1]
+        writes = act.split('- Before each GitHub write', 1)[1].split('\n- ', 1)[0]
+        self.assertIn('documentation-only fixes and CI dispatches', writes)
+        self.assertIn('Verify before writing that an independently enforced gate', writes)
+        self.assertIn('including workflows enabled or changed after the pre-write check', writes)
+        self.assertIn('independent of the triggered workflows and proposed changes', writes)
+        self.assertIn('compare the actual workflow revision and effective configuration against the approval', writes)
+        self.assertIn('At execution', writes)
+        self.assertIn('before granting privileged access or protected data', writes)
+        self.assertIn('require fresh verification and approval for any mismatch', writes)
+        self.assertIn('bind any grant to the verified revision and configuration', writes)
+        self.assertIn('If you cannot verify enforcement of this gate, defer the write', writes)
 
     def test_executable_reference_fixes_are_verified_at_the_intended_trigger(self):
         act = self.text.split('## Act and verify')[1]

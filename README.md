@@ -47,19 +47,20 @@ The shared reference library for **Pick Your AI** (a volunteer project that is b
 
 ## Install
 
-Requires Python 3.12+ with `PyYAML` for dictionary and hand-back validation tests:
+Use Python 3.12 or later and install PyYAML for dictionary and hand-back validation.
 
 ```bash
 git clone https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base.git
 cd pick-your-ai-knowledge-base
+python3 -m pip install pyyaml
 ```
 
 ## Quick Start
 
-Verify the dictionary lifecycle rules and vocabulary hand-back CODEOWNERS coverage locally:
+Check frozen concepts against `origin/main` and verify vocabulary hand-back CODEOWNERS coverage locally.
 
 ```bash
-python3 scripts/check_dictionary.py
+python3 scripts/check_dictionary.py --base origin/main
 python3 -m unittest discover -s tests -v
 ```
 
@@ -93,7 +94,7 @@ Each guide is also available as PDF, Word, and a web page:
 
 ### Concept dictionary and vocabulary hand-backs
 
-[`dictionary/README.md`](dictionary/README.md) governs how shared Pick Your AI concepts move from `draft` to `frozen` or `deprecated`. Public repositories submit vocabulary hand-backs under [`vocab/`](vocab/) with a matching `.github/CODEOWNERS` entry; automated workflows enforce lifecycle immutability and owner coverage.
+[`dictionary/README.md`](dictionary/README.md) governs how shared Pick Your AI concepts move from `draft` to `frozen` or `deprecated`. Public repositories submit vocabulary hand-backs under [`vocab/`](vocab/) with a matching `.github/CODEOWNERS` entry. The `dictionary-gate` workflow enforces lifecycle immutability and checks CODEOWNERS coverage.
 
 ### Agent prompts
 
@@ -107,14 +108,16 @@ Reusable, version-controlled [agent prompt templates](prompts/README.md) for rep
 
 Read [`AGENTS.md`](AGENTS.md) and [`dictionary/README.md`](dictionary/README.md) before modifying dictionary definitions, vocabulary hand-backs, or branded outputs.
 
-CI workflows in `.github/workflows/`:
+The workflow files are in [`.github/workflows/`](.github/workflows/).
 
-| Workflow | Checks |
+| Workflow | Purpose |
 | --- | --- |
-| `dictionary-gate.yml` | Enforces concept dictionary lifecycle immutability and ambiguous bare-label reporting |
-| `handback.yml` | Requires a matching `.github/CODEOWNERS` entry for every `vocab/` hand-back path |
-| `brand-check.yml` | Runs all six Pick Your AI brand kit checks (`warn` mode) |
-| `pullfrog.yml` | On-demand PR and issue review workflow |
+| `dictionary-gate.yml` | Validates dictionary structure, frozen concepts, and vocabulary hand-backs, including matching `CODEOWNERS` entries. Reports ambiguous bare labels. |
+| `handback.yml` | Updates the tracker and epic checklists when a `handback: ready` submission lands on `main`. |
+| `brand-check.yml` | Runs the Pick Your AI brand kit checks in `warn` mode. |
+| `pullfrog.yml` | Runs the Pullfrog agent with a prompt supplied manually at dispatch. |
+| `pullfrog-routine.yml` | Runs targeted specialist reviews for eligible pull requests, automatically or by manual dispatch. |
+| `pullfrog-final.yml` | Runs a manually dispatched final merge review after CI and publishes the verdict as a check. |
 
 ## Notes
 

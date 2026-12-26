@@ -1,6 +1,7 @@
 """Offline lifecycle regressions using synthetic concepts in disposable Git repos."""
 import copy
 import json
+import shlex
 import shutil
 import subprocess
 import sys
@@ -68,6 +69,26 @@ class DictionaryLifecycleTests(unittest.TestCase):
 
     def test_unchanged_draft_frozen_and_deprecated_concepts_pass(self):
         self.run_gate(0)
+
+    def test_readme_quick_start_rejects_a_frozen_edit(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        quick_start = readme.split('## Quick Start\n', 1)[1].split('\n## ', 1)[0]
+        command = next(line for line in quick_start.splitlines()
+                       if line.startswith('python3 scripts/check_dictionary.py'))
+        subprocess.run(
+            ['git', 'update-ref', 'refs/remotes/origin/main', self.base],
+            cwd=self.root, check=True, capture_output=True, text=True,
+        )
+        terms = self.documents['terms.json']
+        terms[1]['definition'] = 'Changed frozen meaning'
+        self.write_concepts('terms.json', terms)
+
+        result = subprocess.run(
+            [sys.executable, *shlex.split(command)[1:]], cwd=self.root,
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertIn('frozen concept changed', result.stdout)
 
     def test_unavailable_base_cannot_skip_a_frozen_edit(self):
         terms = self.documents['terms.json']

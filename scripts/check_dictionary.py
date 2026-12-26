@@ -191,22 +191,25 @@ def codeowners_paths():
 
 LLMS_BOOLS = ("publishes_agent_readable", "inoculation_adopted")
 LLMS_LISTS = ("skills_reading_untrusted_text", "fixture_candidates")
+INVALID_URL_CHAR = re.compile(r"""[\s\\<>"`{}|^\x00-\x1f\x7f-\x9f]|%(?![0-9A-Fa-f]{2})""")
+HTTPS_AUTHORITY = re.compile(r"(?:[^@\[\]]*@)?(?P<host>\[[0-9A-Fa-f:.]+\]|[^:@\[\]]+)(?::[0-9]*)?")
 
 
 def is_https_url(value):
-    if not value.startswith("https://") or re.search(r"[\s\\\x00-\x1f\x7f]", value):
+    if not value.startswith("https://") or INVALID_URL_CHAR.search(value):
         return False
     try:
         url = urlsplit(value)
-        host = url.hostname
-        url.port  # Reject invalid ports and malformed authorities.
-        if not host:
+        authority = HTTPS_AUTHORITY.fullmatch(url.netloc)
+        if not authority or any(re.search(r"[\[\]#]", part) for part in (url.path, url.query, url.fragment)):
             return False
-        if ":" in host:
-            ipaddress.IPv6Address(host)
-            return True
+        url.port  # Checks the port range.
+        host = authority["host"]
+        if host.startswith("["):
+            return True  # urlsplit checked the IPv6 address, and the pattern excludes scope identifiers.
         host = idna.uts46_remap(host, std3_rules=True).removesuffix(".")
-        if re.fullmatch(r"[0-9.]+", host):
+        # Browsers interpret a final decimal or hexadecimal label as an IPv4 candidate.
+        if re.fullmatch(r"[0-9]+|0x[0-9a-f]*", host.rsplit(".", 1)[-1]):
             ipaddress.IPv4Address(host)
             return True
         # Validate internationalized labels even when they are already in ASCII.

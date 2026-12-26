@@ -24,10 +24,10 @@ The consolidated vocabulary, index, and roadmap of Pick Your AI. Future agents a
   not yet under an upper class) without failing.
 - Hand-back files must name the lead, link the repo's hand-off issues, declare `local_docs` (`index`, `glossary`,
   `roadmap`) when marked `ready`, attach every term to an `upper.*` class, and record valid `roadmap`,
-  `llms` and `agents_md` metadata when present. In `llms`, the two flags are booleans, `llms_txt` is a
-  repo-relative path or `https://` URL with a valid hostname, and the two lists hold non-empty strings.
-  Internationalized hostnames must satisfy IDNA. The `llms` block and its fields may be omitted;
-  when present they must have the stated types.
+  `llms` and `agents_md` metadata when present. In `llms`, the two flags are booleans, and the two
+  lists hold non-empty strings. `llms_txt` takes a clean repo-relative path, a well-formed `https://`
+  URL, or a blank string. HTTPS URLs support IDNA hostnames, dotted-decimal IPv4 addresses and
+  bracketed IPv6 addresses without scope identifiers. The `llms` block and its fields are optional.
 
 Run locally: `pip install pyyaml idna && python3 scripts/check_dictionary.py --base origin/main`
 

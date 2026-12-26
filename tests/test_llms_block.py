@@ -55,9 +55,11 @@ class LlmsBlockTests(unittest.TestCase):
     def test_https_url_passes(self):
         for url in ("https://example.invalid/llms.txt", "https://[::1]:443/llms.txt",
                     "https://192.0.2.255/llms.txt", "https://123.example/llms.txt",
+                    "https://0x100.example/llms.txt", "https://[2001:db8::1]/llms.txt",
                     "https://faß.example/llms.txt", "https://XN--FA-HIA.example./llms.txt",
                     "https://ab--cd.bücher.example/llms.txt",
-                    "https://example。xn--bcher-kva/llms.txt"):
+                    "https://example。xn--bcher-kva/llms.txt",
+                    "https://docs%40example@example.invalid/llms%20notes.txt?ref=%2f#part%23one"):
             with self.subTest(url=url):
                 self.assertEqual(self.gate(f"llms:\n  llms_txt: '{url}'\n")[0], 0)
 
@@ -70,6 +72,32 @@ class LlmsBlockTests(unittest.TestCase):
                     "https://ｘｎ－－ａ.example/llms.txt"):
             with self.subTest(url=url):
                 code, out = self.gate(f"llms:\n  publishes_agent_readable: true\n  llms_txt: '{url}'\n")
+                self.assertEqual(code, 1, out)
+                self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
+    def test_scoped_ipv6_hosts_fail(self):
+        for host in ("[2001:db8::1%test]", "[2001:db8::1%25test]:443"):
+            with self.subTest(host=host):
+                code, out = self.gate(f"llms:\n  llms_txt: 'https://{host}/llms.txt'\n")
+                self.assertEqual(code, 1, out)
+                self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
+    def test_ipv4_like_hosts_cannot_pass_as_dns_names(self):
+        for host in ("0x100.0.0.1", "192.0.2.0x100.", "０ｘ１００.０.０.１", "example.123",
+                     "example.0x"):
+            with self.subTest(host=host):
+                code, out = self.gate(f"llms:\n  llms_txt: 'https://{host}/llms.txt'\n")
+                self.assertEqual(code, 1, out)
+                self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
+    def test_malformed_https_url_fails(self):
+        for url in ("https://example.invalid/llms%ZZ.txt", "https://example.invalid/llms.txt?ref=%2",
+                    "https://example.invalid/llms.txt#%", "https://user%ZZ@example.invalid/llms.txt",
+                    "https://user@name@example.invalid/llms.txt", "https://[2001:db8::1]extra:443/llms.txt",
+                    "https://example.invalid/llms<draft>.txt", "https://example.invalid/llms[1].txt",
+                    "https://example.invalid/llms.txt#part#one"):
+            with self.subTest(url=url):
+                code, out = self.gate(f"llms:\n  llms_txt: '{url}'\n")
                 self.assertEqual(code, 1, out)
                 self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
 

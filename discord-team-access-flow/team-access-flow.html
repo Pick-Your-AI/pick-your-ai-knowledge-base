@@ -481,7 +481,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 <body>
 <header class="band top"><div class="wrap">
   <h1>Discord team access</h1>
-  <p class="lede">Open <a href="https://discord.com/channels/1571261716690637011/1577842318285734010">#general</a> in the Pick Your AI Discord server and run <code>/join-org</code>. Once linked, you have three choices.</p>
+  <p class="lede">Open <a href="https://discord.com/channels/1571261716690637011/1577842318285734010">#general</a> in the Pick Your AI Discord server and run <code>/join-org</code>. Once linked, you have three choices for teams listed in <code>#opt-in-channels</code>.</p>
   <ul class="quick-points">
     <li><a href="#follow">Follow channels</a></li>
     <li><a href="#paths">Request team and repository access</a></li>
@@ -497,6 +497,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
       <li><a href="#welcome">Welcome message</a></li>
       <li><a href="#org">Join the organization</a></li>
       <li><a href="#paths">Request team and repository access</a></li>
+      <li><a href="#restricted">Restricted projects</a></li>
       <li><a href="#journey">Next-step messages</a></li>
     </ul>
   </details>
@@ -642,6 +643,10 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
       <li>To request another team, reopen the picker or use another area’s post. You can request <b>#apple-ios</b> while Android is still pending. Each team gets its own decision.</li>
     </ol>
     <p><b>Repository access comes through the GitHub team.</b> Approval gives you the permissions that team has on its repositories. The picker lists teams by their Discord channel names. Following a channel gives you Discord access only.</p>
+    <h3 id="restricted">Restricted projects</h3>
+    <p>The four levels apply to teams on the <code>#opt-in-channels</code> board. The bot keeps restricted projects off that board and out of public team listings and profiles. You can't follow their channels, ask to join or volunteer through the bot. If you need access or want to give it up, contact an organization owner privately. An owner must approve direct membership for each project separately.</p>
+    <p>Only owners can use <code>/restricted</code> in <code>#owners-desk</code>. Copy the project slug from <code>/restricted list</code>. Use <code>members</code> to review membership, <code>audit</code> to check permissions and <code>history</code> to review recent changes.</p>
+    <p>To <code>grant</code> or <code>revoke</code> direct membership, enter the slug, choose a linked member and give a reason in 10–500 characters. Check the private preview and confirm within ten minutes. Another team may still grant access after removal.</p>
     <h3 id="follow">Follow more than one channel</h3>
     <p>In <a href="https://discord.com/channels/1571261716690637011/1578497560686100542">#opt-in-channels</a>, open <b>Follow a channel</b> on an area’s post and pick one channel. To add another, reopen the same menu and pick a different channel, or use another area’s post. Your earlier follows stay active.</p>
     <p>For example, on the <b>Mobile Apps</b> post, pick <b>#android</b>, then reopen the menu and pick <b>#apple-ios</b>. Picking a channel you already follow removes that follow. Use <code>/leave-team</code> to see your followed channels.</p>
@@ -807,7 +812,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
   <div>
     <h2>Choose what to leave, then confirm</h2>
     <p>During the command rename, Discord may still show <code>/leave</code>. It opens the same picker.</p>
-    <p>Anyone can run <code>/leave-team</code>. It lists only their own roles: lead and maintainer roles, teams and channels they follow. Picking one and confirming removes it straight away, on GitHub and in Discord. No vote, no approval, no form.</p>
+    <p>Run <code>/leave-team</code> to see your roles and follows for listed teams. Choose an item and confirm to remove it right away. For <a href="#restricted">restricted projects</a>, contact an owner privately.</p>
     <ul class="rules">
       <li><b>Stepping down</b> goes one level down: a lead stays on as a maintainer, a maintainer as a contributor. They can step down further, or leave the team, in the same list.</li>
       <li><b>Leaving a team</b> also ends any maintainer or lead role on that team.</li>
@@ -826,7 +831,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 <h3>Asking for a mailbox</h3>
 <p>Linked members who contribute to, maintain or lead a team can ask for a mailbox. The team normally votes first, then one owner signs off. The bridge creates the mailbox on sync under the approved name.</p>
     <ul class="rules">
-<li>Run <code>/mail-request mailbox:jane team:&lt;your team&gt;</code>. Choose one of your own teams, then enter a reason of 20–500 characters in the form. Followers must first join a GitHub team through <b>Ask to join</b>.</li>
+<li>Run <code>/mail-request mailbox:jane team:&lt;your team&gt;</code>. Choose one of your eligible teams, then enter a reason of 20–500 characters in the form. Followers must first join a GitHub team through <b>Ask to join</b>.</li>
       <li><b>Step 1, team vote:</b> a vote card goes to that team's leads channel. Its leads and maintainers vote by majority, each with a reason. The request ends when a yes majority is no longer possible.</li>
       <li><b>Step 2, owner:</b> once the team approves, the card moves to <code>#owners-desk</code>, where any owner approves or declines with a reason. Owners can also decline at step 1.</li>
       <li>A team with no leads or maintainers goes straight to step 2.</li>
@@ -1115,7 +1120,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 
 <section class="band" id="setup"><div class="wrap">
 <h2>Repository status · 14 December 2026</h2>
-<p>This guide describes the bridge at <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/tree/bb899240b95f49d8cb4020e5ec82e6ecfaf5cc5e">main, revision bb89924</a>.</p>
+<p>The <a href="#restricted">restricted project instructions</a> apply once the bridge update goes live. The following status reflects the bridge at <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/tree/bb899240b95f49d8cb4020e5ec82e6ecfaf5cc5e">main, revision bb89924</a>.</p>
   <h3>Implemented on main</h3>
   <ul class="rules">
     <li><b>Mailbox requests</b> — Team members request an address with <code>/mail-request</code>. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/34" aria-label="Pull request 34">#34</a></li>

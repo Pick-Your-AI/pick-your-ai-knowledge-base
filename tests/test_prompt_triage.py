@@ -39,6 +39,26 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn("GitHub branch protections and rulesets for each PR's actual base branch", text)
         self.assertIn('do not treat proposed guidance on an unmerged branch as policy', text)
 
+    def test_pr_comparison_requires_a_complete_file_list_and_diff(self):
+        text = PROMPTS[1].read_text(encoding='utf-8')
+        inventory, queue = text.split('## Deliver the review queue', 1)
+        self.assertIn('Read every file-list page and compare the number of unique changed files with GitHub’s reported changed-file total', inventory)
+        self.assertIn('3,000-file cap', inventory)
+        self.assertIn('Verify that the diff accounts for every changed file and includes all changes needed to review it', inventory)
+        self.assertIn('missing or truncated patches', inventory)
+        self.assertIn('compare each textual patch’s additions and deletions with the reported per-file totals', inventory)
+        self.assertIn('another authorized source for the same comparison', inventory)
+        self.assertIn('Credit criteria only when their supporting evidence is complete', inventory)
+        self.assertIn('mark the comparison and PR coverage partial', inventory)
+        self.assertIn('identify the missing evidence and any criteria or standalone claims that could not be verified', inventory)
+        self.assertIn('Use the same file-list and diff completeness checks for new or changed comparisons', queue)
+        self.assertIn('On each reconciliation round, retry any still-incomplete comparison once', queue)
+
+    def test_incomplete_linked_pr_comparisons_prevent_full_issue_coverage(self):
+        text = PROMPTS[0].read_text(encoding='utf-8')
+        self.assertIn('Use the PR triage file-list and diff completeness checks whenever a linked PR is used to assess issue criteria', text)
+        self.assertIn('If required comparison evidence remains incomplete, mark issue coverage partial and identify the criteria that could not be verified', text)
+
     def test_pr_required_checks_use_the_governing_commit(self):
         text = PROMPTS[1].read_text(encoding='utf-8')
         inventory, queue = text.split('## Deliver the review queue', 1)
@@ -200,6 +220,24 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn('Repeat reconciliation if either recheck changes evidence used by the other report', pr_text)
         self.assertIn('mark repository triage complete only when both inventories and their required evidence are verified and both reports reflect the evidence they share', pr_text)
         self.assertIn('If either inventory or its required evidence cannot be verified or the reports cannot be reconciled, report combined coverage as partial', pr_text)
+
+    def test_combined_reconciliation_stops_after_one_shared_retry(self):
+        text = PROMPTS[1].read_text(encoding='utf-8').split('## Reconcile both queues', 1)[1]
+        self.assertIn('at most two combined reconciliation rounds in total, the initial round and one retry', text)
+        self.assertIn('Share this limit across both passes and all handoffs', text)
+        self.assertIn('without starting a separate standalone retry', text)
+        self.assertIn('If evidence still changes on the final allowed recheck, stop and report combined coverage as partial', text)
+        self.assertIn('the last verified observation time for each queue', text)
+        self.assertIn('identify what remains unresolved', text)
+
+    def test_standalone_reconciliation_stops_after_one_retry(self):
+        for prompt in PROMPTS:
+            with self.subTest(prompt=prompt.name):
+                text = prompt.read_text(encoding='utf-8').split('## Deliver the ', 1)[1]
+                standalone = text.split('## Reconcile both queues', 1)[0]
+                self.assertIn('For a standalone pass, retry reconciliation at most once', standalone)
+                self.assertIn('If evidence still changes on the final allowed recheck, stop and report partial coverage', standalone)
+                self.assertIn('the last verified observation time', standalone)
 
     def test_orchestrator_still_runs_its_own_triage(self):
         text = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')

@@ -49,6 +49,21 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('records and live resolution identify different repository IDs', establish)
         self.assertIn('stop until the operator confirms the intended immutable ID', establish)
 
+    def test_unproven_target_identity_keeps_fix_mode_read_only(self):
+        establish = self.text.split('## Establish the name')[1].split('## Trace current references')[0]
+        self.assertIn('Live resolution alone only identifies the current holder', establish)
+        self.assertIn(
+            'If neither `REPOSITORY_ID` nor trusted, independent records establish the intended ID',
+            establish,
+        )
+        self.assertIn(
+            'keep both modes read-only until the operator supplies or explicitly confirms it',
+            establish,
+        )
+        self.assertIn('Resolve the intended ID directly on GitHub', establish)
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('require the verified intended ID before any write', act)
+
     def test_reused_former_slug_requires_match_intent(self):
         trace = self.text.split('## Trace current references')[1].split('## Act and verify')[0]
         self.assertIn('live repository ID of each former slug', trace)
@@ -56,6 +71,22 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('preserve references intended for the current holder', trace)
         self.assertIn('leave ambiguous matches for owner review', trace)
         self.assertIn('before proposing or applying edits', trace)
+
+    def test_repository_checks_are_isolated_from_contribution_credentials(self):
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn(
+            'Run repository-controlled checks only in an isolated environment '
+            'without write credentials or other privileged credentials',
+            act,
+        )
+        self.assertIn('keep contribution credentials in a separate context', act)
+        self.assertIn('use audited CI when it provides equivalent credential isolation', act)
+        self.assertIn('verify the results for the revision being checked', act)
+        self.assertIn(
+            'Before pushing or opening a pull request, verify that any workflows it triggers',
+            act,
+        )
+        self.assertIn('Report which checks could not be verified and why', act)
 
     def test_index_lists_inputs(self):
         index = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')

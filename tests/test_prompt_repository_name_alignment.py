@@ -25,6 +25,23 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         relative = [t for t in targets if not re.match(r'^https?://', t)]
         self.assertEqual(relative, [], f'Relative links: {relative}')
 
+    def test_discovers_candidates_before_confirming_and_editing(self):
+        trace = self.text.split('## Trace current references')[1].split('## Act and verify')[0]
+        self.assertIn('candidate former names', trace)
+        self.assertIn('current references', trace)
+        self.assertIn('available lifecycle and rename records', trace)
+        self.assertIn('verify each candidate', trace)
+        self.assertIn('recorded repository ID', trace)
+        self.assertIn('accepted rename decision', trace)
+        self.assertIn('before proposing or applying edits', trace)
+        self.assertIn('unverified candidates', trace)
+
+    def test_private_findings_are_protected_in_all_outputs(self):
+        self.assertIn('both modes and all outputs', self.text)
+        self.assertIn('verify that every recipient has access', self.text)
+        self.assertIn('omit private repository identifiers and file links', self.text)
+        self.assertIn('unverified or lacks access', self.text)
+
     def test_index_lists_inputs(self):
         index = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')
         self.assertIn('optional: `MODE`, `REPOSITORY_ID`', index)

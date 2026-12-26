@@ -6,10 +6,13 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from pypdf import PdfReader
+from pypdf.generic import ContentStream
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1] / 'discord-team-access-flow'
 DOWNLOAD = 'Pick-Your-AI-Discord-Team-Access-Flow'
+BRAND_TOKENS = ROOT.parent / 'documents' / 'build' / 'brand' / 'tokens.css'
+TITLE = 'Pick Your AI — Discord team access flow'
 SUBTEAM_DEPLOYMENT = 'Once the sub-team update is deployed'
 SUBTEAM_DEPARTURE = ('leaving a sub-team ends only that membership on GitHub and in Discord. '
                      'Any existing parent-team membership stays.')
@@ -56,6 +59,30 @@ def marked_text(page):
 
     page.extract_text(visitor_operand_before=before, visitor_text=collect)
     return {mcid: ' '.join(text.split()) for mcid, text in texts.items()}
+
+
+def pdf_text_styles(stream, resources, pdf, fill='000000'):
+    font = None
+    stack = []
+    for operands, op in stream.operations:
+        if op == b'q':
+            stack.append((font, fill))
+        elif op == b'Q':
+            font, fill = stack.pop()
+        elif op in (b'rg', b'g'):
+            # Round stored RGB fractions back to the palette's eight-bit channels.
+            channels = operands if op == b'rg' else operands * 3
+            fill = ''.join(f'{round(float(channel) * 255):02x}' for channel in channels)
+        elif op == b'Tf':
+            selected = resources['/Font'][operands[0]]
+            font = selected.get('/BaseFont') or selected['/FontDescriptor']['/FontName']
+        elif op in (b'Tj', b'TJ', b"'", b'"'):
+            yield font, fill
+        elif op == b'Do':
+            form = resources['/XObject'][operands[0]]
+            if form['/Subtype'] == '/Form':
+                yield from pdf_text_styles(ContentStream(form, pdf),
+                                           form.get('/Resources', resources), pdf, fill)
 
 
 class TeamAccessGuideTests(unittest.TestCase):
@@ -147,6 +174,76 @@ class TeamAccessGuideTests(unittest.TestCase):
             if not data.startswith(b'xref', int(offset)):
                 self.assertGreaterEqual(tuple(map(int, version.split('.'))), (1, 5))
 
+    def test_pdf_has_the_guide_title_in_document_properties(self):
+        pdf = PdfReader(ROOT / (DOWNLOAD + '.pdf'), strict=True)
+        self.assertIsNotNone(pdf.metadata)
+        self.assertEqual(pdf.metadata.title, TITLE)
+        self.assertTrue(pdf.trailer['/Root']['/ViewerPreferences']['/DisplayDocTitle'])
+
+    def test_pdf_follow_link_is_tagged_and_covers_the_linked_text(self):
+        pdf = PdfReader(ROOT / (DOWNLOAD + '.pdf'), strict=True)
+        page = pdf.pages[1]
+        target = '/sub-team-threads'
+        links = [ref for ref in page.get('/Annots', [])
+                 if ref.get_object().get('/Dest') == target]
+        self.assertEqual(len(links), 1)
+        annotation = links[0].get_object()
+        self.assertEqual(annotation['/Subtype'], '/Link')
+        self.assertEqual(annotation['/Contents'], 'sub-team threads')
+        self.assertEqual(page['/Tabs'], '/S')
+        self.assertEqual(pdf.get_destination_page_number(pdf.named_destinations[target]), 4)
+        self.assertTrue(pdf.pages[4].extract_text().lstrip().startswith('Sub-team threads'))
+
+        nums = pdf.trailer['/Root']['/StructTreeRoot']['/ParentTree']['/Nums']
+        parent_tree = dict(zip(nums[::2], nums[1::2]))
+        link_ref = parent_tree[annotation['/StructParent']]
+        link = link_ref.get_object()
+        self.assertEqual(link['/S'], '/Link')
+        self.assertEqual(link['/P']['/S'], '/P')
+        self.assertIn(link_ref, link['/P']['/K'])
+        children = [child.get_object() for child in link['/K']]
+        reference, = [child for child in children if child['/Type'] == '/OBJR']
+        self.assertEqual(reference.raw_get('/Obj'), links[0])
+        self.assertEqual(reference.raw_get('/Pg'), page.indirect_reference)
+        linked_text, = [child for child in children if child['/Type'] == '/StructElem']
+        mcid = linked_text['/K']
+        self.assertEqual(parent_tree[page['/StructParents']].get_object()[mcid],
+                         linked_text.indirect_reference)
+        self.assertEqual(marked_text(page)[mcid], 'sub-team threads')
+
+        origins = {'sub-team threads': [], '.': []}
+
+        def collect(value, cm, tm, font, size):
+            label = value.strip()
+            if label in origins:
+                x, y = tm[4:6]
+                origins[label].append((x * cm[0] + y * cm[2] + cm[4],
+                                       x * cm[1] + y * cm[3] + cm[5]))
+
+        page.extract_text(visitor_text=collect)
+        self.assertEqual(len(origins['sub-team threads']), 1)
+        x, y = origins['sub-team threads'][0]
+        after_link = [end_x for end_x, end_y in origins['.'] if end_y == y and end_x > x]
+        self.assertTrue(after_link)
+        left, bottom, right, top = annotation['/Rect']
+        self.assertAlmostEqual(float(left), x, delta=3)
+        self.assertAlmostEqual(float(right), min(after_link), delta=3)
+        self.assertLess(bottom, y)
+        self.assertLess(y, top)
+
+    def test_pdf_body_and_running_footers_use_brand_styles(self):
+        pdf = PdfReader(ROOT / (DOWNLOAD + '.pdf'), strict=True)
+        palette = set(re.findall(r'--palette-[\w-]+:\s*#([0-9a-f]{6})', BRAND_TOKENS.read_text()))
+        for number, page in enumerate(pdf.pages, 1):
+            styles = set(pdf_text_styles(page.get_contents(), page['/Resources'], pdf))
+            self.assertTrue(styles)
+            with self.subTest(page=number, style='font'):
+                unexpected = {font for font, _ in styles
+                              if not re.search(r'DMSans|SpaceGrotesk|IBMPlexMono', font.replace(' ', ''))}
+                self.assertEqual(unexpected, set())
+            with self.subTest(page=number, style='fill'):
+                self.assertEqual({fill for _, fill in styles} - palette, set())
+
     def test_pdf_restricted_projects_are_in_tagged_reading_order(self):
         pdf = PdfReader(ROOT / (DOWNLOAD + '.pdf'))
         page = next(page for page in pdf.pages if 'Restricted projects' in page.extract_text())
@@ -178,12 +275,16 @@ class TeamAccessGuideTests(unittest.TestCase):
         for phrase in ('contact an organization owner privately', 'Copy the project slug',
                        'grant', 'revoke', 'confirm within ten minutes'):
             self.assertIn(phrase, instructions)
+        extracted = page.extract_text()
+        self.assertTrue(extracted.startswith('Restricted projects'))
+        self.assertNotIn('Four levels\n', extracted)
+        self.assertNotIn('Joining the organization', extracted)
 
     def test_other_replaced_pdf_passages_are_tagged(self):
         pdf = PdfReader(ROOT / (DOWNLOAD + '.pdf'))
         nums = pdf.trailer['/Root']['/StructTreeRoot']['/ParentTree']['/Nums']
         checks = (
-            (1, "Sub-teams aren't in Follow a channel", '/P'),
+            (1, "Sub-teams aren't in", '/P'),
             (6, 'Members of eligible teams can ask for a mailbox', '/P'),
             (6, 'Step down, leave a team or unfollow', '/TD'),
             (7, 'The restricted project instructions apply once the bridge update goes live', '/P'),
@@ -201,6 +302,18 @@ class TeamAccessGuideTests(unittest.TestCase):
                     node = node['/P']
                 self.assertIn(expected_role, roles)
                 self.assertIn('/Document', roles)
+
+    def test_pdf_replaced_passages_extract_in_section_order(self):
+        pdf = PdfReader(ROOT / (DOWNLOAD + '.pdf'), strict=True)
+        checks = (
+            (6, 'Step down, leave a team or unfollow', '/meetings'),
+            (6, 'Members of eligible teams can ask for a mailbox', '/mail-request Ask for a mailbox'),
+            (7, 'The restricted project instructions apply', 'Pick Your AI is a volunteer project'),
+        )
+        for index, passage, following in checks:
+            with self.subTest(passage=passage):
+                text = ' '.join(pdf.pages[index].extract_text().split())
+                self.assertLess(text.index(passage), text.index(following))
 
     def test_pdf_keeps_both_sides_and_timing(self):
         try:

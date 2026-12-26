@@ -28,9 +28,10 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
 try:
+    import idna
     import yaml
 except ImportError:  # pragma: no cover
-    sys.exit("PyYAML is required: pip install pyyaml")
+    sys.exit("PyYAML and idna are required: pip install pyyaml idna")
 
 ROOT = Path(__file__).resolve().parent.parent
 UPPER = "dictionary/upper.json"
@@ -204,13 +205,19 @@ def is_https_url(value):
         if ":" in host:
             ipaddress.IPv6Address(host)
             return True
-        host = host.encode("idna").decode("ascii").rstrip(".")
+        host = idna.uts46_remap(host, std3_rules=True).removesuffix(".")
         if re.fullmatch(r"[0-9.]+", host):
             ipaddress.IPv4Address(host)
             return True
-        return len(host) <= 253 and all(
-            re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label)
+        # Validate internationalized labels even when they are already in ASCII.
+        labels = [
+            idna.alabel(label).decode("ascii")
+            if label.startswith("xn--") or not label.isascii() else label
             for label in host.split(".")
+        ]
+        return len(".".join(labels)) <= 253 and all(
+            re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label)
+            for label in labels
         )
     except (ValueError, UnicodeError):
         return False

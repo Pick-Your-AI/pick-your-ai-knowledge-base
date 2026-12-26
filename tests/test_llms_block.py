@@ -54,7 +54,10 @@ class LlmsBlockTests(unittest.TestCase):
 
     def test_https_url_passes(self):
         for url in ("https://example.invalid/llms.txt", "https://[::1]:443/llms.txt",
-                    "https://192.0.2.255/llms.txt", "https://123.example/llms.txt"):
+                    "https://192.0.2.255/llms.txt", "https://123.example/llms.txt",
+                    "https://faß.example/llms.txt", "https://XN--FA-HIA.example./llms.txt",
+                    "https://ab--cd.bücher.example/llms.txt",
+                    "https://example。xn--bcher-kva/llms.txt"):
             with self.subTest(url=url):
                 self.assertEqual(self.gate(f"llms:\n  llms_txt: '{url}'\n")[0], 0)
 
@@ -62,7 +65,9 @@ class LlmsBlockTests(unittest.TestCase):
         for url in ("https://", "https:///llms.txt", "https://:443/llms.txt",
                     "https://bad..host/llms.txt", "https://-bad.example/llms.txt",
                     "https://[invalid]/llms.txt", "https://example.invalid:bad/llms.txt",
-                    "https://256.256.256.256/llms.txt", "https://192.0.2.256./llms.txt"):
+                    "https://256.256.256.256/llms.txt", "https://192.0.2.256./llms.txt",
+                    "https://xn--a.example/llms.txt", "https://example.xn--0./llms.txt",
+                    "https://ｘｎ－－ａ.example/llms.txt"):
             with self.subTest(url=url):
                 code, out = self.gate(f"llms:\n  publishes_agent_readable: true\n  llms_txt: '{url}'\n")
                 self.assertEqual(code, 1, out)

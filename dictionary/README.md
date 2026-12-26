@@ -26,9 +26,10 @@ The consolidated vocabulary, index, and roadmap of Pick Your AI. Future agents a
   `roadmap`) when marked `ready`, attach every term to an `upper.*` class, and record valid `roadmap`,
   `llms` and `agents_md` metadata when present. In `llms`, the two flags are booleans, `llms_txt` is a
   repo-relative path or `https://` URL with a valid hostname, and the two lists hold non-empty strings.
-  The `llms` block and its fields may be omitted; when present they must have the stated types.
+  Internationalized hostnames must satisfy IDNA. The `llms` block and its fields may be omitted;
+  when present they must have the stated types.
 
-Run locally: `pip install pyyaml && python3 scripts/check_dictionary.py --base origin/main`
+Run locally: `pip install pyyaml idna && python3 scripts/check_dictionary.py --base origin/main`
 
 ## Review index coverage
 

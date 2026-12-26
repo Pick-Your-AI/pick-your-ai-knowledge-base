@@ -80,13 +80,47 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
             act,
         )
         self.assertIn('keep contribution credentials in a separate context', act)
-        self.assertIn('use audited CI when it provides equivalent credential isolation', act)
-        self.assertIn('verify the results for the revision being checked', act)
+
+    def test_private_check_data_is_protected_in_local_runs_and_ci(self):
+        act = self.text.split('## Act and verify')[1]
+        local = next(line for line in act.splitlines() if line.startswith('- Run the applicable checks'))
+        ci = next(line for line in act.splitlines() if line.startswith('- If local isolation is unavailable'))
+        self.assertIn('For any check that can access private data, verify before execution', local)
+        self.assertIn('block outbound traffic by default', local)
+        self.assertIn('prevent disclosure to unauthorized recipients', local)
         self.assertIn(
-            'Before pushing or opening a pull request, verify that any workflows it triggers',
+            'Keep logs, summaries, artifacts and other outputs inside the isolated environment for review',
+            local,
+        )
+        self.assertIn('Release them only after review and apply the audience restrictions above', local)
+        self.assertIn(
+            'use audited CI only if it provides equivalent credential isolation, '
+            'outbound network restrictions and output controls',
+            ci,
+        )
+        self.assertIn('CI holds outputs for review before release', ci)
+        self.assertIn('including automatically uploaded artifacts and job logs', ci)
+        self.assertIn('Verify the results for the revision being checked', ci)
+        self.assertIn('If neither environment has verifiable controls, defer the check', ci)
+        self.assertIn('Report which checks could not be verified and why', ci)
+
+    def test_every_workflow_triggering_github_write_requires_verification(self):
+        act = self.text.split('## Act and verify')[1]
+        self.assertIn('Before each GitHub write that can trigger repository-controlled code', act)
+        writes = next(line for line in act.splitlines() if line.startswith('- Before each GitHub write'))
+        self.assertIn('all workflows it can trigger, directly or indirectly', writes)
+        self.assertIn('creating a fork, creating a remote branch, pushing commits', writes)
+        self.assertIn('opening or updating a pull request', writes)
+        self.assertIn('including the source repository when creating a fork', writes)
+        self.assertIn('meet the same controls', writes)
+        self.assertIn(
+            'If you cannot determine what will run or verify the controls, defer the write and report why',
+            writes,
+        )
+        self.assertIn(
+            'For fork creation, verify the source against the intended ID and check the intended fork location',
             act,
         )
-        self.assertIn('Report which checks could not be verified and why', act)
 
     def test_index_lists_inputs(self):
         index = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')

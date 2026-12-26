@@ -267,6 +267,33 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('verify that each recipient and destination is authorized for the specific data', act)
         self.assertIn('If you cannot verify the recipients, destinations or their access, defer the write', act)
 
+    def test_github_writes_require_enforced_repository_id_binding(self):
+        fix = self.text.split('### Fix workflow', 1)[1]
+        preflight = fix.split('- Before every GitHub write', 1)[1].split('\n- ', 1)[0]
+        self.assertIn('bind the operation to the verified immutable ID of every existing repository it uses', preflight)
+        self.assertIn('both the base and head repositories of a cross-repository pull request', preflight)
+        self.assertIn('an ID-addressed operation or a GitHub-enforced restriction', preflight)
+        self.assertIn('rejects any different repository ID for that role', preflight)
+        self.assertIn('when GitHub carries out the write, including on retries and deferred operations', preflight)
+        self.assertIn('If you cannot verify this binding, defer the write', preflight)
+        self.assertIn('slug-addressed writes that could use a different repository after a rename or name reuse', preflight)
+        fork = next(line for line in fix.splitlines() if line.startswith('- For fork creation'))
+        self.assertIn('binds the source to its verified ID and enforces the approved fork owner and location', fork)
+        self.assertIn('Defer creation if GitHub could use an existing repository in place of the new fork', fork)
+        self.assertIn("Verify the fork's immutable ID and parent before using it in a write", fork)
+
+    def test_github_write_delivery_controls_cover_queued_integration_events(self):
+        fix = self.text.split('### Fix workflow', 1)[1]
+        recipients = fix.split('- For each GitHub write, identify all automatic recipients', 1)[1]
+        recipients = recipients.split('\n### Report', 1)[0]
+        self.assertIn('verify before writing that an independently enforced control', recipients)
+        self.assertIn('keeps the specific data within the approved audience', recipients)
+        self.assertIn('from event creation through delivery and downstream processing', recipients)
+        self.assertIn('delayed deliveries, retries, redeliveries, integration fetches and forwarding', recipients)
+        self.assertIn('even if subscriptions, permissions or forwarding settings change after the write', recipients)
+        self.assertIn('fresh verification and approval before a new recipient can receive the data', recipients)
+        self.assertIn('If you cannot verify enforcement, defer any write that could expose protected data', recipients)
+
     def test_every_github_write_requires_an_authorized_request_path(self):
         trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
         requests = next(line for line in trust.splitlines() if 'former-slug resolution' in line)

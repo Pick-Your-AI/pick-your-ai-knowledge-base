@@ -58,19 +58,42 @@ class TriagePromptsTests(unittest.TestCase):
         queue, _ = queue.split('## Reconcile both queues', 1)
         self.assertIn('required checks GitHub uses for the current comparison before queuing', inventory)
         self.assertIn('Verify current merge queue membership for every PR', inventory)
-        self.assertIn('verify its current merge-group SHA and the required check results GitHub uses for that group', inventory)
-        self.assertIn('Record merge queue membership, merge-group SHA and check results separately from the pre-queue checks', queue)
+        self.assertIn('For each active group relevant to that decision, verify its SHA, its membership and the state of its required checks', inventory)
+        self.assertIn('Record merge queue membership, queue state, applicable merge-group SHAs and check states separately from the pre-queue checks', queue)
         self.assertIn('mark queue evidence unavailable', inventory)
-        self.assertIn('Use the current merge-group results when assessing queue blockers', inventory)
+        self.assertIn('assess queue blockers using the applicable group results', inventory)
 
     def test_pr_refresh_rechecks_queue_evidence_at_unchanged_shas(self):
         text = PROMPTS[1].read_text(encoding='utf-8')
         refresh = text.split('Even when the base branch and both SHAs are unchanged', 1)[1]
         refresh = refresh.split('Recheck the inventory and row evidence after applying changes', 1)[0]
         self.assertIn('on every refresh, even when the base and head SHAs match', refresh)
-        self.assertIn('On every refresh also recheck merge queue membership and, for a queued PR, its current merge-group SHA and required check results', refresh)
+        self.assertIn('On every refresh also recheck merge queue membership and state', refresh)
         self.assertIn('Use the same check selection and reporting rules as in the initial inventory', refresh)
         self.assertIn('Reassess the disposition and next action whenever that evidence changes', refresh)
+
+    def test_pr_queue_blockers_use_base_branch_grouping_rule_on_every_refresh(self):
+        text = PROMPTS[1].read_text(encoding='utf-8')
+        inventory, queue = text.split('## Deliver the review queue', 1)
+        self.assertIn('verify the actual base branch’s **Only merge non-failing pull requests** setting', inventory)
+        self.assertIn('verify which current merge-group results GitHub uses to advance the PR', inventory)
+        self.assertIn('When the setting is enabled, each PR must satisfy its own group’s required checks', inventory)
+        self.assertIn('When it is disabled, a later group’s passing checks can cover an earlier PR even if its own group failed', inventory)
+        self.assertIn('Verify that the later group includes that PR and that its result applies under the current queue ordering before treating it as covered', inventory)
+        self.assertIn('Distinguish a failed group check from a check that currently blocks the PR', inventory)
+        self.assertIn('verify the actual base branch’s grouping setting, applicable groups and required check states again', queue)
+
+    def test_verified_queue_waits_count_as_current_evidence(self):
+        text = PROMPTS[1].read_text(encoding='utf-8')
+        inventory, queue = text.split('## Deliver the review queue', 1)
+        self.assertIn('If GitHub confirms a queued PR is waiting for group assignment, record that state without requiring a group SHA or check results', inventory)
+        self.assertIn('A missing SHA alone is insufficient', inventory)
+        self.assertIn('For each active group relevant to that decision, verify its SHA, its membership and the state of its required checks', inventory)
+        self.assertIn('Record a verified wait for required checks as pending', inventory)
+        self.assertIn('If membership, queue state, a grouping setting needed to select the governing checks or required group evidence cannot be verified, mark queue evidence unavailable', inventory)
+        self.assertIn('Use the same check selection and reporting rules as in the initial inventory', queue)
+        self.assertIn('A verified wait for group assignment or for required checks counts as current queue evidence', queue)
+        self.assertIn('Mark coverage partial when a required page, comparison or evidence cannot be refreshed or verified', queue)
 
     def test_triage_handoffs_require_receiver_verification_before_transfer(self):
         for prompt in PROMPTS:
@@ -93,13 +116,33 @@ class TriagePromptsTests(unittest.TestCase):
         for prompt in (*PROMPTS, ROOT / 'prompts/README.md'):
             with self.subTest(prompt=prompt.name):
                 text = prompt.read_text(encoding='utf-8')
-                self.assertIn('Before each transfer in either direction', text)
-                self.assertIn('the sender must verify that both the recipient and the receiving runtime or service are authorized to receive each field', text)
+                self.assertIn('This output rule also applies to every handoff in either direction', text)
                 self.assertIn('including links, excerpts and summaries', text)
                 self.assertIn('Share only fields whose authorization is verified', text)
                 self.assertIn('If required evidence must be withheld, report a partial handoff', text)
                 self.assertIn('report a blocked handoff if no usable handoff can proceed', text)
                 self.assertIn('without revealing withheld details', text)
+
+    def test_every_triage_output_requires_field_authorization(self):
+        for prompt in (*PROMPTS, ROOT / 'prompts/README.md'):
+            with self.subTest(prompt=prompt.name):
+                text = prompt.read_text(encoding='utf-8')
+                self.assertIn('Before displaying, saving or sending any triage output', text)
+                self.assertIn('including standalone and combined reports, coverage gaps and progress updates', text)
+                self.assertIn('verify the actual destination and everyone who can access it, including the caller and any receiving runtime or service', text)
+                self.assertIn('authorized to receive each field', text)
+                self.assertIn('Omit restricted fields and any details derived from them, including recommendations, ordering and counts that would reveal withheld evidence', text)
+                self.assertIn('If the destination or its audience cannot be verified, withhold the output', text)
+                self.assertIn('Report missing or withheld evidence only if the gap can be described without revealing withheld details', text)
+                self.assertIn('mark the published report partial wherever that can be stated safely', text)
+
+        for prompt in PROMPTS:
+            with self.subTest(report=prompt.name):
+                report = prompt.read_text(encoding='utf-8').split('## Deliver the ', 1)[1]
+                self.assertIn('Apply the output rule to every row and summary', report)
+
+        combined = PROMPTS[1].read_text(encoding='utf-8').split('## Reconcile both queues', 1)[1]
+        self.assertIn('Apply the output rule to combined findings and coverage totals', combined)
 
     def test_combined_reconciliation_checks_authorization_in_both_directions(self):
         text = PROMPTS[1].read_text(encoding='utf-8').split('## Reconcile both queues', 1)[1]

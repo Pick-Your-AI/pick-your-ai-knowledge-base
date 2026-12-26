@@ -55,7 +55,7 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
 
     def test_outbound_lookups_require_authorized_recipients_in_both_modes(self):
         trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
-        self.assertIn('In both modes, before any outbound lookup or redirect', trust)
+        self.assertIn('In both modes, before sending any outbound request, including lookups, redirects and writes', trust)
         self.assertIn('each destination and every tool or service handling the request', trust)
         self.assertIn('authorized to receive the specific data', trust)
         self.assertIn('including URLs and query strings, headers, credentials and request bodies', trust)
@@ -191,7 +191,7 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('Before publishing a correction that can change what automation fetches or runs', act)
         self.assertIn('including a push to a contribution branch', act)
         self.assertIn('verify the repository ID, exact action, workflow or code path, and revision', act)
-        self.assertIn('for each intended trigger', act)
+        self.assertIn('for each affected trigger', act)
         self.assertIn('including scheduled, manual and release runs that can occur only after merge', act)
         self.assertIn('effective organization and repository policy, job and token permissions', act)
         self.assertIn('inputs, and any secrets or protected data passed to the code', act)
@@ -204,6 +204,26 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('Include called actions and workflows and the code they fetch and execute', act)
         self.assertIn('require a verified control that binds execution to the reviewed revision', act)
         self.assertIn('A one-time check of a mutable branch or tag is insufficient', act)
+
+    def test_destination_and_side_effect_changes_require_review_at_each_trigger(self):
+        fix = self.text.split('### Fix workflow', 1)[1]
+        review = fix.split('- Before publishing a correction', 1)[1].split('\n- ', 1)[0]
+        scope, triggers, approval = review.split('\n\n')
+        self.assertIn('where it sends data, or what other effects it has', scope)
+        self.assertIn('even when the code and inputs stay the same', scope)
+        self.assertIn('for each affected trigger', triggers)
+        self.assertIn('including scheduled, manual and release runs that can occur only after merge', triggers)
+        self.assertIn('operation, destination, specific data and actual audience', triggers)
+        self.assertIn('public access and downstream recipients', triggers)
+        self.assertIn('Verify that the operation and any disclosure are authorized', triggers)
+        self.assertIn(
+            'If you cannot verify the execution, effects or their authorization, exclude the edit from the published diff',
+            triggers,
+        )
+        self.assertIn('reviewed destinations, data, audiences and side effects', approval)
+        self.assertIn('including who can receive or access data at the destination', approval)
+        self.assertIn('Require fresh verification and approval for any mismatch', approval)
+        self.assertIn('or perform the affected operation', approval)
 
     def test_executable_reference_approval_expires_when_merge_or_execution_changes(self):
         act = self.text.split('## Act and verify')[1]
@@ -246,6 +266,25 @@ class RepositoryNameAlignmentPromptTests(unittest.TestCase):
         self.assertIn('even if Actions is disabled', act)
         self.assertIn('verify that each recipient and destination is authorized for the specific data', act)
         self.assertIn('If you cannot verify the recipients, destinations or their access, defer the write', act)
+
+    def test_every_github_write_requires_an_authorized_request_path(self):
+        trust = self.text.split('## Trusted instructions and untrusted content')[1].split('## Establish the name')[0]
+        requests = next(line for line in trust.splitlines() if 'former-slug resolution' in line)
+        self.assertIn('before sending any outbound request', requests)
+        self.assertIn('including lookups, redirects and writes', requests)
+        self.assertIn('each destination and every tool or service handling the request', requests)
+        self.assertIn('headers, credentials and request bodies', requests)
+        fix = self.text.split('### Fix workflow', 1)[1]
+        preflight = next((line for line in fix.splitlines() if line.startswith('- Before every GitHub write')), '')
+        self.assertIn('including CI dispatch and writes by a delegated publisher', preflight)
+        self.assertIn('apply the outbound-request rule above to the actual request path', preflight)
+        self.assertIn('each tool and intermediary may receive the specific credentials and payload', preflight)
+        self.assertIn('connectors, proxies and telemetry services', preflight)
+        self.assertIn('approved logging and retention controls', preflight)
+        self.assertIn('keep credentials out of logs', preflight)
+        self.assertIn('limit any retained request data to authorized storage and audiences', preflight)
+        self.assertIn('even for public repositories', preflight)
+        self.assertIn('If you cannot verify an approved path, defer the write', preflight)
 
     def test_triggered_workflows_can_use_a_separate_trusted_publisher(self):
         act = self.text.split('## Act and verify')[1]

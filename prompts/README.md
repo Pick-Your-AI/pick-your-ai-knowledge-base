@@ -10,6 +10,8 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 | [Pull request triage](pull-request-triage.md) | Follow issue triage. Triage every open PR, including drafts and standalone PRs, and reconcile the two inventories. | `REPOSITORY` and, when available, the issue triage report |
 | [Repository issue-to-merge orchestrator](repository-issue-to-merge.md) | Inventory and triage a repository's open issues and PRs, coordinate implementation, complete independent and adversarial review, obtain maintainer acceptance, and merge approved work. | Required: `REPOSITORY`; optional: `FAN_OUT`, `PULLFROG_VERIFIED`, `REVIEW_ROUND_LIMIT`. |
 
+The triage pair can run independently as a read-only handoff. The orchestrator has its own inventory and triage phases; the pair does not replace those phases, and its reports are supporting evidence to verify afresh.
+
 ## Use
 
 1. Read the target repository's AGENTS.md, README, CONTRIBUTING.md, CODEOWNERS, security policy, and relevant architecture documentation.

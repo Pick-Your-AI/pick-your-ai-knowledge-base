@@ -49,22 +49,47 @@ class TriagePromptsTests(unittest.TestCase):
 
     def test_pr_matching_inventory_has_full_coverage(self):
         text = PROMPTS[1].read_text(encoding='utf-8')
-        self.assertIn('A matching inventory with complete evidence has full coverage', text)
+        self.assertIn('A matching inventory with complete, current evidence has full coverage', text)
         self.assertIn('including a verified empty PR queue', text)
+
+    def test_pr_reconciliation_rechecks_evidence_at_unchanged_shas(self):
+        text = PROMPTS[1].read_text(encoding='utf-8')
+        self.assertIn('Even when the base branch and both SHAs are unchanged, recheck the mutable evidence used in every row', text)
+        self.assertIn('description, draft status, conversation, review decisions, outstanding threads, required checks', text)
+        self.assertIn('Reassess the disposition and next action whenever that evidence changes', text)
+        self.assertIn('when a required page, comparison or evidence cannot be refreshed or verified', text)
 
     def test_issue_reconciliation_refreshes_edits_before_handoff(self):
         text = PROMPTS[0].read_text(encoding='utf-8')
         self.assertIn('by number and update marker or relevant fields', text)
         self.assertIn('Refresh changed issue rows, including acceptance criteria, links, disposition and next action', text)
-        self.assertIn('If a changed row or its current evidence cannot be verified, identify the issue and mark coverage partial', text)
         pr_text = PROMPTS[1].read_text(encoding='utf-8')
         self.assertIn('open-issue inventory and its update markers or relevant fields are still current', pr_text)
 
     def test_incomplete_issue_reads_prevent_full_coverage(self):
         text = PROMPTS[0].read_text(encoding='utf-8')
         self.assertIn('Mark coverage partial whenever a required listing page or item read is incomplete', text)
-        self.assertIn('identify each affected page or issue and what could not be verified', text)
+        self.assertIn('Identify each affected page or issue and what could not be verified', text)
         self.assertIn('all required listing pages and item reads are complete', text)
+
+    def test_issue_reconciliation_rechecks_linked_evidence_at_unchanged_marker(self):
+        text = PROMPTS[0].read_text(encoding='utf-8')
+        self.assertIn('Even when an issue’s own update marker is unchanged, recheck the evidence used in its row', text)
+        self.assertIn('blockers, dependent issues, duplicate candidates, linked PRs and Project fields', text)
+        self.assertIn('Update every affected row’s priority, disposition and next action as the evidence warrants', text)
+        self.assertIn('Mark coverage partial whenever a required listing page or item read is incomplete or any required evidence cannot be rechecked', text)
+
+    def test_combined_reconciliation_propagates_changed_criteria_before_completion(self):
+        issue_text = PROMPTS[0].read_text(encoding='utf-8')
+        pr_text = PROMPTS[1].read_text(encoding='utf-8')
+        self.assertIn('use the combined reconciliation in the PR prompt before declaring repository triage complete', issue_text)
+        self.assertIn('Feed changed issue evidence back into every affected PR row', pr_text)
+        self.assertIn('reassess criteria coverage, disposition and next action even when the links and SHAs are unchanged', pr_text)
+        self.assertIn('Apply any resulting PR changes to the affected issue rows', pr_text)
+        self.assertIn('After applying those updates, recheck both inventories and the required evidence behind their rows', pr_text)
+        self.assertIn('Repeat reconciliation if either recheck changes evidence used by the other report', pr_text)
+        self.assertIn('mark repository triage complete only when both inventories and their required evidence are verified and both reports reflect the evidence they share', pr_text)
+        self.assertIn('If either inventory or its required evidence cannot be verified or the reports cannot be reconciled, report combined coverage as partial', pr_text)
 
     def test_orchestrator_still_runs_its_own_triage(self):
         text = (ROOT / 'prompts/README.md').read_text(encoding='utf-8')

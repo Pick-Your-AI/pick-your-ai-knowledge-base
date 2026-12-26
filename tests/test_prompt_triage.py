@@ -43,7 +43,22 @@ class TriagePromptsTests(unittest.TestCase):
         text = PROMPTS[1].read_text(encoding='utf-8')
         self.assertIn('base branches, current base SHAs and current head SHAs', text)
         self.assertIn('If the base branch, base SHA or head SHA changed, refresh the diff, criteria assessment and mergeability', text)
-        self.assertIn('otherwise mark coverage partial', text)
+        self.assertIn('required checks, review decisions, disposition and next action for the current comparison', text)
+        self.assertIn('If the base branch changed, recheck its branch protections and rulesets', text)
+        self.assertIn('when a required page, comparison or evidence cannot be refreshed or verified', text)
+
+    def test_pr_matching_inventory_has_full_coverage(self):
+        text = PROMPTS[1].read_text(encoding='utf-8')
+        self.assertIn('A matching inventory with complete evidence has full coverage', text)
+        self.assertIn('including a verified empty PR queue', text)
+
+    def test_issue_reconciliation_refreshes_edits_before_handoff(self):
+        text = PROMPTS[0].read_text(encoding='utf-8')
+        self.assertIn('by number and update marker or relevant fields', text)
+        self.assertIn('Refresh changed issue rows, including acceptance criteria, links, disposition and next action', text)
+        self.assertIn('If a changed row or its current evidence cannot be verified, identify the issue and mark coverage partial', text)
+        pr_text = PROMPTS[1].read_text(encoding='utf-8')
+        self.assertIn('open-issue inventory and its update markers or relevant fields are still current', pr_text)
 
     def test_incomplete_issue_reads_prevent_full_coverage(self):
         text = PROMPTS[0].read_text(encoding='utf-8')

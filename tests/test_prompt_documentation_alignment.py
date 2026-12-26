@@ -20,6 +20,26 @@ class DocumentationAlignmentPromptTests(unittest.TestCase):
         relative = [t for t in targets if not re.match(r'^https?://', t)]
         self.assertEqual(relative, [], f'Relative links: {relative}')
 
+    def test_edit_mode_has_verified_contribution_policy_and_fallback(self):
+        for phrase in (
+            'maintainer-approved policy from the target\'s default branch',
+            'verified repository settings and permissions',
+            'unmerged branches as audit evidence',
+            'return proposed edits',
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.text)
+
+    def test_all_local_execution_requires_verified_isolated_checkout(self):
+        for phrase in (
+            'local examples, documentation checks and generated-output refreshes',
+            'verified checkout',
+            'isolated, credential-free environment',
+            'inspection or existing CI evidence',
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.text)
+
 
 if __name__ == '__main__':
     unittest.main()

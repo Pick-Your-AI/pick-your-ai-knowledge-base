@@ -24,6 +24,7 @@ env:
   PRIOR_HEAD: ${{ github.event.before }}
   PULLFROG_AGENT: opencode
   PULLFROG_OPENCODE_VERSION: '2'
+  REVIEW_ATTEMPT: primary
 
 jobs:
   route:
@@ -50,6 +51,8 @@ jobs:
       role_b: ${{ steps.select.outputs.role_b }}
       model_a: ${{ steps.select.outputs.model_a }}
       model_b: ${{ steps.select.outputs.model_b }}
+      fallback_a: ${{ steps.select.outputs.fallback_a }}
+      fallback_b: ${{ steps.select.outputs.fallback_b }}
     steps:
       - &checkout
         name: Load the trusted review controller
@@ -101,11 +104,9 @@ jobs:
       ROLE: routine-a
       REVIEW_LANE: ${{ needs.route.outputs.role_a }}
       REVIEW_MODEL: ${{ needs.route.outputs.model_a }}
-      EXPECTED_HEAD: ${{ needs.route.outputs.head }}
-      EXPECTED_BASE: ${{ needs.route.outputs.base }}
-      EXPECTED_PACKET: ${{ needs.route.outputs.packet_digest }}
     outputs: &report-output
       report: ${{ steps.verify.outputs.report }}
+      retry: ${{ steps.verify.outputs.retry }}
     steps: &guarded-review
       - *checkout
       - name: Load the exact frozen candidate
@@ -117,9 +118,13 @@ jobs:
       - name: Prepare a data-only review packet
         env:
           GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ needs.route.outputs.head }}
+          EXPECTED_BASE: ${{ needs.route.outputs.base }}
+          EXPECTED_PACKET: ${{ needs.route.outputs.packet_digest }}
         run: python3 .github/scripts/pullfrog_routine.py prepare
       - name: Review changed behavior
         id: agent
+        continue-on-error: ${{ env.REVIEW_ATTEMPT == 'primary' }}
         uses: pullfrog/pullfrog@4aeccc0c8870c753276f7abe6a646b3cec818780 # v0.1.193
         with:
           model: ${{ env.REVIEW_MODEL }}
@@ -131,9 +136,10 @@ jobs:
           timeout: 18m
           output_schema: |
             {"type":"object","additionalProperties":false,"required":["verdict","findings"],"properties":{"verdict":{"enum":["complete","incomplete"]},"findings":{"type":"array","maxItems":20,"items":{"type":"object","additionalProperties":false,"required":["path","line","severity","impact"],"properties":{"path":{"type":"string","minLength":1,"maxLength":512},"line":{"type":"integer","minimum":0},"severity":{"enum":["P0","P1","P2"]},"impact":{"type":"string","minLength":10,"maxLength":1000}}}}}}
-      - name: Verify the read-only tool guard ran
+      - name: Verify the guarded report or request a provider retry
         id: verify
         env:
+          AGENT_OUTCOME: ${{ steps.agent.outcome }}
           RAW_RESULT: ${{ steps.agent.outputs.result }}
         run: python3 .github/scripts/pullfrog_routine.py compact
 
@@ -148,14 +154,42 @@ jobs:
       ROLE: routine-b
       REVIEW_LANE: ${{ needs.route.outputs.role_b }}
       REVIEW_MODEL: ${{ needs.route.outputs.model_b }}
-      EXPECTED_HEAD: ${{ needs.route.outputs.head }}
-      EXPECTED_BASE: ${{ needs.route.outputs.base }}
-      EXPECTED_PACKET: ${{ needs.route.outputs.packet_digest }}
+    outputs: *report-output
+    steps: *guarded-review
+
+  # A fresh runner revalidates the frozen packet and creates its own guard receipt.
+  fallback_a:
+    needs: [route, specialist_a]
+    if: "!cancelled() && needs.specialist_a.result == 'success' && needs.specialist_a.outputs.retry == 'true'"
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: *reader-permissions
+    env:
+      ROLE: routine-a-fallback
+      REVIEW_ATTEMPT: fallback
+      REVIEW_LANE: ${{ needs.route.outputs.role_a }}
+      REVIEW_MODEL: ${{ needs.route.outputs.fallback_a }}
+    outputs: *report-output
+    steps: *guarded-review
+
+  fallback_b:
+    needs: [route, specialist_b]
+    if: "!cancelled() && needs.specialist_b.result == 'success' && needs.specialist_b.outputs.retry == 'true'"
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: *reader-permissions
+    env:
+      ROLE: routine-b-fallback
+      REVIEW_ATTEMPT: fallback
+      REVIEW_LANE: ${{ needs.route.outputs.role_b }}
+      REVIEW_MODEL: ${{ needs.route.outputs.fallback_b }}
     outputs: *report-output
     steps: *guarded-review
 
   review:
-    needs: [route, specialist_a, specialist_b]
+    needs: [route, specialist_a, specialist_b, fallback_a, fallback_b]
     if: "!cancelled() && needs.route.result == 'success' && needs.route.outputs.ready == 'true'"
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -164,17 +198,36 @@ jobs:
       ROLE: routine-lead
       REVIEW_LANE: lead
       REVIEW_MODEL: deepseek/deepseek-flash
-      EXPECTED_HEAD: ${{ needs.route.outputs.head }}
-      EXPECTED_BASE: ${{ needs.route.outputs.base }}
-      EXPECTED_PACKET: ${{ needs.route.outputs.packet_digest }}
-      REPORT_A: ${{ needs.specialist_a.result == 'success' && needs.specialist_a.outputs.report || '' }}
-      REPORT_B: ${{ needs.specialist_b.result == 'success' && needs.specialist_b.outputs.report || '' }}
+      SPECIALIST_A: ${{ needs.route.outputs.role_a }}
+      SPECIALIST_B: ${{ needs.route.outputs.role_b }}
+      REPORT_A: &report-a ${{ needs.specialist_a.result == 'success' && needs.specialist_a.outputs.report || needs.fallback_a.result == 'success' && needs.fallback_a.outputs.report || '' }}
+      REPORT_B: &report-b ${{ needs.specialist_b.result == 'success' && needs.specialist_b.outputs.report || needs.fallback_b.result == 'success' && needs.fallback_b.outputs.report || '' }}
+    outputs: *report-output
+    steps: *guarded-review
+
+  fallback_lead:
+    needs: [route, specialist_a, specialist_b, fallback_a, fallback_b, review]
+    if: "!cancelled() && needs.review.result == 'success' && needs.review.outputs.retry == 'true'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: *reader-permissions
+    env:
+      ROLE: routine-lead-fallback
+      REVIEW_ATTEMPT: fallback
+      REVIEW_LANE: lead
+      REVIEW_MODEL: anthropic/claude-sonnet
+      SPECIALIST_A: ${{ needs.route.outputs.role_a }}
+      SPECIALIST_B: ${{ needs.route.outputs.role_b }}
+      REPORT_A: *report-a
+      REPORT_B: *report-b
     outputs: *report-output
     steps: *guarded-review
 
   publish:
-    needs: [route, review]
-    if: "!cancelled() && needs.review.result == 'success' && needs.route.outputs.ready == 'true'"
+    needs: [route, review, fallback_lead]
+    if: >-
+      !cancelled() && needs.route.outputs.ready == 'true' && needs.review.result == 'success' &&
+      (needs.review.outputs.retry != 'true' || needs.fallback_lead.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -186,7 +239,8 @@ jobs:
       - name: Publish verified findings for the same candidate
         env:
           GH_TOKEN: ${{ github.token }}
-          REVIEW_RESULT: ${{ needs.review.outputs.report }}
+          REVIEW_ATTEMPT: ${{ needs.review.outputs.retry == 'true' && 'fallback' || 'primary' }}
+          REVIEW_RESULT: ${{ needs.review.outputs.report || needs.fallback_lead.outputs.report }}
           REVIEW_HEAD: ${{ needs.route.outputs.head }}
           REVIEW_BASE: ${{ needs.route.outputs.base }}
         run: python3 .github/scripts/pullfrog_routine.py publish

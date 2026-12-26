@@ -28,6 +28,34 @@ The consolidated vocabulary, index, and roadmap of Pick Your AI. Future agents a
 
 Run locally: `pip install pyyaml && python3 scripts/check_dictionary.py --base origin/main`
 
+## Review index coverage
+
+Run this read-only report from the repository root with `uv`, Python 3.11 or later and an authenticated GitHub CLI (`gh`) with access to public repositories.
+
+```sh
+uv run scripts/report_index_coverage.py
+```
+
+The report matches repository IDs from the public register to their original submission paths, including paths retained after a rename. It checks the default branch and each open Knowledge Base proposal independently. Never add their counts together.
+
+To reproduce the [website comparison in #133](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/133), pin the source and baseline with full lowercase commit IDs. The optional `--pr` filter reads the current head of one open Knowledge Base PR. Check its printed revision before comparing results with an earlier run.
+
+```sh
+uv run scripts/report_index_coverage.py \
+  --source 1422238606@09fa9429ea834ba7cff69d5f9f6e22a844d91194 \
+  --receiving ead3791e22ce730290c30b6f020502c186b9ce38 --pr 54
+```
+
+| Finding | What to check |
+| --- | --- |
+| An existing source link has no individual entry | Check the listed Knowledge Base proposals and any parent directory entry before adding a row. |
+| A declared path or source link is missing from the tree | Check the listed source PRs. If none restores the path, correct the declaration or source link. |
+| A result or additional matches are unknown | Check GitHub access, the pinned revision, unsupported Markdown and duplicate YAML keys. An incomplete read cannot rule out an existing fix. |
+
+Counts cover literal repository-relative Markdown links in single-link bullets and the first column of tables headed `Path`, `Source`, `Definition source` or `Location`. The report removes fragments, deduplicates paths and recognizes directories. Review grouped links, navigation and unlinked file lists separately. They fall outside the individual link count.
+
+A matching PR indicates proposed work. Check its current review and merge status before relying on it. GitHub's review decision applies to the inspected Knowledge Base PR head. YAML readiness and freeze requests are separate decisions. Run the report again after corrections. It is advisory and leaves `dictionary-gate` and merge requirements unchanged.
+
 ## Flow
 
 1. Each repo has hand-off issues linked from the matching epics here (#6 index, #7 glossary, #8 CODEOWNERS, #9 dictionary, #11 llms.txt + `AGENTS.md`, roadmap #10).

@@ -53,18 +53,25 @@ class LlmsBlockTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_https_url_passes(self):
-        for url in ("https://example.invalid/llms.txt", "https://[::1]:443/llms.txt"):
+        for url in ("https://example.invalid/llms.txt", "https://[::1]:443/llms.txt",
+                    "https://192.0.2.255/llms.txt", "https://123.example/llms.txt"):
             with self.subTest(url=url):
                 self.assertEqual(self.gate(f"llms:\n  llms_txt: '{url}'\n")[0], 0)
 
     def test_invalid_https_hosts_fail(self):
         for url in ("https://", "https:///llms.txt", "https://:443/llms.txt",
                     "https://bad..host/llms.txt", "https://-bad.example/llms.txt",
-                    "https://[invalid]/llms.txt", "https://example.invalid:bad/llms.txt"):
+                    "https://[invalid]/llms.txt", "https://example.invalid:bad/llms.txt",
+                    "https://256.256.256.256/llms.txt", "https://192.0.2.256./llms.txt"):
             with self.subTest(url=url):
                 code, out = self.gate(f"llms:\n  publishes_agent_readable: true\n  llms_txt: '{url}'\n")
                 self.assertEqual(code, 1, out)
                 self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
+    def test_nul_in_path_fails(self):
+        code, out = self.gate('llms:\n  llms_txt: "docs/llms\\0.txt"\n')
+        self.assertEqual(code, 1, out)
+        self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
 
     def test_null_block_and_fields_fail(self):
         for block, message in (

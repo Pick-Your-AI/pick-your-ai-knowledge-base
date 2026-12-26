@@ -134,7 +134,7 @@ def is_repo_relative_path(val):
     if not isinstance(val, str):
         return False
     s = val.strip()
-    if not s or "://" in s or "\\" in s or s.startswith("/"):
+    if not s or "\x00" in s or "://" in s or "\\" in s or s.startswith("/"):
         return False
     if re.match(r"^[A-Za-z]:", s):
         return False
@@ -205,6 +205,9 @@ def is_https_url(value):
             ipaddress.IPv6Address(host)
             return True
         host = host.encode("idna").decode("ascii").rstrip(".")
+        if re.fullmatch(r"[0-9.]+", host):
+            ipaddress.IPv4Address(host)
+            return True
         return len(host) <= 253 and all(
             re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label)
             for label in host.split(".")

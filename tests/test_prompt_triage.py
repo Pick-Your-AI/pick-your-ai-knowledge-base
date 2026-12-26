@@ -59,6 +59,37 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn('Use the PR triage file-list and diff completeness checks whenever a linked PR is used to assess issue criteria', text)
         self.assertIn('If required comparison evidence remains incomplete, mark issue coverage partial and identify the criteria that could not be verified', text)
 
+    def test_issue_closure_requires_verified_delivery(self):
+        inventory = PROMPTS[0].read_text(encoding='utf-8').split('## Deliver the handoff', 1)[0]
+        self.assertIn('identify the intended delivery branch or environment from the issue and verified repository guidance', inventory)
+        self.assertIn('A stacked PR merged into its parent branch can still be waiting for delivery', inventory)
+        self.assertIn(
+            'Recommend closing an issue as completed only after verifying every acceptance criterion against '
+            'the current state of the intended delivery branch or environment, including deployment when required',
+            inventory,
+        )
+        self.assertIn('Cite evidence from the delivery target', inventory)
+        self.assertIn('Record any confirmed unmet criteria as remaining work', inventory)
+        self.assertIn(
+            'If the target cannot be established or the evidence needed to verify delivery is unavailable, '
+            'record delivery as unverified, mark issue coverage partial, and identify the gap under the output rule',
+            inventory,
+        )
+
+    def test_closure_assessments_recheck_delivery_during_both_reconciliation_paths(self):
+        issue_report = PROMPTS[0].read_text(encoding='utf-8').split('## Deliver the handoff', 1)[1]
+        pr_text = PROMPTS[1].read_text(encoding='utf-8')
+        pr_inventory, pr_report = pr_text.split('## Deliver the review queue', 1)
+        combined = pr_report.split('## Reconcile both queues', 1)[1]
+        self.assertIn(
+            'Recheck the delivery target and its evidence for every assessment of whether an issue is complete '
+            'during standalone and combined reconciliation. Do this even when the issue and its linked PRs are unchanged',
+            issue_report,
+        )
+        self.assertIn('Use the issue prompt’s delivery verification for any recommendation to close an issue as completed', pr_inventory)
+        self.assertIn('following the issue prompt’s reconciliation and partial-coverage rules', combined)
+        self.assertIn('Apply any resulting PR changes to the affected issue rows', combined)
+
     def test_pr_required_checks_use_the_governing_commit(self):
         text = PROMPTS[1].read_text(encoding='utf-8')
         inventory, queue = text.split('## Deliver the review queue', 1)

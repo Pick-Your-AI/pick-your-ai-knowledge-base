@@ -90,7 +90,8 @@ class LlmsBlockTests(unittest.TestCase):
                     "https://[invalid]/llms.txt", "https://example.invalid:bad/llms.txt",
                     "https://256.256.256.256/llms.txt", "https://192.0.2.256./llms.txt",
                     "https://xn--a.example/llms.txt", "https://example.xn--0./llms.txt",
-                    "https://ｘｎ－－ａ.example/llms.txt"):
+                    "https://ｘｎ－－ａ.example/llms.txt",
+                    "https://example.invalid:65536/llms.txt", "https://[::1]:99999/llms.txt"):
             with self.subTest(url=url):
                 code, out = self.gate(f"llms:\n  publishes_agent_readable: true\n  llms_txt: '{url}'\n")
                 self.assertEqual(code, 1, out)
@@ -142,6 +143,7 @@ class LlmsBlockTests(unittest.TestCase):
     def test_review_team_is_in_handback_and_codeowners(self):
         handback = yaml.safe_load((ROOT / "vocab/ai-usage-ledger-skill.yaml").read_text())
         team = "@Pick-Your-AI/review-leads"
+        self.assertEqual(handback["lead"], team)
         self.assertIn(team, handback["codeowners"])
         owners = (ROOT / ".github/CODEOWNERS").read_text().splitlines()
         self.assertTrue(any(line.split()[:1] == ["/vocab/ai-usage-ledger-skill.yaml"]

@@ -1,0 +1,245 @@
+repo: pick-your-ai-brand-kit
+lead: "@Pick-Your-AI/lead-maintainers-marketing"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/38
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/39
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/40
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/41
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/42
+
+local_docs:
+  index: ""
+  glossary: ""
+  roadmap: ""
+
+index:
+  - path: README.md
+    what: Repository overview, v1.0.2 release status, quick start, and directory map
+  - path: AGENTS.md
+    what: Contributor and agent rules, token/logo/font/imagery constraints, local validation commands, and escalation route
+  - path: CONTRIBUTING.md
+    what: Contribution workflow and review requirements
+  - path: CHANGELOG.md
+    what: Semantic version release history (v1.0.0 through v1.0.2)
+  - path: llms.txt
+    what: Compact agent entry point linking decisions, tokens, guidelines, and brand-check enforcement
+  - path: adopters.json
+    what: Registry of adopting Pick-Your-AI repositories, vendored files, and release pin-bump targets
+  - path: tokens/tokens.json
+    what: Source-of-truth W3C Design Tokens (DTCG) file defining palette, light/dark themes, typography, spacing, radius, shadow, focus, and motion
+  - path: tokens/tokens.css
+    what: Generated CSS custom properties with version header for vendoring into adopting projects
+  - path: tokens/tokens.flat.json
+    what: Generated resolved token values for non-CSS consumers (native apps, canvas, image scripts)
+  - path: tokens/README.md
+    what: Token naming, release-tag pinning, theme switching, and build_tokens.py usage
+  - path: colours.md
+    what: Brand colours, semantic interface colour roles, contrast pairs, and status colour rules
+  - path: typography.md
+    what: Display, body, and mono type roles, font stacks, and self-hosting rules
+  - path: voice-and-tone.md
+    what: Brand voice, tone, and status-wording rules
+  - path: name-and-usage.md
+    what: Official Pick Your AI name formatting and trademark/usage rules
+  - path: boilerplate.md
+    what: Approved short/standard project descriptions
+  - path: imagery.md
+    what: Illustration palette, accent limits, forbidden motifs, and provenance requirements
+  - path: decisions/README.md
+    what: Decision index and process for proposing or superseding brand decisions
+  - path: decisions/0001-palette.md
+    what: Accepted decision defining brand teal, signature amber, and light/dark palettes
+  - path: decisions/0002-logo-and-name.md
+    what: Accepted decision defining the mark, lockups, and Pick Your AI naming
+  - path: decisions/0003-typography.md
+    what: Accepted decision defining Space Grotesk, DM Sans, IBM Plex Mono, and self-hosting
+  - path: decisions/0004-themes-and-accessibility.md
+    what: Accepted decision requiring light/dark themes, WCAG 2.2 AA contrast, focus rings, and non-colour status cues
+  - path: decisions/0005-enforcement.md
+    what: Accepted decision defining brand-check checks, warn/enforce modes, 30-day warning period, scope, and .brand-check.yml exceptions
+  - path: logo/README.md
+    what: Logo variants, clear space, minimum size, and misuse rules
+  - path: logo/checksums.txt
+    what: Canonical SHA-256 checksums for current logo SVG, PNG, and ICO files
+  - path: logo/retired-checksums.txt
+    what: Retired logo SHA-256 checksums flagged by brand-check
+  - path: fonts/README.md
+    what: Self-hosted woff2 font files, SIL OFL 1.1 licenses, and fonts.css usage
+  - path: fonts/fonts.css
+    what: Self-hosted @font-face declarations for Space Grotesk, DM Sans, and IBM Plex Mono
+  - path: graphics/README.md
+    what: Non-logo brand graphics and team avatar archive rules
+  - path: graphics/team-avatars/manifest.json
+    what: Manifest of archived public GitHub team avatars
+  - path: templates/AGENTS-section.md
+    what: Canonical Brand and styling section copied into adopting repositories' AGENTS.md
+  - path: templates/brand-check-caller.yml
+    what: Starter caller workflow referencing Pick-Your-AI/pick-your-ai-brand-kit brand-check
+  - path: templates/brand-check.yml
+    what: Example .brand-check.yml configuration and exception format
+  - path: scripts/build_tokens.py
+    what: Deterministic generator and --check validator for tokens.css, tokens.flat.json, and colours.md tables
+  - path: scripts/build_logo.py
+    what: Logo SVG/PNG/ICO builder and checksum generator
+  - path: scripts/check_kit.py
+    what: Kit self-check verifying WCAG 2.2 AA contrast pairs, logo checksums, fonts, and AGENTS-section parity
+  - path: scripts/brand_check.py
+    what: Enforcement scanner for colour, font, font-host, logo, tokens-pin, and agents checks
+  - path: scripts/vendor.py
+    what: Tool to vendor or update pinned tokens.css and fonts/ into adopting repositories
+  - path: scripts/check_adopters.py
+    what: Validator for adopters.json ensuring no private repository names are disclosed
+  - path: scripts/enforce_rollout.py
+    what: Dry-run-by-default readiness reporter for warn-to-enforce rollout across adopters
+  - path: scripts/kitlib.py
+    what: Shared helpers for brand kit scripts
+  - path: .github/CODEOWNERS
+    what: Ownership rules for brand decisions, tokens, logos, workflows, scripts, and adopters.json
+  - path: .github/workflows/brand-check.yml
+    what: Reusable brand-check workflow called by Pick-Your-AI repositories
+  - path: .github/workflows/kit-check.yml
+    what: CI workflow validating tokens, kit self-checks, unit tests, and self brand-check
+  - path: .github/workflows/release.yml
+    what: Release workflow validating tags, updating major tag v1, and opening adopter pin-bump PRs
+  - path: .github/workflows/pullfrog.yml
+    what: SHA-pinned manual Pullfrog agent workflow
+  - path: .github/workflows/pullfrog-routine.yml
+    what: Routine specialist review workflow
+  - path: .github/workflows/pullfrog-final.yml
+    what: Final merge review workflow
+
+terms:
+  - id: term.brand.design_token
+    label: design token
+    alt_labels: [token, CSS custom property]
+    definition: "Named W3C Design Tokens (DTCG) entry in tokens/tokens.json (such as --color-accent or --font-display) compiled into tokens/tokens.css and tokens/tokens.flat.json."
+    upper: upper.Artifact
+    cite: tokens/README.md:7
+    not_to_confuse_with:
+      - term.brand.palette_colour
+      - term.brand.vendored_copy
+  - id: term.brand.semantic_role
+    label: semantic colour role
+    alt_labels: [colour role]
+    definition: "Theme-aware interface token mapping (such as --color-bg, --color-surface, --color-accent) that resolves to different dark and light palette values while preserving WCAG 2.2 AA contrast."
+    upper: upper.Classification
+    cite: colours.md:25
+    not_to_confuse_with:
+      - term.brand.palette_colour
+  - id: term.brand.palette_colour
+    label: palette colour
+    definition: "An approved RGB/hex colour value defined in tokens/tokens.json and colours.md (brand teal #0f766e, signature amber #fbbf24, and theme scales); non-palette colour literals are flagged by brand-check."
+    upper: upper.Artifact
+    cite: colours.md:15
+    not_to_confuse_with:
+      - term.brand.semantic_role
+  - id: term.brand.adopter
+    label: brand kit adopter
+    alt_labels: [adopter]
+    definition: "A Pick-Your-AI repository listed in adopters.json that vendors kit assets (tokens.css, fonts/) and/or runs the reusable brand-check workflow."
+    upper: upper.Agent
+    cite: adopters.json:1
+  - id: term.brand.vendored_copy
+    label: vendored copy
+    definition: "A copy of tokens/tokens.css or fonts/fonts.css checked into an adopting repository with its generated version header preserved (/*! pick-your-ai-brand-kit vX.Y.Z ...) so tokens-pin and release pin-bumps can track it."
+    upper: upper.Artifact
+    cite: tokens/README.md:20
+    not_to_confuse_with:
+      - term.brand.design_token
+      - term.brand.tokens_pin
+  - id: term.brand.check_mode
+    label: brand-check mode
+    alt_labels: [warn mode, enforce mode]
+    definition: "Execution strictness of brand-check: warn writes annotations and job summaries without failing CI during the >=30-day adoption window; enforce fails CI on any unallowlisted finding (or major-version tokens-pin lag)."
+    upper: upper.Rule
+    cite: decisions/0005-enforcement.md:27
+  - id: term.brand.exception
+    label: brand-check exception
+    alt_labels: [allowlist entry]
+    definition: "Time-bounded allow entry in an adopting repository's .brand-check.yml requiring check, paths, values, reason, issue link, approved_by (repo lead + brand kit owners), and expires (<=180 days); never permitted for font-host."
+    upper: upper.Rule
+    cite: decisions/0005-enforcement.md:50
+  - id: term.brand.tokens_pin
+    label: tokens pin
+    alt_labels: [tokens-pin]
+    definition: "Release version tag (vX.Y.Z or major tag @v1) recorded in vendored file headers and caller workflows; brand-check fails in enforce mode when a vendored copy is a major version behind."
+    upper: upper.Scope
+    cite: decisions/0005-enforcement.md:21
+    not_to_confuse_with:
+      - term.brand.vendored_copy
+  - id: term.brand.brand_decision
+    label: brand decision
+    definition: "Numbered, accepted architectural record in decisions/000N-*.md linked to a Decision issue; any new colour, font, logo variant, or enforcement rule change requires a superseding Decision issue."
+    upper: upper.Document
+    cite: decisions/README.md:1
+  - id: term.brand.logo_checksum
+    label: logo checksum
+    definition: "Canonical SHA-256 digest in logo/checksums.txt (or retired digest in logo/retired-checksums.txt) used by brand-check's logo check to detect altered, redrawn, or retired logo files."
+    upper: upper.Evidence
+    cite: decisions/0005-enforcement.md:20
+  - id: term.brand.self_hosted_font
+    label: self-hosted font
+    definition: "Bundled woff2 font asset (Space Grotesk, DM Sans, IBM Plex Mono) served locally via fonts/fonts.css under SIL OFL 1.1; third-party font CDNs are unconditionally rejected by font-host."
+    upper: upper.Artifact
+    cite: typography.md:1
+  - id: term.brand.brand_name
+    label: brand name
+    definition: "Canonical organization name written strictly as 'Pick Your AI' (never 'PickYour.AI' or 'PickYourAI')."
+    upper: upper.Identifier
+    cite: name-and-usage.md:1
+
+roadmap:
+  - milestone: Brand Kit v1.0.0-v1.0.2 baseline (decisions 0001-0005, tokens, logos, self-hosted fonts, brand-check, enforce_rollout.py)
+    status: done
+    target: v1.0.2
+    cite: CHANGELOG.md
+  - milestone: 30-day warn-mode adoption and transition to enforce mode across adopting repositories
+    status: in_progress
+    target: v1.x
+    cite: decisions/0005-enforcement.md
+  - milestone: Local INDEX.md, GLOSSARY.md, ROADMAP.md and Knowledge-Base dictionary freeze convergence
+    status: planned
+    target: KB v1.0
+    cite: https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/38
+
+freeze_request: []
+
+codeowners:
+  - "@zabyxc01"
+  - "@3x3xX3N0N"
+  - "@Pick-Your-AI/lead-maintainers-marketing"
+  - "@Pick-Your-AI/review-leads"
+
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - .github/workflows/pullfrog.yml
+    - .github/workflows/pullfrog-routine.yml
+    - .github/workflows/pullfrog-final.yml
+  inoculation_adopted: false
+  fixture_candidates:
+    - adopters.json
+    - .brand-check.yml (exception reason fields in adopting repos)
+    - assets/PROMPTS.md
+    - GitHub issues and PRs read by Pullfrog
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+
+notes: >-
+  Draft hand-back for Pick-Your-AI/pick-your-ai-brand-kit (#38-#42), grounded
+  in origin/main at 9de9773effb5b21c2448b078a5f32db3710cf798 (release v1.0.2).
+  .github/CODEOWNERS in Knowledge-Base already maps
+  /vocab/pick-your-ai-brand-kit.yaml to @zabyxc01 @3x3xX3N0N
+  @Pick-Your-AI/lead-maintainers-marketing @Pick-Your-AI/review-leads.
+  llms.publishes_agent_readable is true (llms.txt, AGENTS.md,
+  templates/AGENTS-section.md, tokens/tokens.css, tokens/tokens.flat.json).
+  agents_md.inoculation_adopted is true (AGENTS.md links data-quality#9 for
+  untrusted issue/PR/fetched text); llms.inoculation_adopted remains false
+  until llms.txt and Pullfrog workflows carry the shared data-quality#9 block.
+  handback remains draft and freeze_request remains empty pending lead review
+  and local INDEX.md/GLOSSARY.md/ROADMAP.md creation.

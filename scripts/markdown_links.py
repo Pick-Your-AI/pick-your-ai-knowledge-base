@@ -6,7 +6,8 @@ even on case-insensitive filesystems). External URLs and non-resolvable
 placeholders/cross-repo references are classified as ``unverified`` without
 performing network requests; unparseable syntax is reported as ``unsupported``;
 missing local paths, case mismatches, missing anchors, and missing/renamed
-repo-local script paths are reported as ``broken`` (exit 1).
+repo-local script paths are reported as ``broken`` (exit 1). A new file counts
+once it is staged.
 
 Default scope covers the pilot documentation surface: ``README.md``,
 ``prompts/**/*.md``, and any tracked Markdown document that links into
@@ -39,42 +40,34 @@ SCHEME_RE = re.compile(r"^([a-zA-Z][a-zA-Z0-9+.-]*):(.*)$")
 FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 ATX_HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:\s+(.*?))?(?:\s+#+)?\s*$")
 SETEXT_RE = re.compile(r"^ {0,3}(=+|-+)\s*$")
-LIST_MARKER_RE = re.compile(r"^( {0,3})([-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
+LIST_MARKER_RE = re.compile(r"^( *)([-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
 BLOCK_INTERRUPTION_RE = re.compile(
     r"^ {0,3}(?:#{1,6}(?:[ \t]|$)|>|(?:[-*_][ \t]*){3,}$|```|~~~)"
 )
+QUOTE_MARKERS_RE = re.compile(r"^(?: {0,3}> ?)*")
+RULE_RE = re.compile(r"^([-*_])(?:[ \t]*\1){2,}[ \t]*$")
+TABLE_DELIMITER_RE = re.compile(r"^\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$")
 REF_DEF_ONE_LINE_RE = re.compile(
-    r'^ {0,3}\[([^\]]+)\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\s*$'
+    r'^ {0,3}\[(?!\^)([^\]]+)\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\s*$'
 )
-REF_DEF_HEADER_RE = re.compile(r"^ {0,3}\[([^\]]+)\]:[ \t]*$")
+REF_DEF_HEADER_RE = re.compile(r"^ {0,3}\[(?!\^)([^\]]+)\]:[ \t]*$")
 REF_DEF_DEST_RE = re.compile(
     r'^[ \t]*(?:<([^>\n]+)>|([^\s]+))(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\s*$'
 )
+HTML_TAG_START_RE = re.compile(r"<([a-zA-Z][a-zA-Z0-9-]*)(?=[\s/>])")
 HTML_ATTR_RE = re.compile(
-    r"""<[a-zA-Z][a-zA-Z0-9-]*\b([^>]*?)>""",
-    re.IGNORECASE,
+    r"""[\s/]*([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?"""
 )
-ID_OR_NAME_RE = re.compile(
-    r"""\b(?:id|name)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))""",
-    re.IGNORECASE,
-)
-IMG_SRC_RE = re.compile(
-    r"""<img\b[^>]*?\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')""",
-    re.IGNORECASE,
-)
-SOURCE_SRCSET_RE = re.compile(
-    r"""<source\b[^>]*?\bsrcset\s*=\s*(?:"([^"]*)"|'([^']*)')""",
-    re.IGNORECASE,
-)
-A_HREF_RE = re.compile(
-    r"""<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')""",
-    re.IGNORECASE,
-)
+HTML_TAG_END_RE = re.compile(r"[\s/]*>")
 AUTOLINK_RE = re.compile(r"<([a-zA-Z][a-zA-Z0-9+.-]*:[^>\s]+)>")
 INLINE_LINK_START_RE = re.compile(r"(!?)\[")
 REF_LINK_FULL_RE = re.compile(r"(!?)\[([^\]]+)\]\[([^\]]*)\]")
 REF_LINK_SHORTCUT_RE = re.compile(r"(!?)\[([^\[\]]+)\](?!\s*[\[(])")
 INLINE_CODE_RE = re.compile(r"(`+)([\s\S]*?)\1")
+CODE_SPAN_RE = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)", re.DOTALL)
+# Inline code or an HTML comment, whichever starts first on the line.
+CODE_OR_COMMENT_RE = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)|<!--.*?(-->|$)")
+ESCAPED_PUNCTUATION_RE = re.compile(r"\\([!-/:-@\[-`{-~])")
 SCRIPT_TOKEN_RE = re.compile(
     r"""(?:^|[\s"'(=:])([A-Za-z0-9_./<>*{}$-]+\.(?:py|sh|js|ts|ps1)(?::L?\d+(?:-L?\d+)?)?)(?=$|[\s"'`),;:])"""
 )
@@ -162,7 +155,7 @@ def _git_ls_files_z(root: Path, *extra_args: str) -> tuple[bool, set[str]]:
 
 
 def collect_tree(root: Path) -> RepoTree:
-    """Enumerate files case-sensitively via git when available, else filesystem."""
+    """Enumerate files case-sensitively: the tracked ones when git is available, else the filesystem."""
     files: set[str] = set()
     git_dir = root / ".git"
     used_git = False
@@ -171,8 +164,7 @@ def collect_tree(root: Path) -> RepoTree:
         if ok:
             used_git = True
             _, deleted = _git_ls_files_z(root, "--deleted")
-            _, untracked = _git_ls_files_z(root, "--others", "--exclude-standard")
-            for rel in (tracked - deleted) | untracked:
+            for rel in tracked - deleted:
                 rel_posix = PurePosixPath(rel).as_posix()
                 if (root / rel_posix).is_file():
                     files.add(rel_posix)
@@ -183,6 +175,11 @@ def collect_tree(root: Path) -> RepoTree:
                 rel = path.relative_to(root).as_posix()
                 if not rel.startswith(".git/"):
                     files.add(rel)
+
+    # A symlink counts only if it leads to another listed file, so nothing outside the checkout is read.
+    real_root = root.resolve()
+    real_files = {str(real_root / rel) for rel in files}
+    files = {rel for rel in files if str((root / rel).resolve()) in real_files}
 
     dirs: set[str] = set()
     case_map: dict[str, list[str]] = defaultdict(list)
@@ -211,33 +208,18 @@ def collect_tree(root: Path) -> RepoTree:
     )
 
 
-def _strip_html_comments_in_lines(raw_lines: list[str]) -> list[str]:
-    """Replace HTML comments ``<!-- ... -->`` with spaces while preserving line numbers."""
-    out: list[str] = []
-    in_comment = False
-    for line in raw_lines:
-        buf: list[str] = []
-        i = 0
-        while i < len(line):
-            if in_comment:
-                end = line.find("-->", i)
-                if end == -1:
-                    break
-                in_comment = False
-                i = end + 3
-            else:
-                start = line.find("<!--", i)
-                if start == -1:
-                    buf.append(line[i:])
-                    break
-                buf.append(line[i:start])
-                end = line.find("-->", start + 4)
-                if end == -1:
-                    in_comment = True
-                    break
-                i = end + 3
-        out.append("".join(buf))
-    return out
+def _strip_html_comments(line: str) -> tuple[str, bool]:
+    """Drop ``<!-- ... -->`` outside inline code. The flag says a comment is still open at the end."""
+    is_open = False
+
+    def _replace(m: re.Match[str]) -> str:
+        nonlocal is_open
+        if m.group(1):
+            return m.group(0)
+        is_open = not m.group(2)
+        return ""
+
+    return CODE_OR_COMMENT_RE.sub(_replace, line), is_open
 
 
 def iter_prose_and_code(
@@ -249,22 +231,31 @@ def iter_prose_and_code(
     and HTML comments are stripped. fenced_code_lines collects ``(lineno, lang, line)``
     for shell/script analysis.
     """
-    raw_lines = _strip_html_comments_in_lines(text.splitlines())
     prose: list[tuple[int, str]] = []
     fenced: list[tuple[int, str, str]] = []
 
     fence_char = ""
     fence_len = 0
     fence_lang = ""
+    fence_base = 0  # indentation of the list item that holds the fence
     can_start_indented = True
     in_indented = False
     list_stack: list[int] = []
     in_paragraph = False
+    comment = ""  # "block" or "inline" while inside an open comment
 
-    for lineno, line in enumerate(raw_lines, 1):
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if comment == "inline" and not line.strip():
+            comment = ""  # a comment in running text cannot outlive its paragraph
+        if comment:
+            _, closed, line = line.partition("-->")
+            comment = "" if closed else comment
+        cols, idx = _leading_cols(line)
+        if fence_char and line.strip() and cols < fence_base:
+            fence_char = ""  # the list item ended, and its fence with it
         if fence_char:
-            m_close = re.match(rf"^ {{0,3}}({re.escape(fence_char)}{{{fence_len},}})\s*$", line)
-            if m_close:
+            m_close = re.match(rf"{re.escape(fence_char)}{{{fence_len},}}\s*$", line[idx:])
+            if m_close and cols < fence_base + 4:
                 fence_char = ""
                 fence_len = 0
                 fence_lang = ""
@@ -281,7 +272,6 @@ def iter_prose_and_code(
             in_paragraph = False
             continue
 
-        cols, idx = _leading_cols(line)
         active_indent = list_stack[-1] if list_stack else None
 
         if in_indented and cols >= 4:
@@ -301,8 +291,16 @@ def iter_prose_and_code(
             fenced.append((lineno, "indented", line))
             continue
 
-        m_fence = FENCE_RE.match(line)
-        if m_fence and (active_indent is None or cols < active_indent + 4):
+        m_list = LIST_MARKER_RE.match(line)
+        if m_list:
+            indent = len(m_list.group(1))
+            while list_stack and list_stack[-1] > indent:
+                list_stack.pop()
+            active_indent = cols = idx = len(m_list.group(0))
+            list_stack.append(active_indent)
+
+        m_fence = FENCE_RE.match(line[idx:]) if cols < (active_indent or 0) + 4 else None
+        if m_fence:
             marker, info = m_fence.group(1), m_fence.group(2).strip()
             if marker[0] == "`" and "`" in info:
                 pass
@@ -312,20 +310,19 @@ def iter_prose_and_code(
                 fence_lang = info.split()[0].lower() if info else ""
                 can_start_indented = False
                 in_paragraph = False
-                list_stack.clear()
+                while list_stack and cols < list_stack[-1]:
+                    list_stack.pop()
+                fence_base = list_stack[-1] if list_stack else 0
                 continue
 
-        m_list = LIST_MARKER_RE.match(line)
+        line, is_open = _strip_html_comments(line)
+        comment = ("inline" if line.strip() else "block") if is_open else ""
+        if not line.strip():
+            can_start_indented = True
+            in_paragraph = False
+            continue
+
         if m_list:
-            indent = len(m_list.group(1))
-            while list_stack and list_stack[-1] > indent:
-                list_stack.pop()
-            content_indent = len(m_list.group(0))
-            if not list_stack or indent >= list_stack[-1]:
-                if list_stack and indent == list_stack[-1]:
-                    list_stack[-1] = content_indent
-                else:
-                    list_stack.append(content_indent)
             can_start_indented = False
             in_paragraph = True
             prose.append((lineno, line))
@@ -344,89 +341,88 @@ def iter_prose_and_code(
     return prose, fenced
 
 
-def strip_inline_code_spans(prose_lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
-    """Replace inline code spans (including multiline spans in a paragraph) with spaces."""
-    if not prose_lines:
-        return []
+def _count_cells(row: str) -> int:
+    row = re.sub(r"^\||(?<!\\)\|$", "", row.strip())
+    return len(re.findall(r"(?<!\\)\|", row)) + 1 if row else 0
 
-    def _flush(buf: list[tuple[int, str]]) -> list[tuple[int, str]]:
-        if not buf:
-            return []
-        joined = "\n".join(text for _, text in buf)
-        out_chars: list[str] = []
-        i = 0
-        n = len(joined)
-        while i < n:
-            if joined[i] == "`":
-                run_end = i
-                while run_end < n and joined[run_end] == "`":
-                    run_end += 1
-                tick_len = run_end - i
-                # Find matching closing backtick run of exact length.
-                pos = run_end
-                close_start = -1
-                while pos < n:
-                    idx = joined.find("`", pos)
-                    if idx == -1:
-                        break
-                    cend = idx
-                    while cend < n and joined[cend] == "`":
-                        cend += 1
-                    if cend - idx == tick_len:
-                        close_start = idx
-                        close_end = cend
-                        break
-                    pos = cend
-                if close_start != -1:
-                    for ch in joined[i:close_end]:
-                        out_chars.append("\n" if ch == "\n" else " ")
-                    i = close_end
-                    continue
-                out_chars.append(joined[i:run_end])
-                i = run_end
-                continue
-            out_chars.append(joined[i])
-            i += 1
-        stripped_lines = "".join(out_chars).split("\n")
-        return [(buf[idx][0], stripped_lines[idx]) for idx in range(len(buf))]
 
-    result: list[tuple[int, str]] = []
-    paragraph: list[tuple[int, str]] = []
-    prev_lineno = -1
+def split_paragraphs(prose: list[tuple[int, str]]) -> list[list[tuple[int, str]]]:
+    """Group prose lines into paragraphs, list items, headings and table rows, with inline code blanked out.
 
-    for lineno, line in prose_lines:
-        if (
-            paragraph
-            and (
-                lineno != prev_lineno + 1
-                or BLOCK_INTERRUPTION_RE.match(line)
-                or LIST_MARKER_RE.match(line)
-                or SETEXT_RE.match(line)
-                or REF_DEF_HEADER_RE.match(line)
-                or REF_DEF_ONE_LINE_RE.match(line)
-            )
+    A link, tag or inline code can wrap within one of these, but not into the next one.
+    """
+    paragraphs: list[list[tuple[int, str]]] = []
+    closed = True  # the text above cannot continue on this line
+    in_table = False
+    items: list[int] = []  # the column where the text of each open list item starts
+    for idx, (lineno, line) in enumerate(prose):
+        line = QUOTE_MARKERS_RE.sub("", line)
+        cols, pos = _leading_cols(line)
+        text = line[pos:]
+        if not text or (idx and lineno != prose[idx - 1][0] + 1):
+            closed, in_table = True, False
+        if not text:
+            continue  # an empty line in a quote
+        around = [start for start in items if start <= cols]  # the list items this line is inside
+        if closed and around != items:
+            items, in_table = around, False
+        indented = cols - (around[-1] if around else 0) >= 4
+
+        while not indented and not RULE_RE.match(text) and (marker := LIST_MARKER_RE.match(text)):
+            rest = text[marker.end():]
+            # Within a paragraph, only a bullet or the number 1 with text after it starts a list.
+            if not (closed or around != items or (rest.strip() and marker.group(2) in ("-", "*", "+", "1.", "1)"))):
+                break
+            closed, in_table = True, False
+            cols += marker.end()
+            items = around = [*around, cols]
+            text = rest
+
+        ends = not text or bool(REF_DEF_HEADER_RE.match(line) or REF_DEF_ONE_LINE_RE.match(line))
+        if not indented and (
+            ATX_HEADING_RE.match(text)
+            or RULE_RE.match(text)
+            or (not closed and around == items and SETEXT_RE.match(text))
         ):
-            result.extend(_flush(paragraph))
-            paragraph = []
-        paragraph.append((lineno, line))
-        prev_lineno = lineno
-        if ATX_HEADING_RE.match(line):
-            result.extend(_flush(paragraph))
-            paragraph = []
+            ends, in_table = True, False
+        elif in_table:
+            in_table = _count_cells(text) > 0
+        elif idx + 1 < len(prose) and prose[idx + 1][0] == lineno + 1:
+            below = QUOTE_MARKERS_RE.sub("", prose[idx + 1][1])
+            cols_below, pos = _leading_cols(below)
+            below = below[pos:]
+            if (
+                0 <= cols_below - (items[-1] if items else 0) < 4
+                and TABLE_DELIMITER_RE.match(below)
+                and not SETEXT_RE.match(below)
+                and not LIST_MARKER_RE.match(below)
+                and _count_cells(text) == _count_cells(below)
+            ):
+                closed = in_table = True
 
-    result.extend(_flush(paragraph))
-    return result
+        if closed or ends:
+            paragraphs.append([])
+        paragraphs[-1].append((lineno, line))
+        closed = ends or in_table
+
+    blanked = []
+    for paragraph in paragraphs:
+        joined = "\n".join(line for _, line in paragraph)
+        joined = CODE_SPAN_RE.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), joined)
+        blanked.append([(lineno, line) for (lineno, _), line in zip(paragraph, joined.split("\n"))])
+    return blanked
 
 
 def _clean_heading_text(raw: str) -> str:
-    text = re.sub(r"`([^`]*)`", r"\1", raw)
+    code = iter([m.group(2) for m in INLINE_CODE_RE.finditer(raw)])
+    text = INLINE_CODE_RE.sub("\0", raw)  # inline code keeps its text as written, put back below
     text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"(?<!\w)__([^\n]+?)__(?!\w)", r"\1", text)
     text = re.sub(r"(?<!\w)_([^_\n]+?)_(?!\w)", r"\1", text)
     text = re.sub(r"(\*\*|\*|~~)", "", text)
-    return text.strip()
+    return re.sub("\0", lambda _: next(code, ""), text).strip()
 
 
 def github_heading_slug(raw_heading: str) -> str:
@@ -470,14 +466,30 @@ def extract_anchors(text: str) -> set[str]:
         ):
             _add_heading(line)
 
-    for _, line in strip_inline_code_spans(prose):
-        for m_tag in HTML_ATTR_RE.finditer(line):
-            for m_id in ID_OR_NAME_RE.finditer(m_tag.group(1)):
-                val = m_id.group(1) or m_id.group(2) or m_id.group(3)
-                if val:
-                    anchors.add(val)
+    for paragraph in split_paragraphs(prose):
+        for _, _, attrs in _iter_html_tags("\n".join(line for _, line in paragraph)):
+            anchors.update(attrs[key] for key in ("id", "name") if attrs.get(key))
 
     return anchors
+
+
+def _iter_html_tags(text: str) -> list[tuple[str, int, dict[str, str]]]:
+    """Return ``(tag, offset, attributes)`` for every HTML start tag, including tags that wrap across lines."""
+    found: list[tuple[str, int, dict[str, str]]] = []
+    for m_tag in HTML_TAG_START_RE.finditer(text):
+        attrs: dict[str, str] = {}
+        pos = m_tag.end()
+        while m_attr := HTML_ATTR_RE.match(text, pos):
+            attrs.setdefault(m_attr.group(1).lower(), m_attr.group(2) or m_attr.group(3) or m_attr.group(4) or "")
+            pos = m_attr.end()
+        if HTML_TAG_END_RE.match(text, pos):
+            found.append((m_tag.group(1).lower(), m_tag.start(), attrs))
+    return found
+
+
+def _unescape(dest: str) -> str:
+    """Resolve Markdown backslash escapes, so ``guide\\(1\\).md`` names ``guide(1).md``."""
+    return ESCAPED_PUNCTUATION_RE.sub(r"\1", dest)
 
 
 def _norm_label(label: str) -> str:
@@ -499,7 +511,7 @@ def extract_reference_definitions(
             key = _norm_label(m_one.group(1))
             dest = (m_one.group(2) or m_one.group(3) or "").strip()
             if key and key not in defs:
-                defs[key] = (dest, lineno)
+                defs[key] = (_unescape(dest), lineno)
             def_lines.add(lineno)
             i += 1
             continue
@@ -512,7 +524,7 @@ def extract_reference_definitions(
                 key = _norm_label(m_head.group(1))
                 dest = (m_dest.group(1) or m_dest.group(2) or "").strip()
                 if key and key not in defs:
-                    defs[key] = (dest, lineno)
+                    defs[key] = (_unescape(dest), lineno)
                 def_lines.add(lineno)
                 def_lines.add(next_lineno)
                 i += 2
@@ -552,7 +564,7 @@ def _iter_inline_links(line: str) -> list[tuple[str, str, str, int, int]]:
             continue
         label = line[m.end() : pos - 1]
         if pos >= n or line[pos] != "(":
-            i = pos
+            i = m.end()  # plain brackets or a reference link: look inside them too
             continue
         # Parse destination inside (...), allowing balanced parens or <...>.
         p = pos + 1
@@ -650,7 +662,11 @@ def _iter_inline_links(line: str) -> list[tuple[str, str, str, int, int]]:
             close_paren = q
 
         kind = "image" if bang else "link"
-        found.append((kind, label, raw_dest, start, close_paren + 1))
+        found.append((kind, label, _unescape(raw_dest), start, close_paren + 1))
+        if not bang:  # a label can hold images: [![alt](src)](dest)
+            found.extend(
+                (k, text, dest, m.end() + s, m.end() + e) for k, text, dest, s, e in _iter_inline_links(label)
+            )
         i = close_paren + 1
     return found
 
@@ -660,7 +676,7 @@ def _normalize_repo_path(referrer: str, raw_path: str) -> tuple[str | None, bool
 
     Returns ``(normalized_posix_path, escaped_root)``.
     """
-    decoded = unquote(raw_path).replace("\\", "/")
+    decoded = unquote(raw_path)
     if decoded.startswith("/"):
         joined = decoded.lstrip("/")
     else:
@@ -802,7 +818,7 @@ def _resolve_local_target(
                     target=target,
                     rule=rule,
                     message=msg,
-                    repair=repair or "restore the missing file or update the reference",
+                    repair=repair or "restore the file, `git add` it if it is new, or update the reference",
                     kind=kind,
                 ),
                 False,
@@ -1078,28 +1094,6 @@ def _check_script_reference(
     )
 
 
-def _iter_prose_chunks(
-    stripped_prose: list[tuple[int, str]],
-    def_lines: set[int],
-) -> list[list[tuple[int, str]]]:
-    """Group non-definition, non-blank prose lines into contiguous line chunks."""
-    chunks: list[list[tuple[int, str]]] = []
-    cur_chunk: list[tuple[int, str]] = []
-    for lineno, line in stripped_prose:
-        if lineno in def_lines or not line.strip():
-            if cur_chunk:
-                chunks.append(cur_chunk)
-                cur_chunk = []
-            continue
-        if cur_chunk and lineno != cur_chunk[-1][0] + 1:
-            chunks.append(cur_chunk)
-            cur_chunk = []
-        cur_chunk.append((lineno, line))
-    if cur_chunk:
-        chunks.append(cur_chunk)
-    return chunks
-
-
 def validate_file(
     *,
     root: Path,
@@ -1110,7 +1104,8 @@ def validate_file(
     """Validate all links, images, HTML destinations, and script refs in one Markdown file."""
     content = (root / rel_path).read_text(encoding="utf-8", errors="replace")
     prose, fenced = iter_prose_and_code(content)
-    stripped_prose = strip_inline_code_spans(prose)
+    paragraphs = split_paragraphs(prose)
+    stripped_prose = [line for paragraph in paragraphs for line in paragraph]
     ref_defs, def_lines = extract_reference_definitions(stripped_prose)
 
     findings: list[Finding] = []
@@ -1134,10 +1129,9 @@ def validate_file(
             verified += 1
 
     inline_spans_by_line: dict[int, list[tuple[int, int]]] = defaultdict(list)
-    # Scan inline links per contiguous non-blank prose chunk so hard-wrapped links are checked.
-    chunks = _iter_prose_chunks(stripped_prose, def_lines)
-
-    for chunk in chunks:
+    # Scan inline links per paragraph so hard-wrapped links are checked.
+    for paragraph in paragraphs:
+        chunk = [(lineno, line) for lineno, line in paragraph if lineno not in def_lines]
         line_ranges: list[tuple[int, int, int]] = []
         offset = 0
         for lineno, line in chunk:
@@ -1154,6 +1148,18 @@ def validate_file(
                 if ov_start < ov_end:
                     inline_spans_by_line[lineno].append((ov_start, ov_end))
             _handle_target(link_lineno, raw_dest, kind)
+
+        # HTML destinations: <img src>, <source srcset>, <a href>
+        for tag, start, attrs in _iter_html_tags(chunk_text):
+            tag_lineno = chunk[0][0] + chunk_text.count("\n", 0, start)
+            if tag == "img" and "src" in attrs:
+                _handle_target(tag_lineno, attrs["src"], "image")
+            elif tag == "a" and "href" in attrs:
+                _handle_target(tag_lineno, attrs["href"], "link")
+            elif tag == "source":
+                for candidate in attrs.get("srcset", "").split(","):
+                    if candidate.strip():
+                        _handle_target(tag_lineno, candidate.split()[0], "image")
 
     for lineno, line in stripped_prose:
         if lineno in def_lines:
@@ -1192,20 +1198,6 @@ def validate_file(
                 continue
             _handle_target(lineno, m.group(1), "autolink")
 
-        # HTML destinations: <img src>, <source srcset>, <a href>
-        for m in IMG_SRC_RE.finditer(line):
-            src = (m.group(1) if m.group(1) is not None else m.group(2)) or ""
-            _handle_target(lineno, src, "image")
-        for m in SOURCE_SRCSET_RE.finditer(line):
-            raw_srcset = (m.group(1) if m.group(1) is not None else m.group(2)) or ""
-            for candidate in raw_srcset.split(","):
-                tokens = candidate.strip().split()
-                if tokens:
-                    _handle_target(lineno, tokens[0], "image")
-        for m in A_HREF_RE.finditer(line):
-            href = (m.group(1) if m.group(1) is not None else m.group(2)) or ""
-            _handle_target(lineno, href, "link")
-
     # Unused reference definitions still validate their destination (unless dead? validate defined targets).
     for key, (dest, def_lineno) in ref_defs.items():
         if key not in used_ref_keys:
@@ -1233,22 +1225,16 @@ def select_pilot_files(root: Path, tree: RepoTree) -> list[str]:
             selected.add(md)
             continue
         content = (root / md).read_text(encoding="utf-8", errors="replace")
-        if "prompts/" in content:
+        if "prompts" in unquote(content):
             # Confirm an actual non-code link resolves into prompts/.
             prose, _ = iter_prose_and_code(content)
-            stripped = strip_inline_code_spans(prose)
-            defs, def_lines = extract_reference_definitions(stripped)
+            paragraphs = split_paragraphs(prose)
+            defs, def_lines = extract_reference_definitions([line for paragraph in paragraphs for line in paragraph])
             candidates: list[str] = [dest for dest, _ in defs.values()]
-            for chunk in _iter_prose_chunks(stripped, def_lines):
-                chunk_text = "\n".join(line for _, line in chunk)
+            for paragraph in paragraphs:
+                chunk_text = "\n".join(line for lineno, line in paragraph if lineno not in def_lines)
                 candidates.extend(d for _, _, d, _, _ in _iter_inline_links(chunk_text))
-            for lineno, line in stripped:
-                if lineno in def_lines:
-                    continue
-                candidates.extend(
-                    (m.group(1) if m.group(1) is not None else m.group(2)) or ""
-                    for m in A_HREF_RE.finditer(line)
-                )
+                candidates.extend(a.get("href", "") for tag, _, a in _iter_html_tags(chunk_text) if tag == "a")
             for raw_dest in candidates:
                 dest = raw_dest.split("#", 1)[0].split("?", 1)[0].strip()
                 if not dest or SCHEME_RE.match(dest):

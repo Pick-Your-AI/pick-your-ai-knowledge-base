@@ -145,6 +145,8 @@ class PromptInventoryTableParsingTests(unittest.TestCase):
             "unclosed title": (header + '| [Real](real.md "Real prompt) | Entry |', []),
             "table in a comment": ("<!--\n" + header + row + "-->\n" + header + row, [10]),
             "comment marker in a fence": ("~~~\n<!--\n~~~\n" + header + row, [8]),
+            "inline comment in cell": (header + "| <!-- [Real](real.md) --> | Entry |", []),
+            "comment before link in cell": (header + "| <!-- [Old](old.md) --> [Real](real.md) | Entry |", [5]),
             "pipe in the line above": ("Pick one | or two\n" + header + row, [6]),
         }
         for name, (table, lines) in cases.items():

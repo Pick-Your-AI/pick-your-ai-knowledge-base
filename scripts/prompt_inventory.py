@@ -157,6 +157,11 @@ def _extract_inline_links(cell: str) -> list[str]:
         if ch == "`":
             i = _skip_code_span(cell, i)
             continue
+        if cell.startswith("<!--", i):
+            end_comment = cell.find("-->", i + 4)
+            if end_comment != -1:
+                i = end_comment + 3
+                continue
         if ch == "!" and i + 1 < n and cell[i + 1] == "[":
             i += 2
             continue
@@ -170,6 +175,11 @@ def _extract_inline_links(cell: str) -> list[str]:
                 if cell[k] == "`":
                     k = _skip_code_span(cell, k)
                     continue
+                if cell.startswith("<!--", k):
+                    end_comment = cell.find("-->", k + 4)
+                    if end_comment != -1:
+                        k = end_comment + 3
+                        continue
                 if cell[k] == "[":
                     depth += 1
                 elif cell[k] == "]":

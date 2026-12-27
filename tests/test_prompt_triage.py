@@ -86,7 +86,7 @@ class TriagePromptsTests(unittest.TestCase):
             'during standalone and combined reconciliation. Do this even when the issue and its linked PRs are unchanged',
             issue_report,
         )
-        self.assertIn('Use the issue prompt’s delivery verification for any recommendation to close an issue as completed', pr_inventory)
+        self.assertIn('Use the issue prompt’s delivery verification for any recommendation to close an issue as completed now', pr_inventory)
         self.assertIn('following the issue prompt’s reconciliation and partial-coverage rules', combined)
         self.assertIn('Apply any resulting PR changes to the affected issue rows', combined)
 
@@ -96,10 +96,39 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn('A closing keyword in a commit can close an issue even when the PR is absent from the issue’s linked PRs', inventory)
         self.assertIn('including whether a closing commit would land on the default branch', inventory)
         self.assertIn('Assess automatic closure independently of verified work relationships', inventory)
-        self.assertIn('Use the issue prompt’s delivery verification for each issue that would close', inventory)
-        self.assertIn('If criteria remain unmet or delivery is unverified, flag the automatic closure and make correcting the closing directive or link the next action before advancing the PR', inventory)
         self.assertIn('Identify every directive or link that would close the issue so the next action covers each source', inventory)
         self.assertIn('If the closure effect or required evidence cannot be verified, mark coverage partial', inventory)
+
+    def test_automatic_closure_allows_a_fix_delivered_by_the_merge(self):
+        inventory = PROMPTS[1].read_text(encoding='utf-8').split('## Deliver the review queue', 1)[0]
+        handoff = PROMPTS[0].read_text(encoding='utf-8').split('## Deliver the handoff', 1)[1]
+        self.assertIn('For each issue that could close, including issues absent from the handoff', inventory)
+        self.assertIn('check every acceptance criterion against the verified result of the proposed merge', inventory)
+        self.assertIn('keep `Closes #42` if the merge fixes the only reported typo on `main`', inventory)
+        self.assertIn('assess what the proposed merge would deliver', handoff)
+        self.assertIn('Reserve the current-state test above for immediate closure', handoff)
+
+    def test_automatic_closure_flags_outstanding_or_unverified_delivery(self):
+        inventory = PROMPTS[1].read_text(encoding='utf-8').split('## Deliver the review queue', 1)[0]
+        self.assertIn('A required later deployment remains outstanding at merge time', inventory)
+        self.assertIn(
+            'If any criterion would remain unmet or delivery by the merge cannot be verified, '
+            'flag the automatic closure and make correcting the closing directive or link '
+            'the next action before advancing the PR',
+            inventory,
+        )
+
+    def test_title_only_closing_directive_in_squash_message(self):
+        inventory, report = PROMPTS[1].read_text(encoding='utf-8').split('## Deliver the review queue', 1)
+        refresh = report.split('## Reconcile both queues', 1)[0]
+        self.assertIn('retitling a multi-commit PR to `Fixes #17` can put the only closing directive in the default squash title', inventory)
+        self.assertIn('if the PR addresses only part of #17, recommend removing `Fixes #17` from the proposed squash message', inventory)
+        self.assertIn('If the final message is uncertain, flag possible closures for verification before merge', inventory)
+        for name, stage in (('inventory', inventory), ('refresh', refresh)):
+            with self.subTest(stage=name):
+                self.assertIn('current PR title', stage)
+                self.assertIn('repository defaults', stage)
+                self.assertIn('proposed merge or squash commit message', stage)
 
     def test_automatic_closure_is_rechecked_when_evidence_changes(self):
         issue_text = PROMPTS[0].read_text(encoding='utf-8')

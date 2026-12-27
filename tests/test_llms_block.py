@@ -187,6 +187,11 @@ class LlmsBlockTests(unittest.TestCase):
         code, out = self.gate('llms:\n  skills_reading_untrusted_text:\n    - SKILL.md\n    - ""\n')
         self.assertEqual(code, 1)
         self.assertIn("llms.skills_reading_untrusted_text[1] must be a non-empty string", out)
+        for item in ("123", "true", '" "'):
+            with self.subTest(item=item):
+                code, out = self.gate(f"llms:\n  fixture_candidates:\n    - README.md\n    - {item}\n")
+                self.assertEqual(code, 1, out)
+                self.assertIn("llms.fixture_candidates[1] must be a non-empty string", out)
 
     def test_published_surface_without_llms_txt_is_reported_only(self):
         code, out = self.gate('llms:\n  publishes_agent_readable: true\n  llms_txt: ""\n')

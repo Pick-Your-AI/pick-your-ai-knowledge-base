@@ -26,7 +26,7 @@ flowchart TD
   E -- Ask to join --> G{{"Team votes yes?"}}
   G -- Yes --> H["You're a contributor"]
   G -- No --> X
-  H -- Volunteer --> I{{"Leads approve,<br/>then an owner decides?"}}
+  H -- Volunteer --> I{{"Owners approve?<br/>(maintainers: leads first)"}}
   I -- Yes --> J["You're a maintainer<br/>or lead"]
   I -- No --> X
 ```
@@ -37,8 +37,8 @@ flowchart TD
 |----|----|----|
 | Follower | Read and chat in a team's channel | Pick it yourself |
 | Contributor | Work on issues and pull requests | The team votes |
-| Maintainer | Review and merge pull requests, triage issues | Each level above approves |
-| Lead | Set the team's direction and roadmap | Each level above approves |
+| Maintainer | Review and merge pull requests, triage issues | The relevant leads approve, then the owners |
+| Lead | Set the team's direction and roadmap | The owners approve |
 
 Following never changes anything on GitHub, and you don't need to follow a team before asking to join it.
 
@@ -83,7 +83,7 @@ Choose **Volunteer to maintain or lead** and say why you'd be a good fit. Your r
 - A decline at any level ends the request.
 - A level with no leads is skipped.
 - After three days without a decision, the request goes straight to the owners.
-- At the final level, one eligible owner decides alone; with two eligible owners, both must approve and one decline closes the request.
+- At the final level, one eligible owner decides alone; with two eligible owners, both must approve and one decline closes the request; with no eligible owners, new requests are refused and an open request closes after three days.
 
 ## Leaving or stepping down
 

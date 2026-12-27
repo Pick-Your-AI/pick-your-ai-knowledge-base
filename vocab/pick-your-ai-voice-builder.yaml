@@ -31,7 +31,7 @@ index:
   - path: .github/workflows/pullfrog.yml
     what: Pullfrog automated PR/issue review workflow reading repository and GitHub issue/PR text
   - path: contracts/PROVENANCE.json
-    what: SHA-256 integrity manifest pinning vendored contracts/v1 to pick-your-ai-research@d4bdca479f78439b3b98e7418b37acbaccbaa63c
+    what: SHA-256 integrity manifest pinning vendored contracts/v1 to the pick-your-ai-research commit in its sourceSha
   - path: contracts/v1/schemas/component-registry.json
     what: Canonical registry of 29 component kinds across tiers T0-T6 with cardinality and activation rules
   - path: contracts/v1/schemas/common.schema.json
@@ -95,7 +95,7 @@ index:
   - path: worker/cloudflare.config.ts
     what: Cloudflare Worker configuration for pickyour-voicedemo-api on voicedemo.pickyour.ai/api/*
   - path: worker/src/index.js
-    what: Hosted API proxy handler enforcing same-origin, Access JWT, and disabled trace/dictionary writes
+    what: Hosted API proxy handler with same-origin checks and an optional Access JWT check; POST /api/trace saves turns to D1 after consent, POST /api/dictionary is disabled
   - path: worker/src/access.js
     what: Zero-dependency RS256 JWKS verification for Cf-Access-Jwt-Assertion
   - path: deploy/.htaccess
@@ -210,9 +210,9 @@ terms:
   - id: term.voice_builder.session_recording
     label: session recording
     alt_labels: [turn trace]
-    definition: "Per-turn text record (transcript or typed text, written and spoken reply, step, choices, latency timings) kept only with the visitor's opt-in consent and scrubbed of PII: locally as gitignored JSONL (app/sessions/<id>.jsonl) for replay evaluation, and on the hosted demo as rows in the D1 database voicedemo-training for up to 12 months. Audio is never stored."
+    definition: "Per-turn text record (transcript or typed text, written and spoken reply, step, choices, latency timings). The hosted demo keeps it only with the visitor's opt-in consent, as rows in the D1 database voicedemo-training for up to 12 months. The local server writes it as gitignored JSONL (app/sessions/<id>.jsonl) for replay evaluation and asks by default; VOICE_RECORD_WITHOUT_CONSENT=1 records without asking. PII scrubbing is best effort, so personal details can remain. Audio is never stored."
     upper: upper.Evidence
-    cite: "docs/PRIVACY.md:9-28,45-50; docs/SYSTEM_ARCHITECTURE.md:106-107; app/recording-policy.js:6-10"
+    cite: "docs/PRIVACY.md:9-33,45-50,89-91; docs/SYSTEM_ARCHITECTURE.md:106-107; app/recording-policy.js:6-10"
   - id: term.voice_builder.decode_efficiency
     label: decode efficiency
     alt_labels: [bandwidth efficiency factor]
@@ -261,7 +261,7 @@ terms:
   - id: term.voice_builder.provenance_manifest
     label: contract provenance manifest
     alt_labels: [PROVENANCE.json]
-    definition: SHA-256 integrity manifest (contracts/PROVENANCE.json) pinning contracts/v1 byte-identically to Pick-Your-AI/pick-your-ai-research@d4bdca479f78439b3b98e7418b37acbaccbaa63c.
+    definition: SHA-256 integrity manifest (contracts/PROVENANCE.json) pinning contracts/v1 byte-identically to Pick-Your-AI/pick-your-ai-research at the commit in its sourceSha.
     upper: upper.Document
     cite: contracts/PROVENANCE.json:1-7
 

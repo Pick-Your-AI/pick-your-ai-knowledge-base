@@ -208,7 +208,7 @@ def check_vocab(all_ids):
     for p in files:
         where = f"vocab/{p.name}"
         try:
-            text = p.read_text(encoding="utf-8")
+            text = p.read_text(encoding="utf-8-sig")
             v = yaml.safe_load(text) or {}
         except yaml.YAMLError as e:
             err(f"{where}: invalid YAML: {e}")

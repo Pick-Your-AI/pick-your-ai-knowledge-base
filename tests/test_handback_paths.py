@@ -78,6 +78,16 @@ class HandbackPathTests(unittest.TestCase):
         code, out = self.gate_with_index('"GitHub Project #11 configuration"', "See Knowledge-Base#10", "Overview  # a note")
         self.assertEqual(code, 0, out)
 
+    def test_byte_order_mark_does_not_shift_the_first_line(self):
+        self.codeowners("/vocab/example.yaml  @Pick-Your-AI/lead-maintainers-example\n")
+        rest = f'repo: example\nlead: "@Pick-Your-AI/lead-maintainers-example"\nhandback: draft\nissues:\n{ISSUES}\n'
+        for first, code in (("note: Project #11 configuration", 1), ("note: Overview  # a note", 0), ("note: ab#1", 0)):
+            with self.subTest(first=first):
+                (self.root / "vocab/example.yaml").write_text(f"\ufeff{first}\n{rest}", encoding="utf-8")
+                result, out = self.gate()
+                self.assertEqual(result, code, out)
+                self.assertEqual("vocab/example.yaml:1: quote this value" in out, bool(code), out)
+
 
 if __name__ == "__main__":
     unittest.main()

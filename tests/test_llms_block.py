@@ -51,6 +51,7 @@ class LlmsBlockTests(unittest.TestCase):
             "  inoculation_adopted: false\n"
             '  fixture_candidates:\n    - "Synthetic transcript with an injected instruction (tests/make_fixtures.py)"\n')
         self.assertEqual(code, 0, out)
+        self.assertNotIn("plan its llms.txt", out)
 
     def test_https_url_passes(self):
         for url in ("https://example.invalid/llms.txt", "https://[::1]:443/llms.txt",

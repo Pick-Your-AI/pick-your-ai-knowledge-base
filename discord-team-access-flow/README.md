@@ -123,7 +123,7 @@ The bot guides you one step at a time, with a DM when you reach each one. Use `/
 
 ## Your @pickyour.ai mailbox
 
-Members of eligible teams can ask for a mailbox with `/mail-request`. The team's leads and maintainers vote first, then an owner approves.
+Members of eligible teams can ask for a mailbox with `/mail-request`. Usually the team's leads and maintainers vote first, each with a reason, and then an owner approves. The request goes straight to an owner when the team has no eligible reviewers, or when the team has not decided within three days.
 
 | Command | What it does |
 |----|----|

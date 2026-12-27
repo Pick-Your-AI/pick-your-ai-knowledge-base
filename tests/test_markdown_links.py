@@ -257,6 +257,13 @@ class MarkdownLinksTests(unittest.TestCase):
             [(9, "missing-multiline.md", "missing_target"), (10, "missing.svg", "missing_target")],
         )
 
+    def test_link_wrapped_before_a_pipe_is_checked(self):
+        for dest, verified, broken in (("triage.md", 1, []), ("missing.md", 0, ["missing.md"])):
+            with self.subTest(dest):
+                (self.root / "prompts/pipe.md").write_text(f"[Read the\n| guide]({dest})\n", encoding="utf-8")
+                report = markdown_links.validate_markdown_links(self.root, paths=["prompts/pipe.md"])
+                self.assertEqual((report.verified_count, [f.target for f in report.broken]), (verified, broken))
+
     def test_git_ls_files_z_handles_non_ascii_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -315,6 +322,14 @@ class MarkdownLinksTests(unittest.TestCase):
             "brackets in two list items": ("- one [a\n- two](gone.md)", []),
             "brackets in a heading and the text below": ("## One [a\ntwo](gone.md)", []),
             "link wrapped inside one item": ("- one [a\n  b](gone.md)", ["gone.md"]),
+            "link wrapped before a year": ("[a\n2026. b](gone.md)", ["gone.md"]),
+            "link wrapped around a line of code": ("[a\n`b`\nc](gone.md)", ["gone.md"]),
+            "link wrapped before a number inside an item": ("1. one [a\n   2. b](gone.md)", ["gone.md"]),
+            "brackets in two numbered items": ("1. one [a\n2. two](gone.md)", []),
+            "brackets in two table rows": ("| a | b |\n| - | - |\n| [c | d |\n| e](gone.md) | f |", []),
+            "brackets in two rows without outer pipes": ("a | b\n-|-\n[c | d\ne](gone.md) | f", []),
+            "pipes that do not form a table": ("| a | b |\n| - |\n[c\n| d](gone.md)", ["gone.md"]),
+            "tag over two lines in a quote": ('> <img alt="a"\n>   src="gone.svg">', ["gone.svg"]),
             "fence in a list item": ("1.  a\n\n    ```md\n    [a](x.md)\n\n    [b](x.md)\n    ```\n\n    [c](gone.md)", ["gone.md"]),
             "fence on the line of the list marker": ("1. ```md\n   [a](x.md)\n\n   [b](x.md)\n   ```\n\n[c](gone.md)", ["gone.md"]),
             "fence left open in a list item": ("1.  a\n\n    ```md\n    [a](x.md)\n\n[b](gone.md)", ["gone.md"]),

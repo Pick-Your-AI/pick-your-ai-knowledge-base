@@ -44,10 +44,9 @@ LIST_MARKER_RE = re.compile(r"^( *)([-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
 BLOCK_INTERRUPTION_RE = re.compile(
     r"^ {0,3}(?:#{1,6}(?:[ \t]|$)|>|(?:[-*_][ \t]*){3,}$|```|~~~)"
 )
-# A line that starts a new list item, heading, table row or rule, also inside a quote.
-BLOCK_START_RE = re.compile(
-    r"^[ \t>]*(?:(?:[-*+]|\d{1,9}[.)])(?:[ \t]|$)|#{1,6}(?:[ \t]|$)|\||(?:=+|(?:[-*_][ \t]*){3,})$)"
-)
+QUOTE_MARKERS_RE = re.compile(r"^(?: {0,3}> ?)*")
+RULE_RE = re.compile(r"^([-*_])(?:[ \t]*\1){2,}[ \t]*$")
+TABLE_DELIMITER_RE = re.compile(r"^\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$")
 REF_DEF_ONE_LINE_RE = re.compile(
     r'^ {0,3}\[(?!\^)([^\]]+)\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\s*$'
 )
@@ -65,6 +64,7 @@ INLINE_LINK_START_RE = re.compile(r"(!?)\[")
 REF_LINK_FULL_RE = re.compile(r"(!?)\[([^\]]+)\]\[([^\]]*)\]")
 REF_LINK_SHORTCUT_RE = re.compile(r"(!?)\[([^\[\]]+)\](?!\s*[\[(])")
 INLINE_CODE_RE = re.compile(r"(`+)([\s\S]*?)\1")
+CODE_SPAN_RE = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)", re.DOTALL)
 # Inline code or an HTML comment, whichever starts first on the line.
 CODE_OR_COMMENT_RE = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)|<!--.*?(-->|$)")
 ESCAPED_PUNCTUATION_RE = re.compile(r"\\([!-/:-@\[-`{-~])")
@@ -341,78 +341,76 @@ def iter_prose_and_code(
     return prose, fenced
 
 
-def strip_inline_code_spans(prose_lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
-    """Replace inline code spans (including multiline spans in a paragraph) with spaces."""
-    if not prose_lines:
-        return []
+def _count_cells(row: str) -> int:
+    row = re.sub(r"^\||(?<!\\)\|$", "", row.strip())
+    return len(re.findall(r"(?<!\\)\|", row)) + 1 if row else 0
 
-    def _flush(buf: list[tuple[int, str]]) -> list[tuple[int, str]]:
-        if not buf:
-            return []
-        joined = "\n".join(text for _, text in buf)
-        out_chars: list[str] = []
-        i = 0
-        n = len(joined)
-        while i < n:
-            if joined[i] == "`":
-                run_end = i
-                while run_end < n and joined[run_end] == "`":
-                    run_end += 1
-                tick_len = run_end - i
-                # Find matching closing backtick run of exact length.
-                pos = run_end
-                close_start = -1
-                while pos < n:
-                    idx = joined.find("`", pos)
-                    if idx == -1:
-                        break
-                    cend = idx
-                    while cend < n and joined[cend] == "`":
-                        cend += 1
-                    if cend - idx == tick_len:
-                        close_start = idx
-                        close_end = cend
-                        break
-                    pos = cend
-                if close_start != -1:
-                    for ch in joined[i:close_end]:
-                        out_chars.append("\n" if ch == "\n" else " ")
-                    i = close_end
-                    continue
-                out_chars.append(joined[i:run_end])
-                i = run_end
-                continue
-            out_chars.append(joined[i])
-            i += 1
-        stripped_lines = "".join(out_chars).split("\n")
-        return [(buf[idx][0], stripped_lines[idx]) for idx in range(len(buf))]
 
-    result: list[tuple[int, str]] = []
-    paragraph: list[tuple[int, str]] = []
-    prev_lineno = -1
+def split_paragraphs(prose: list[tuple[int, str]]) -> list[list[tuple[int, str]]]:
+    """Group prose lines into paragraphs, list items, headings and table rows, with inline code blanked out.
 
-    for lineno, line in prose_lines:
-        if (
-            paragraph
-            and (
-                lineno != prev_lineno + 1
-                or BLOCK_INTERRUPTION_RE.match(line)
-                or LIST_MARKER_RE.match(line)
-                or SETEXT_RE.match(line)
-                or REF_DEF_HEADER_RE.match(line)
-                or REF_DEF_ONE_LINE_RE.match(line)
-            )
+    A link, tag or inline code can wrap within one of these, but not into the next one.
+    """
+    paragraphs: list[list[tuple[int, str]]] = []
+    closed = True  # the text above cannot continue on this line
+    in_table = False
+    items: list[int] = []  # the column where the text of each open list item starts
+    for idx, (lineno, line) in enumerate(prose):
+        line = QUOTE_MARKERS_RE.sub("", line)
+        cols, pos = _leading_cols(line)
+        text = line[pos:]
+        if not text or (idx and lineno != prose[idx - 1][0] + 1):
+            closed, in_table = True, False
+        if not text:
+            continue  # an empty line in a quote
+        around = [start for start in items if start <= cols]  # the list items this line is inside
+        if closed and around != items:
+            items, in_table = around, False
+        indented = cols - (around[-1] if around else 0) >= 4
+
+        while not indented and not RULE_RE.match(text) and (marker := LIST_MARKER_RE.match(text)):
+            rest = text[marker.end():]
+            # Within a paragraph, only a bullet or the number 1 with text after it starts a list.
+            if not (closed or around != items or (rest.strip() and marker.group(2) in ("-", "*", "+", "1.", "1)"))):
+                break
+            closed, in_table = True, False
+            cols += marker.end()
+            items = around = [*around, cols]
+            text = rest
+
+        ends = not text or bool(REF_DEF_HEADER_RE.match(line) or REF_DEF_ONE_LINE_RE.match(line))
+        if not indented and (
+            ATX_HEADING_RE.match(text)
+            or RULE_RE.match(text)
+            or (not closed and around == items and SETEXT_RE.match(text))
         ):
-            result.extend(_flush(paragraph))
-            paragraph = []
-        paragraph.append((lineno, line))
-        prev_lineno = lineno
-        if ATX_HEADING_RE.match(line):
-            result.extend(_flush(paragraph))
-            paragraph = []
+            ends, in_table = True, False
+        elif in_table:
+            in_table = _count_cells(text) > 0
+        elif idx + 1 < len(prose) and prose[idx + 1][0] == lineno + 1:
+            below = QUOTE_MARKERS_RE.sub("", prose[idx + 1][1])
+            cols_below, pos = _leading_cols(below)
+            below = below[pos:]
+            if (
+                0 <= cols_below - (items[-1] if items else 0) < 4
+                and TABLE_DELIMITER_RE.match(below)
+                and not SETEXT_RE.match(below)
+                and not LIST_MARKER_RE.match(below)
+                and _count_cells(text) == _count_cells(below)
+            ):
+                closed = in_table = True
 
-    result.extend(_flush(paragraph))
-    return result
+        if closed or ends:
+            paragraphs.append([])
+        paragraphs[-1].append((lineno, line))
+        closed = ends or in_table
+
+    blanked = []
+    for paragraph in paragraphs:
+        joined = "\n".join(line for _, line in paragraph)
+        joined = CODE_SPAN_RE.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), joined)
+        blanked.append([(lineno, line) for (lineno, _), line in zip(paragraph, joined.split("\n"))])
+    return blanked
 
 
 def _clean_heading_text(raw: str) -> str:
@@ -468,8 +466,8 @@ def extract_anchors(text: str) -> set[str]:
         ):
             _add_heading(line)
 
-    for chunk in _iter_prose_chunks(strip_inline_code_spans(prose), set()):
-        for _, _, attrs in _iter_html_tags("\n".join(line for _, line in chunk)):
+    for paragraph in split_paragraphs(prose):
+        for _, _, attrs in _iter_html_tags("\n".join(line for _, line in paragraph)):
             anchors.update(attrs[key] for key in ("id", "name") if attrs.get(key))
 
     return anchors
@@ -1096,32 +1094,6 @@ def _check_script_reference(
     )
 
 
-def _iter_prose_chunks(
-    stripped_prose: list[tuple[int, str]],
-    def_lines: set[int],
-) -> list[list[tuple[int, str]]]:
-    """Group non-definition, non-blank prose lines into chunks of one paragraph, list item, heading or table row."""
-    chunks: list[list[tuple[int, str]]] = []
-    cur_chunk: list[tuple[int, str]] = []
-    for lineno, line in stripped_prose:
-        if lineno in def_lines or not line.strip():
-            if cur_chunk:
-                chunks.append(cur_chunk)
-                cur_chunk = []
-            continue
-        if cur_chunk and (
-            lineno != cur_chunk[-1][0] + 1
-            or BLOCK_START_RE.match(line)
-            or ATX_HEADING_RE.match(cur_chunk[-1][1])
-        ):
-            chunks.append(cur_chunk)
-            cur_chunk = []
-        cur_chunk.append((lineno, line))
-    if cur_chunk:
-        chunks.append(cur_chunk)
-    return chunks
-
-
 def validate_file(
     *,
     root: Path,
@@ -1132,7 +1104,8 @@ def validate_file(
     """Validate all links, images, HTML destinations, and script refs in one Markdown file."""
     content = (root / rel_path).read_text(encoding="utf-8", errors="replace")
     prose, fenced = iter_prose_and_code(content)
-    stripped_prose = strip_inline_code_spans(prose)
+    paragraphs = split_paragraphs(prose)
+    stripped_prose = [line for paragraph in paragraphs for line in paragraph]
     ref_defs, def_lines = extract_reference_definitions(stripped_prose)
 
     findings: list[Finding] = []
@@ -1156,10 +1129,9 @@ def validate_file(
             verified += 1
 
     inline_spans_by_line: dict[int, list[tuple[int, int]]] = defaultdict(list)
-    # Scan inline links per contiguous non-blank prose chunk so hard-wrapped links are checked.
-    chunks = _iter_prose_chunks(stripped_prose, def_lines)
-
-    for chunk in chunks:
+    # Scan inline links per paragraph so hard-wrapped links are checked.
+    for paragraph in paragraphs:
+        chunk = [(lineno, line) for lineno, line in paragraph if lineno not in def_lines]
         line_ranges: list[tuple[int, int, int]] = []
         offset = 0
         for lineno, line in chunk:
@@ -1256,11 +1228,11 @@ def select_pilot_files(root: Path, tree: RepoTree) -> list[str]:
         if "prompts" in unquote(content):
             # Confirm an actual non-code link resolves into prompts/.
             prose, _ = iter_prose_and_code(content)
-            stripped = strip_inline_code_spans(prose)
-            defs, def_lines = extract_reference_definitions(stripped)
+            paragraphs = split_paragraphs(prose)
+            defs, def_lines = extract_reference_definitions([line for paragraph in paragraphs for line in paragraph])
             candidates: list[str] = [dest for dest, _ in defs.values()]
-            for chunk in _iter_prose_chunks(stripped, def_lines):
-                chunk_text = "\n".join(line for _, line in chunk)
+            for paragraph in paragraphs:
+                chunk_text = "\n".join(line for lineno, line in paragraph if lineno not in def_lines)
                 candidates.extend(d for _, _, d, _, _ in _iter_inline_links(chunk_text))
                 candidates.extend(a.get("href", "") for tag, _, a in _iter_html_tags(chunk_text) if tag == "a")
             for raw_dest in candidates:

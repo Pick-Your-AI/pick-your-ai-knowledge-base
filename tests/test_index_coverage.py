@@ -104,6 +104,158 @@ class IndexParsingTests(unittest.TestCase):
         self.assertEqual(paths, {"docs/real.md"})
         self.assertEqual(notices, [])
 
+    def test_indented_code_block_with_fenced_example_is_excluded(self):
+        cases = (
+            (
+                "four-space-fenced-example",
+                "Example:\n\n"
+                "    ```markdown\n"
+                "    - [Fake](docs/fake.md)\n"
+                "    ```\n\n"
+                "- [Real](docs/real.md)\n",
+            ),
+            (
+                "tab-indented-fenced-example",
+                "Example:\n\n"
+                "\t```markdown\n"
+                "\t- [Fake](docs/fake.md)\n"
+                "\t```\n\n"
+                "- [Real](docs/real.md)\n",
+            ),
+            (
+                "after-heading-without-blank-line",
+                "## Example\n"
+                "    ```markdown\n"
+                "    - [Fake](docs/fake.md)\n"
+                "    ```\n"
+                "- [Real](docs/real.md)\n",
+            ),
+            (
+                "unclosed-fence-inside-indented-code-block",
+                "Example:\n\n"
+                "    ```markdown\n"
+                "    - [Fake](docs/fake.md)\n\n"
+                "- [Real](docs/real.md)\n",
+            ),
+        )
+        for label, text in cases:
+            with self.subTest(case=label):
+                paths, notices = report.parse_index(text, "INDEX.md")
+                self.assertEqual(paths, {"docs/real.md"})
+                self.assertEqual(notices, [])
+
+    def test_indented_code_block_inside_list_item_and_blockquote_is_excluded(self):
+        cases = (
+            (
+                "unordered-list-C2-indent6-code-block",
+                "- Example:\n\n"
+                "      ```markdown\n"
+                "      - [Fake](docs/fake.md)\n"
+                "      ```\n\n"
+                "  - [Nested](docs/nested.md)\n"
+                "- [Real](docs/real.md)\n",
+                {"docs/nested.md", "docs/real.md"},
+            ),
+            (
+                "list-item-starting-with-indented-code-block",
+                "-     ```markdown\n"
+                "      - [Fake](docs/fake.md)\n"
+                "      ```\n"
+                "- [Real](docs/real.md)\n",
+                {"docs/real.md"},
+            ),
+            (
+                "ordered-list-C3-indent7-code-vs-indent6-nested",
+                "1. Example:\n\n"
+                "       ```markdown\n"
+                "       - [Fake](docs/fake.md)\n"
+                "       ```\n\n"
+                "      - [Nested](docs/nested.md)\n"
+                "- [Real](docs/real.md)\n",
+                {"docs/nested.md", "docs/real.md"},
+            ),
+            (
+                "nested-list-items-at-C-plus-2-and-C-plus-3-preserved",
+                "- Outer\n"
+                "    - [Tight](docs/tight.md)\n"
+                "- Outer blank\n\n"
+                "    - [BlankTwo](docs/blank-two.md)\n"
+                "     - [BlankThree](docs/blank-three.md)\n",
+                {"docs/tight.md", "docs/blank-two.md", "docs/blank-three.md"},
+            ),
+            (
+                "blockquote-indented-code-block-followed-by-real",
+                "> Example:\n"
+                ">\n"
+                ">     ```markdown\n"
+                ">     - [Fake](docs/fake.md)\n"
+                ">     ```\n"
+                "- [Real](docs/real.md)\n",
+                {"docs/real.md"},
+            ),
+            (
+                "blockquote-indented-code-exiting-into-top-level-indented-code",
+                ">     ```markdown\n"
+                "    - [Fake](docs/fake.md)\n"
+                "- [Real](docs/real.md)\n",
+                {"docs/real.md"},
+            ),
+        )
+        for label, text, expected in cases:
+            with self.subTest(case=label):
+                paths, notices = report.parse_index(text, "INDEX.md")
+                self.assertEqual(paths, expected)
+                self.assertEqual(notices, [])
+
+        # Confirm blockquote indented code lines are excluded before parse_index().
+        unfenced, unterminated = report._unfenced_lines(
+            "> Example:\n"
+            ">\n"
+            ">     ```markdown\n"
+            ">     - [Fake](docs/fake.md)\n"
+            ">     ```\n"
+            "- [Real](docs/real.md)\n"
+        )
+        self.assertFalse(unterminated)
+        self.assertEqual(
+            [num for num, _ in unfenced],
+            [1, 2, 6],
+        )
+
+    def test_four_space_indented_paragraph_continuation_is_not_dropped_as_code(self):
+        cases = (
+            (
+                "top-level-paragraph-continuation",
+                "Intro text\n"
+                "    See [Note](docs/note.md)\n\n"
+                "- [Real](docs/real.md)\n",
+                2,
+            ),
+            (
+                "list-item-paragraph-continuation-at-C-plus-4",
+                "- [Real](docs/real.md)\n"
+                "      See [Note](docs/note.md)\n",
+                2,
+            ),
+            (
+                "blockquote-lazy-paragraph-continuation",
+                "> Intro text\n"
+                "    See [Note](docs/note.md)\n\n"
+                "- [Real](docs/real.md)\n",
+                2,
+            ),
+        )
+        for label, text, prose_line in cases:
+            with self.subTest(case=label):
+                unfenced, unterminated = report._unfenced_lines(text)
+                self.assertFalse(unterminated)
+                self.assertIn(prose_line, [num for num, _ in unfenced])
+                paths, notices = report.parse_index(text, "INDEX.md")
+                self.assertEqual(paths, {"docs/real.md"})
+                self.assertEqual(
+                    notices, [f"navigation/prose link for review (line {prose_line})"]
+                )
+
     def test_closing_fence_requires_same_char_length_and_no_info_string(self):
         non_closers = (
             ("different-char", "```markdown", "~~~", "```"),

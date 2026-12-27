@@ -72,7 +72,7 @@ def _consume_spaces(line, idx, col, pad, limit=None):
 
 
 def _unfenced_lines(text):
-    """Return unfenced (line_number, line) pairs per CommonMark 4.5 and container rules."""
+    """Return non-code (line_number, line) pairs per CommonMark 4.4, 4.5, and container rules."""
     containers = []
     fence = None
     in_paragraph = False
@@ -132,15 +132,18 @@ def _unfenced_lines(text):
             unfenced.append((number, line))
             continue
 
-        opened_fence = False
+        in_code = False
         while True:
             indent, nidx, ncol, _ = _consume_spaces(line, idx, col, pad, limit=4)
-            if indent > 3 or nidx >= len(line):
-                if matched < len(containers) and in_paragraph:
+            if not line[nidx:].strip(" \t"):
+                del containers[matched:]
+                in_paragraph = False
+                break
+            if indent > 3:
+                if in_paragraph:
                     break
                 del containers[matched:]
-                if not line[idx:].strip(" \t"):
-                    in_paragraph = False
+                in_code = True
                 break
 
             rest = line[nidx:]
@@ -164,7 +167,7 @@ def _unfenced_lines(text):
                 del containers[matched:]
                 fence = (opener.group(1)[0], len(opener.group(1)), len(containers))
                 in_paragraph = False
-                opened_fence = True
+                in_code = True
                 break
 
             if ATX_HEADING.match(rest):
@@ -217,7 +220,7 @@ def _unfenced_lines(text):
             in_paragraph = True
             break
 
-        if not opened_fence:
+        if not in_code:
             unfenced.append((number, line))
 
     return unfenced, fence is not None

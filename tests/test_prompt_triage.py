@@ -99,6 +99,48 @@ class TriagePromptsTests(unittest.TestCase):
         self.assertIn('Identify every directive or link that would close the issue so the next action covers each source', inventory)
         self.assertIn('If the closure effect or required evidence cannot be verified, mark coverage partial', inventory)
 
+    def test_copied_closing_keyword_can_target_a_different_local_issue(self):
+        for prompt in PROMPTS:
+            with self.subTest(prompt=prompt.name):
+                rules = prompt.read_text(encoding='utf-8').split('## Build the ', 1)[0]
+                self.assertIn('Use the source repository only to interpret intended references', rules)
+                self.assertIn('check automatic closure in GitHub’s destination context even if the origin is unknown', rules)
+
+        inventory, report = PROMPTS[1].read_text(encoding='utf-8').split('## Deliver the review queue', 1)
+        self.assertIn(
+            'resolve bare numbers in the PR body against the base repository '
+            'and in commit messages against the repository where the commit lands',
+            inventory,
+        )
+        self.assertIn('copies `Fixes #17` from an upstream commit into the proposed squash message', inventory)
+        self.assertIn(
+            'If the local issue is unrelated, flag the unintended closure of local issue `#17` '
+            'even if upstream issue `#17` is complete',
+            inventory,
+        )
+        self.assertIn('Require correction of unintended closures before advancing the PR', inventory)
+        self.assertIn('Resolve the closing text again in the destination repository', report)
+
+    def test_pr_comment_closure_requires_intent_even_for_independent_work(self):
+        inventory, report = PROMPTS[1].read_text(encoding='utf-8').split('## Deliver the review queue', 1)
+        self.assertIn('which issues and PRs could close automatically on merge', inventory)
+        self.assertIn('a closing keyword links to a comment on another PR', inventory)
+        self.assertIn('If the referencing PR targets the default branch, merging it can close the other PR unmerged', inventory)
+        self.assertIn('Verify that closing the other PR unmerged is intended', inventory)
+        self.assertIn('even if the two PRs have independent work', inventory)
+        self.assertIn('flag unintended or uncertain closure in both PR rows', inventory)
+        self.assertIn('before advancing the referencing PR', inventory)
+        self.assertIn('flag uncertain closures for verification before advancement', inventory)
+        self.assertIn('This includes missing evidence of intent', inventory)
+        refresh = report.split('## Reconcile both queues', 1)[0]
+        self.assertIn('Recheck PR comment links, the referenced PR’s state and closure intent', refresh)
+        self.assertIn('update both PR rows and their next actions', refresh)
+
+    def test_issue_handoff_checks_both_kinds_of_closure(self):
+        handoff = PROMPTS[0].read_text(encoding='utf-8').split('## Deliver the handoff', 1)[1]
+        self.assertIn('Check for unintended issue closures in the destination repository', handoff)
+        self.assertIn('PRs that could close unmerged through comment links', handoff)
+
     def test_automatic_closure_allows_a_fix_delivered_by_the_merge(self):
         inventory = PROMPTS[1].read_text(encoding='utf-8').split('## Deliver the review queue', 1)[0]
         handoff = PROMPTS[0].read_text(encoding='utf-8').split('## Deliver the handoff', 1)[1]

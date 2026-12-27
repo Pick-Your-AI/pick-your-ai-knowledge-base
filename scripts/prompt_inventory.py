@@ -32,8 +32,13 @@ EXCLUSION_MARKER = "<!-- prompt-inventory: exclude -->"
 
 _ATX_HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})(?:\s+(.*?))?\s*$")
 _FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
-_SEPARATOR_CELL_RE = re.compile(r"^:?-{3,}:?$")
+_SEPARATOR_CELL_RE = re.compile(r"^:?-+:?$")
 _SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+_COMMENT_RE = re.compile(r"^\s{0,3}<!--")
+# What may follow a link destination: an optional quoted or parenthesized title, then `)`.
+_LINK_END_RE = re.compile(
+    r"""(?:\s+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^()\\])*\)))?\s*\)"""
+)
 
 
 @dataclass(frozen=True)
@@ -178,10 +183,10 @@ def _extract_inline_links(cell: str) -> list[str]:
                     end_angle = cell.find(">", pos + 1)
                     if end_angle != -1:
                         raw = cell[pos + 1 : end_angle].strip()
-                        rest = cell.find(")", end_angle + 1)
-                        if rest != -1:
+                        link_end = _LINK_END_RE.match(cell, end_angle + 1)
+                        if link_end:
                             targets.append(raw)
-                            i = rest + 1
+                            i = link_end.end()
                             continue
                 else:
                     dest_start = pos
@@ -201,10 +206,10 @@ def _extract_inline_links(cell: str) -> list[str]:
                             break
                         pos += 1
                     raw = cell[dest_start:pos].strip()
-                    close_paren = pos if pos < n and cell[pos] == ")" else cell.find(")", pos)
-                    if close_paren != -1:
+                    link_end = _LINK_END_RE.match(cell, pos)
+                    if link_end:
                         targets.append(raw)
-                        i = close_paren + 1
+                        i = link_end.end()
                         continue
         i += 1
     return targets
@@ -242,8 +247,13 @@ def parse_available_prompts_table(readme_text: str) -> tuple[list[IndexRow], lis
     table_header_seen = False
     table_header_arity = 0
     table_body_started = False
+    in_comment = False
 
     for line_no, line in enumerate(lines, 1):
+        if not fence_char and (in_comment or _COMMENT_RE.match(line)):
+            in_comment = "-->" not in line
+            line = ""
+
         fence_match = _FENCE_RE.match(line)
         if fence_match:
             marker = fence_match.group(1)
@@ -280,24 +290,19 @@ def parse_available_prompts_table(readme_text: str) -> tuple[list[IndexRow], lis
             continue
 
         stripped = line.strip()
-        if not stripped.startswith("|"):
+        if "|" not in stripped:
             table_header_seen = False
             table_header_arity = 0
             table_body_started = False
             continue
 
         cells = _split_table_row(stripped)
-        if not table_header_seen:
-            table_header_seen = True
-            table_header_arity = len(cells)
-            table_body_started = False
-            continue
         if not table_body_started:
-            if len(cells) == table_header_arity and _is_separator_row(cells):
+            if table_header_seen and len(cells) == table_header_arity and _is_separator_row(cells):
                 table_body_started = True
             else:
-                table_header_seen = False
-                table_header_arity = 0
+                table_header_seen = True
+                table_header_arity = len(cells)
             continue
 
         links = _extract_inline_links(cells[0])
@@ -374,7 +379,7 @@ def check_prompt_inventory(
     runnable: set[str] = set()
     excluded: set[str] = set()
     for path in tracked:
-        if path == INDEX_PATH or not path.startswith("prompts/") or not path.endswith(".md"):
+        if path == INDEX_PATH or not path.startswith("prompts/") or not path.lower().endswith(".md"):
             continue
         try:
             text = read_text(path)

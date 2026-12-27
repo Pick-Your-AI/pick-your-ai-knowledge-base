@@ -133,6 +133,33 @@ class PromptInventoryTableParsingTests(unittest.TestCase):
                 self.assertEqual(rows, [])
                 self.assertEqual(findings, [])
 
+    def test_reads_only_the_rows_github_renders(self):
+        header = "| Prompt | Purpose |\n| --- | --- |\n"
+        row = "| [Real](real.md) | Entry |\n"
+        cases = {
+            "one-dash delimiter": ("| Prompt | Purpose |\n| - | - |\n" + row, [5]),
+            "no outer pipes": ("Prompt | Purpose\n--- | ---\n[Real](real.md) | Entry\n", [5]),
+            "link title": (header + '| [Real](real.md "Real prompt") | Entry |', [5]),
+            "text after the target": (header + "| [Real](real.md is here) | Entry |", []),
+            "text after a <target>": (header + "| [Real](<real.md> is here) | Entry |", []),
+            "unclosed title": (header + '| [Real](real.md "Real prompt) | Entry |', []),
+            "table in a comment": ("<!--\n" + header + row + "-->\n" + header + row, [10]),
+            "comment marker in a fence": ("~~~\n<!--\n~~~\n" + header + row, [8]),
+            "pipe in the line above": ("Pick one | or two\n" + header + row, [6]),
+        }
+        for name, (table, lines) in cases.items():
+            with self.subTest(name):
+                rows, _ = prompt_inventory.parse_available_prompts_table("## Available prompts\n\n" + table)
+                self.assertEqual([(r.target, r.line) for r in rows], [("prompts/real.md", n) for n in lines])
+
+    def test_uppercase_suffix_needs_an_index_row_too(self):
+        table = "## Available prompts\n\n| Prompt | Purpose |\n| --- | --- |\n"
+        for row, expected in (("", ["missing-index-entry"]), ("| [Foo](Foo.MD) | Entry |\n", [])):
+            with self.subTest(row=row):
+                files = {"prompts/README.md": table + row, "prompts/Foo.MD": "# Foo\n"}
+                _, findings, _ = prompt_inventory.check_prompt_inventory(files, files.__getitem__)
+                self.assertEqual([f.rule for f in findings], expected)
+
 
 class PromptInventoryGitAndBaselineTests(unittest.TestCase):
     def test_repository_baseline_passes_cli(self):

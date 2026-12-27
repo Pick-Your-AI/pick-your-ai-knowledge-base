@@ -38,42 +38,62 @@ index:
     what: Worktree setup/teardown messages and git diff --check script.
   - path: .github/workflows/pullfrog.yml
     what: Manually dispatched workflow_dispatch Pullfrog agent workflow taking caller prompt and name inputs.
+  - path: INDEX.md
+    what: Source map locating where market vocabulary, evidence rules, and governance boundaries live on main.
+  - path: GLOSSARY.md
+    what: Draft mapping from market labels to Knowledge-Base upper classes and concept IDs.
+  - path: ROADMAP.md
+    what: Local documentation and CES fieldwork milestones rolled up to Knowledge-Base#10.
+  - path: llms.txt
+    what: Static repository entry point for agents with untrusted-text boundaries and upstream links.
+  - path: .github/CODEOWNERS
+    what: Scoped review ownership for vocabulary foundation files and .brand-check.yml exceptions.
+  - path: .brand-check.yml
+    what: Brand-check configuration for the market repository.
+  - path: .github/workflows/brand-check.yml
+    what: Reusable brand-check workflow running on pull requests and pushes to main.
+  - path: .github/workflows/index-check.yml
+    what: CI workflow running tests/test_index.py to verify INDEX.md links and tracked-file coverage.
+  - path: tests/test_index.py
+    what: Offline verification that INDEX.md links resolve and tracked files are indexed or excluded with a reason.
+  - path: research/ces-2027/competitor-shortlist.md
+    what: CES 2027 eight-exhibitor shortlist with organizer locators, official online fallbacks, and public-source evidence grade boundaries.
 terms:
   - id: term.meta.index
     label: index
     definition: "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself."
     upper: upper.Document
-    cite: GLOSSARY.md:14
+    cite: GLOSSARY.md:16
   - id: term.meta.glossary
     label: glossary
     definition: "Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts."
     upper: upper.Document
-    cite: GLOSSARY.md:15
+    cite: GLOSSARY.md:17
   - id: term.meta.dictionary
     label: dictionary
     definition: "The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means."
     upper: upper.Document
-    cite: GLOSSARY.md:16
+    cite: GLOSSARY.md:18
   - id: term.meta.codeowners
     label: CODEOWNERS
     definition: "The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate."
     upper: upper.Rule
-    cite: GLOSSARY.md:17
+    cite: GLOSSARY.md:19
   - id: term.meta.llms_txt
     label: llms.txt
     definition: "A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions."
     upper: upper.Document
-    cite: GLOSSARY.md:18
+    cite: GLOSSARY.md:20
   - id: term.meta.roadmap
     label: roadmap
     definition: "A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence."
     upper: upper.Document
-    cite: GLOSSARY.md:19
+    cite: GLOSSARY.md:21
   - id: term.meta.agents_md
     label: AGENTS.md
     definition: "The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules."
     upper: upper.Document
-    cite: GLOSSARY.md:20
+    cite: GLOSSARY.md:22
   - id: term.evidence.source
     label: primary source
     alt_labels: [source locator, public locator]
@@ -90,7 +110,7 @@ terms:
     label: evidence class
     definition: "Graded provenance category separating observed, documented, vendor claim, published claim, independent measurement, estimate, program description, participant report (reserved for #63), and unknown."
     upper: upper.Evidence
-    cite: research/ces-2027/public-observation.md:22
+    cite: research/ces-2027/public-observation.md:34
   - id: term.evidence.confidence
     label: evidence confidence
     definition: "Epistemic confidence assessment recorded alongside limitations; distinct from term.evidence.class."
@@ -101,7 +121,7 @@ terms:
     alt_labels: [not stated, not observable]
     definition: "Explicit state indicating insufficient evidence (unknown, not stated, not observable); never coerced to zero, free ($0), false, or capability support."
     upper: upper.Status
-    cite: research/ces-2027/public-observation.md:17
+    cite: research/ces-2027/public-observation.md:29
   - id: term.time.checked_at
     label: access date
     alt_labels: [date/time checked]
@@ -122,7 +142,7 @@ terms:
     label: observation row
     definition: "Structured nine-field record (candidate | task | surface/version | date | exact action | outcome | evidence class | public locator | limits), one row per product x task x surface."
     upper: upper.Evidence
-    cite: research/ces-2027/public-observation.md:22
+    cite: research/ces-2027/public-observation.md:34
   - id: term.market.stop_record
     label: stop record
     definition: "Structured seven-field CES discovery-route record (public URL | date/time checked | question | observation or documented claim | unit / version | exclusion | next owner)."
@@ -137,12 +157,12 @@ terms:
     label: fieldwork gate
     definition: "Pre-contact approval requirement routed to pick-your-ai-research#63 covering recruitment channel, consent text, access owner, storage, retention/deletion, and aggregate-release controls."
     upper: upper.Rule
-    cite: research/ces-2027/public-observation.md:34
+    cite: research/ces-2027/public-observation.md:46
   - id: term.market.hypothesis
     label: market hypothesis
     definition: "Unconfirmed proposition (H1-H3) paired with neutral prompts and explicit falsification conditions awaiting authorized research."
     upper: upper.Claim
-    cite: research/ces-2027/public-observation.md:28
+    cite: research/ces-2027/public-observation.md:40
   - id: term.market.quoted_figure
     label: quoted figure
     definition: "Market-observed number or percentage carrying explicit unit, period, currency, region, baseline, and exclusions; never promoted to a catalog price without an explicit baseline and Research ownership."
@@ -181,22 +201,25 @@ terms:
 roadmap:
   - milestone: Publish local index, glossary, roadmap, and llms.txt
     status: in_progress
-    cite: ROADMAP.md:7
+    cite: ROADMAP.md:9
   - milestone: Confirm CODEOWNERS and vocabulary review gate
     status: planned
-    cite: ROADMAP.md:8
+    cite: ROADMAP.md:10
   - milestone: Complete CES 2027 exhibitor and session discovery shortlist
     status: planned
-    cite: ROADMAP.md:9
+    cite: ROADMAP.md:11
   - milestone: Complete CES 2027 public-observation protocol and Research handoffs
+    status: in_progress
+    cite: ROADMAP.md:12
+  - milestone: Execute CES 2027 public-surface observation rows
     status: planned
-    cite: ROADMAP.md:10
+    cite: ROADMAP.md:13
   - milestone: Converge market glossary terms and select freezes in Knowledge-Base
     status: planned
-    cite: ROADMAP.md:11
+    cite: ROADMAP.md:14
   - milestone: Verify llms.txt, AGENTS.md SSOT reference, and injection inoculation
     status: planned
-    cite: ROADMAP.md:12
+    cite: ROADMAP.md:15
 freeze_request: []
 codeowners:
   - "@Pick-Your-AI/lead-maintainers-market-competitive-intelligence"
@@ -215,4 +238,4 @@ agents_md:
   path: AGENTS.md
   references_kb_ssot: false
   inoculation_adopted: false
-notes: "Draft handback paired with open repository PR https://github.com/Pick-Your-AI/pick-your-ai-market/pull/17 (head commit 235ef45fb69c99e506ace7262ce712c69d82af11, based on pick-your-ai-market main 6ce6fff and Knowledge-Base main 2927363). index lists only real files present on pick-your-ai-market main (including .github/workflows/pullfrog.yml and paseo.json); proposed INDEX.md, GLOSSARY.md, ROADMAP.md, llms.txt, and .github/CODEOWNERS remain under review in PR #17. All 20 proposed domain/evidence terms are draft; the 7 term.meta.* entries reuse exact Knowledge-Base definitions and upper classes. handback remains draft and freeze_request remains empty pending lead review. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false until PR #17 merges, Knowledge-Base#10 converges, and fixture/runtime verification completes. research/ces-2027/* stays untouched (independent of PR #16)."
+notes: "Refreshed against landed pick-your-ai-market main commit ab361247bc53b9d8db815ede97142232f855aad9 (2026-12-16). INDEX.md, GLOSSARY.md, ROADMAP.md, llms.txt, .github/CODEOWNERS, .github/workflows/index-check.yml, and tests/test_index.py are now on main, and GLOSSARY.md/ROADMAP.md citations are aligned to main line numbers. All 20 proposed domain/evidence terms remain draft and freeze_request remains empty pending open pick-your-ai-market#32 (llms.txt checks), pick-your-ai-market#33 (glossary anchor checks), and Knowledge-Base Decision #62. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false until upstream checks merge, Knowledge-Base#10 converges, and fixture/runtime verification completes."

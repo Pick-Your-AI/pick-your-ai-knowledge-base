@@ -2,3 +2,11 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Local secrets / environment (never commit)
+.env
+.env.*
+!.env.example
+*.keystore
+*.p12
+*.pem

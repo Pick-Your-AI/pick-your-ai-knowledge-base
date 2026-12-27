@@ -6,7 +6,7 @@ Contributor instructions for editing and verifying all five files in `discord-te
 
 | File | Role | How it is maintained |
 |----|----|----|
-| [`discord-team-access-flow/README.md`](README.md) | Editable Markdown source | Edit by hand. Everything after the `# ` title and `Download:` line renders into the three downloads. |
+| [`discord-team-access-flow/README.md`](README.md) | Editable Markdown source | Edit by hand. Keep `# Pick Your AI` and the long dash after it at the start of the first line, or the build fails. Everything after the `# ` title and `Download:` line renders into the three downloads. |
 | [`discord-team-access-flow/team-access-flow.html`](team-access-flow.html) | Illustrated walkthrough | Edit by hand. Untouched by the guide build script. |
 | [`discord-team-access-flow/Pick-Your-AI-Discord-Team-Access-Flow.html`](Pick-Your-AI-Discord-Team-Access-Flow.html) | Web download | Generated from `README.md`. Never edit by hand. |
 | [`discord-team-access-flow/Pick-Your-AI-Discord-Team-Access-Flow.pdf`](Pick-Your-AI-Discord-Team-Access-Flow.pdf) | PDF download | Generated from `README.md`. Never edit by hand. |
@@ -14,7 +14,7 @@ Contributor instructions for editing and verifying all five files in `discord-te
 
 ## Where illustrations and theme assets live
 
-- **Brand tokens, fonts, and logos:** Maintained in [`pick-your-ai-brand-kit`](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit) (`tokens/tokens.css`, `fonts/fonts.css`, `fonts/dm-sans-var.woff2`, and `logo/*`). Both the generated downloads and `team-access-flow.html` use v1.0.1 tokens and `var(--color-*)` styling.
+- **Brand tokens, fonts, and logos:** Maintained in [`pick-your-ai-brand-kit`](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit) (`tokens/tokens.css`, `fonts/fonts.css`, `fonts/dm-sans-var.woff2`, and `logo/*`). The web and PDF downloads and `team-access-flow.html` use v1.0.1 tokens and `var(--color-*)` styling. The Word download does not: `scripts/build_guides.py` sets its colors and fonts (Arial and Courier New), and the colors of the `README.md` diagrams.
 - **Diagrams in `README.md`:** Authored as `mermaid` fenced code blocks inside `discord-team-access-flow/README.md`. During a build, each `mermaid` block is rasterised to a light/dark PNG pair via `@mermaid-js/mermaid-cli@11`.
 - **Diagrams in `team-access-flow.html`:** The nine diagrams in `team-access-flow.html` are inline SVGs with no separate tracked Mermaid source files. Update them directly inside `team-access-flow.html`.
 
@@ -40,7 +40,7 @@ From the repository root, run:
 uv run scripts/build_guides.py discord-team-access-flow
 ```
 
-Rebuilding `README.md` updates only the three `Pick-Your-AI-Discord-Team-Access-Flow.{html,pdf,docx}` downloads. It does not modify `team-access-flow.html`.
+Rebuilding updates the three `Pick-Your-AI-Discord-Team-Access-Flow.{html,pdf,docx}` downloads. It also resets the `Download:` line in `README.md` to its standard text, so check that file's diff too. It does not modify `team-access-flow.html`.
 
 ### Workaround until PR #81 merges
 

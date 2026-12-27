@@ -93,9 +93,9 @@ terms:
   # Re-checked on pick-your-ai-volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 (2026-12-16); term.volunteers.* cites point at that main.
   - id: term.volunteers.volunteer
     label: volunteer
-    definition: A role held in time by a person (upper.Agent) who contributes time or skills to Pick Your AI work after an accepted application. Never implied by team membership, repository access or an expression of interest, which promises no acceptance, mentor or access.
+    definition: A role held by a person who contributes to Pick Your AI. Expressing interest does not guarantee acceptance, a mentor or repository access. After acceptance, onboarding includes agreeing on a first task and support needs.
     upper: upper.Role
-    cite: README.md:19
+    cite: "README.md:13,19; docs/volunteer-guide.md:13"
     not_to_confuse_with:
       - term.volunteers.application
       - term.volunteers.placement
@@ -134,7 +134,7 @@ terms:
     alt_labels: [intake]
     definition: The process of receiving applications only through public GitHub issue forms, limited to GitHub identity, interests, public-safe skills, approximate availability and support needs. No restricted or confidential intake is installed, and private repositories are not used for intake.
     upper: upper.Activity
-    cite: README.md:19
+    cite: "README.md:19; docs/volunteer-guide.md:5,7"
     not_to_confuse_with:
       - term.volunteers.application
       - term.volunteers.public_safe
@@ -484,4 +484,24 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Draft handback paired with open Pick-Your-AI/pick-your-ai-volunteers PR #25 (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, head a427793d9a2445a51030bf66ac58fd44afbf6cfa), first drafted against volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02. index lists the vocabulary-defining paths verified on volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 on 2026-12-16 (volunteers#20); INDEX.md, GLOSSARY.md, ROADMAP.md and llms.txt are still proposed in open PR #25, so local_docs, the roadmap cites to ROADMAP.md and the term.meta.* cites to GLOSSARY.md stay pending until it merges. The term.volunteers.* entries are drafts maintained under the glossary issue (volunteers#21) and cite files on volunteers main 24ae6aa, and the term.meta.* entries are reused verbatim from dictionary/terms.json. handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review and PR #25 merge. Volunteers ruleset 26186265 currently sets require_code_owner_review: false, so enforcement is configured separately. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false pre-merge and pending Knowledge-Base#10/#11 consolidation and runtime fixture verification."
+notes: >-
+  Draft handback paired with Pick-Your-AI/pick-your-ai-volunteers PR #25
+  (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, previously recorded at a427793d9a2445a51030bf66ac58fd44afbf6cfa),
+  first drafted against volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02.
+  The index lists paths verified on volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 on 2026-12-16 (volunteers#20).
+  INDEX.md, GLOSSARY.md, ROADMAP.md and llms.txt are proposed in PR #25.
+  The local_docs, ROADMAP.md citations and term.meta.* citations to GLOSSARY.md remain pending until it merges.
+  The term.volunteers.* drafts cite volunteers main 24ae6aa (volunteers#21). The term.meta.* entries reuse dictionary/terms.json verbatim.
+  Handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review (volunteers#23) and PR #25 merge.
+  Volunteers ruleset 26186265 sets require_code_owner_review to false. Enforcement is configured separately.
+  llms.inoculation_adopted, agents_md.references_kb_ssot and agents_md.inoculation_adopted remain false
+  pending merge, Knowledge-Base#10/#11 consolidation and runtime fixture verification.
+  For Knowledge-Base#135, the shared pin remains 24ae6aa. The comparison revision is Volunteers 5e93095b0d2155880e610bcc917b9951ef4c39cf.
+  At 5e93095, README.md:31,40,56 and docs/volunteer-guide.md:13 support the volunteer wording on contributions,
+  what an application promises and onboarding. They do not define eligibility.
+  README.md:41,54 and docs/volunteer-guide.md:5,7 support public_safe_intake, including the exclusion of private repositories.
+  The README index entry and both legal terms still describe 24ae6aa. Both terms cite README.md:15 at that revision.
+  For planned_nonprofit, the 5e93095 disclaimer (README.md:34) omits US 501(c)(3) intent.
+  For legal_status_unverified, it refers to formal nonprofit recognition and charitable donation eligibility
+  where the earlier text referred to tax-exempt recognition and tax-deductible donation eligibility.
+  Volunteers leads need to confirm the intended wording or provide a current source before those terms are treated as current.

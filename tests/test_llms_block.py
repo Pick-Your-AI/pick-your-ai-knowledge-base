@@ -91,7 +91,9 @@ class LlmsBlockTests(unittest.TestCase):
                     "https://256.256.256.256/llms.txt", "https://192.0.2.256./llms.txt",
                     "https://xn--a.example/llms.txt", "https://example.xn--0./llms.txt",
                     "https://ｘｎ－－ａ.example/llms.txt",
-                    "https://example.invalid:65536/llms.txt", "https://[::1]:99999/llms.txt"):
+                    "https://example.invalid:65536/llms.txt", "https://[::1]:99999/llms.txt",
+                    f"https://{'a' * 64}.example/llms.txt",
+                    f"https://{'.'.join(['a' * 63] * 4)}/llms.txt"):
             with self.subTest(url=url):
                 code, out = self.gate(f"llms:\n  publishes_agent_readable: true\n  llms_txt: '{url}'\n")
                 self.assertEqual(code, 1, out)
@@ -155,9 +157,11 @@ class LlmsBlockTests(unittest.TestCase):
         self.assertIn("llms must be a mapping", out)
 
     def test_string_boolean_fails(self):
-        code, out = self.gate('llms:\n  inoculation_adopted: "true"\n')
-        self.assertEqual(code, 1)
-        self.assertIn("llms.inoculation_adopted must be boolean", out)
+        for flag in ("publishes_agent_readable", "inoculation_adopted"):
+            with self.subTest(flag=flag):
+                code, out = self.gate(f'llms:\n  {flag}: "true"\n')
+                self.assertEqual(code, 1)
+                self.assertIn(f"llms.{flag} must be boolean", out)
 
     def test_absolute_or_escaping_path_fails(self):
         for bad in ("/etc/llms.txt", "../llms.txt", "http://example.invalid/llms.txt"):

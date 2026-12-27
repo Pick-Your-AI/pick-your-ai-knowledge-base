@@ -125,6 +125,14 @@ class LlmsBlockTests(unittest.TestCase):
                 self.assertEqual(code, 1, out)
                 self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
 
+    def test_whitespace_backslash_and_control_characters_fail(self):
+        # YAML double-quoted escapes put the raw character into llms_txt.
+        for escaped in (" ", "\\t", "\\\\", "\\x01", "\\x1f", "\\x7f", "\\x9f"):
+            with self.subTest(escaped=escaped):
+                code, out = self.gate(f'llms:\n  llms_txt: "https://example.invalid/llms{escaped}.txt"\n')
+                self.assertEqual(code, 1, out)
+                self.assertIn("llms.llms_txt must be a clean repo-relative path", out)
+
     def test_nul_in_path_fails(self):
         code, out = self.gate('llms:\n  llms_txt: "docs/llms\\0.txt"\n')
         self.assertEqual(code, 1, out)

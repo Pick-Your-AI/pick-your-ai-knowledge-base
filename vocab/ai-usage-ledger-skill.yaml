@@ -94,7 +94,7 @@ index:
   - path: references/harnesses.md
     what: Install locations and notes for Claude Code, Codex, Cursor, SSH, WSL, and macOS.
   - path: templates/pricing.json
-    what: Illustrative bundled list-price snapshot template (snapshot_date and per-model rates; not a canonical schema).
+    what: Illustrative bundled list-price snapshot template (per-model rates, some with a verified_at date; not a canonical schema).
   - path: templates/manifest.example.json
     what: Illustrative workstation manifest template (not a canonical schema).
   - path: templates/accounts.example.json
@@ -115,7 +115,7 @@ index:
 terms:
   - id: term.ledger.usage_ledger
     label: usage ledger
-    definition: Durable, append-only store of de-duplicated per-call AI coding-agent usage records stored as SQLite, JSONL, or CSV.
+    definition: Durable, append-only store of de-duplicated AI coding-agent usage records stored as SQLite, JSONL, or CSV.
     upper: upper.Artifact
     cite: SKILL.md:24; scripts/ledger_store.py:3-9
     not_to_confuse_with:
@@ -123,9 +123,9 @@ terms:
 
   - id: term.ledger.usage_event
     label: usage event
-    definition: One recorded model API call normalized into EVENT_COLUMNS (id, seq, tool, host, ts, date, session, model, token counts, cost, src).
+    definition: One normalized usage row in EVENT_COLUMNS (id, seq, tool, host, ts, date, session, model, token counts, cost, src). Usually one model API call; granularity marks a row that holds a whole session (session) or was inferred by the generic sniffer (generic).
     upper: upper.Activity
-    cite: scripts/ledger_store.py:35-37
+    cite: scripts/ledger_store.py:35-37; references/log-formats.md:72,84
     not_to_confuse_with:
       - term.ledger.agent_session
       - term.ledger.ledger_run
@@ -140,9 +140,9 @@ terms:
 
   - id: term.ledger.captured_prompt
     label: captured prompt
-    definition: Operator's typed prompt text stored in PROMPT_COLUMNS only when prompts.capture is explicitly enabled (y).
+    definition: Operator's typed prompt text in PROMPT_COLUMNS. The ledger stores it only when prompts.capture is y; the standalone compile_ai_logs.py scan records it unless run with --no-prompts.
     upper: upper.Document
-    cite: scripts/ledger_store.py:40; SKILL.md:36,301
+    cite: scripts/ledger_store.py:40; SKILL.md:36,301; scripts/compile_ai_logs.py:1291,1944
 
   - id: term.ledger.ledger_run
     label: ledger run
@@ -190,7 +190,7 @@ terms:
 
   - id: term.ledger.configured_model
     label: configured model
-    definition: Model identifier requested by the operator or client before provider resolution in a Muse usage envelope.
+    definition: Model identifier requested by the operator or client, as recorded in a Muse usage envelope.
     upper: upper.Artifact
     cite: integrations/muse-mesh/usage.schema.json:14-18
     not_to_confuse_with:
@@ -256,9 +256,9 @@ terms:
 
   - id: term.ledger.invocation_kind
     label: invocation kind
-    definition: Execution role of a recorded event, either main (primary session) or subagent (spawned child agent).
+    definition: Role of a recorded event. The log scanners write main (primary session) or subagent (spawned child agent); the Goose, Plandex, OpenHands and Muse collectors also write other values, such as compaction.
     upper: upper.Classification
-    cite: references/log-formats.md:88; SKILL.md:263
+    cite: references/log-formats.md:88; SKILL.md:263; scripts/goose_usage.py:325; scripts/collect_plandex.py:290; scripts/openhands_usage.py:211; scripts/muse_usage.py:226
 
   - id: term.ledger.input_uncached_tokens
     label: input uncached tokens
@@ -322,10 +322,10 @@ terms:
 
   - id: term.ledger.api_equivalent_cost_usd
     label: API-equivalent cost USD
-    definition: "Estimated USD cost (api_cost_usd) computed by report from token counts and the pricing snapshot's list rates; explicitly not an invoice."
+    definition: "Estimated USD cost (api_cost_usd) computed by report from token counts and the pricing snapshot's list rates; explicitly not an invoice. When the price row sets use_logged_cost, the full-history report copies the logged cost (cost_usd) instead, and the scoped and Muse reports leave the row unpriced."
     unit: USD
     upper: upper.Measurement
-    cite: SKILL.md:53,301; references/log-formats.md:88; scripts/compile_ai_logs.py:1419
+    cite: SKILL.md:53,301; references/log-formats.md:88; scripts/compile_ai_logs.py:1419,1454-1456; scripts/scoped_report.py:239-240; scripts/muse_usage.py:345-347
     not_to_confuse_with:
       - term.ledger.logged_cost_usd
       - term.ledger.reported_charge_usd
@@ -362,15 +362,15 @@ terms:
 
   - id: term.ledger.pricing_snapshot
     label: pricing snapshot
-    definition: Dated list-price table (pricing.json with snapshot_date) used to compute API-equivalent estimates.
+    definition: List-price table (pricing.json, dated by its optional _as_of key) used to compute API-equivalent estimates.
     upper: upper.Document
-    cite: examples/manifest.fixtures.json:4,7; SKILL.md:77
+    cite: examples/manifest.fixtures.json:7; SKILL.md:77; scripts/scoped_report.py:323
 
   - id: term.ledger.input_token_semantics
     label: input token semantics
-    definition: Convention tag (openai-chat vs inclusive-cache) stating whether reported input_tokens includes cache_read_tokens.
+    definition: Convention tag (openai-chat vs inclusive-cache) for what reported input_tokens includes. Both include cache_read_tokens; only inclusive-cache can also include cache_write_tokens.
     upper: upper.Rule
-    cite: integrations/muse-mesh/usage.schema.json:114-119
+    cite: integrations/muse-mesh/usage.schema.json:114-119; scripts/muse_usage.py:194-201,223; references/muse-mesh.md:261-265
     not_to_confuse_with:
       - term.ledger.input_uncached_tokens
 
@@ -410,9 +410,9 @@ terms:
 
   - id: term.ledger.muse_usage_envelope
     label: Muse usage envelope
-    definition: Versioned per-invocation JSON record (schema mu-usage/1) emitted by Muse Mesh gateways with invocation_id, operation, status, and usage_source.
+    definition: Versioned per-invocation JSON record (schema mu-usage/1) written by Muse's provider fetch adapter for each HTTP request, with invocation_id, operation, status, and usage_source.
     upper: upper.Document
-    cite: integrations/muse-mesh/usage.schema.json:3,52-107
+    cite: integrations/muse-mesh/usage.schema.json:3,52-107; references/muse-mesh.md:30-41
     not_to_confuse_with:
       - term.ledger.usage_event
 

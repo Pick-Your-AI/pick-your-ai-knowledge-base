@@ -154,7 +154,7 @@ terms:
 
   - id: term.uad.tenant_role
     label: tenant role
-    alt_labels: [owner, admin, member]
+    alt_labels: [tenant owner role, tenant admin role, tenant member role]
     definition: Closed role scheme assigned to a tenant_member inside a tenant (owner, admin, or member).
     upper: upper.Role
     cite: database/user_data/tables/user_data_tables.sql:23

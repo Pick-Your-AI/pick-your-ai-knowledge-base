@@ -478,6 +478,10 @@ main a{overflow-wrap:anywhere}.fig{border:0;margin:18px 0 22px}.shot{margin:10px
 </tbody>
 </table></div>
 <p>Following never changes anything on GitHub, and you don't need to follow a team before asking to join it.</p>
+</section><section id="restricted-projects"><h2>Restricted projects</h2>
+<p>The four levels apply to teams on the <code>#opt-in-channels</code> board. The bot keeps restricted projects off that board and out of public team listings and profiles. You can't follow their channels, ask to join or volunteer through the bot. If you need access or want to give it up, contact an organization owner privately. An owner must approve direct membership for each project separately.</p>
+<p>Only owners can use <code>/restricted</code> in <code>#owners-desk</code>. Copy the project slug from <code>/restricted list</code>. Use <code>members</code> to review membership, <code>audit</code> to check permissions and <code>history</code> to review recent changes.</p>
+<p>To <code>grant</code> or <code>revoke</code> direct membership, enter the slug, choose a linked member and give a reason in 10–500 characters. Check the private preview and confirm within ten minutes. Another team may still grant access after removal.</p>
 </section><section id="joining-the-organization"><h2>Joining the organization</h2>
 <ol type="1">
 <li>Run <code>/join-org</code> in our Discord and select <strong>Sign in with GitHub</strong>.</li>
@@ -552,7 +556,7 @@ main a{overflow-wrap:anywhere}.fig{border:0;margin:18px 0 22px}.shot{margin:10px
 </tr>
 <tr>
 <td><code>/leave-team</code></td>
-<td>Step down, leave a team or unfollow a channel</td>
+<td>Step down, leave a team or unfollow</td>
 </tr>
 <tr>
 <td><code>/meetings</code></td>
@@ -569,7 +573,7 @@ main a{overflow-wrap:anywhere}.fig{border:0;margin:18px 0 22px}.shot{margin:10px
 </tbody>
 </table></div>
 </section><section id="your-pickyourai-mailbox"><h2>Your @pickyour.ai mailbox</h2>
-<p>Anyone on a team can ask for a mailbox with <code>/mail-request</code>. The team's leads and maintainers vote first, then an owner approves.</p>
+<p>Members of eligible teams can ask for a mailbox with <code>/mail-request</code>. The team's leads and maintainers vote first, then an owner approves.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -607,7 +611,7 @@ main a{overflow-wrap:anywhere}.fig{border:0;margin:18px 0 22px}.shot{margin:10px
 <p>Leaving the organization turns the mailbox off.</p>
 </section><section id="what-stays-private"><h2>What stays private</h2>
 <p>Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the <a href="https://pickyour.ai/legal#discord-bot-privacy">bot's privacy policy</a>.</p>
-<p><em>Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough.</em></p>
+<p><em>The restricted project instructions apply once the bridge update goes live. The rest of this guide reflects the bot documentation from December 14, 2026.</em></p>
 </section></main></div>
 <footer><div class="wrap">Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></div></footer>
 <script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');

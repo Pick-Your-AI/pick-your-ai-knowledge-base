@@ -42,6 +42,14 @@ flowchart TD
 
 Following never changes anything on GitHub, and you don't need to follow a team before asking to join it.
 
+## Restricted projects
+
+The four levels apply to teams on the `#opt-in-channels` board. The bot keeps restricted projects off that board and out of public team listings and profiles. You can't follow their channels, ask to join or volunteer through the bot. If you need access or want to give it up, contact an organization owner privately. An owner must approve direct membership for each project separately.
+
+Only owners can use `/restricted` in `#owners-desk`. Copy the project slug from `/restricted list`. Use `members` to review membership, `audit` to check permissions and `history` to review recent changes.
+
+To `grant` or `revoke` direct membership, enter the slug, choose a linked member and give a reason in 10–500 characters. Check the private preview and confirm within ten minutes. Another team may still grant access after removal.
+
 ## Joining the organization
 
 1. Run `/join-org` in our Discord and select **Sign in with GitHub**.
@@ -108,14 +116,14 @@ The bot guides you one step at a time, with a DM when you reach each one. Use `/
 | Command | What it does |
 |----|----|
 | `/join-org` | Join the organization or link your accounts |
-| `/leave-team` | Step down, leave a team or unfollow a channel |
+| `/leave-team` | Step down, leave a team or unfollow |
 | `/meetings` | See the next meeting and set your reminders |
 | `/profile edit` | Fill in your profile for our team page |
 | `/tips off` | Stop the tips; `/tips on` brings them back |
 
 ## Your @pickyour.ai mailbox
 
-Anyone on a team can ask for a mailbox with `/mail-request`. The team's leads and maintainers vote first, then an owner approves.
+Members of eligible teams can ask for a mailbox with `/mail-request`. The team's leads and maintainers vote first, then an owner approves.
 
 | Command | What it does |
 |----|----|
@@ -132,4 +140,4 @@ Leaving the organization turns the mailbox off.
 
 Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
 
-*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough.*
+*The restricted project instructions apply once the bridge update goes live. The rest of this guide reflects the bot documentation from December 14, 2026.*

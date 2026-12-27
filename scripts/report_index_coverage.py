@@ -31,6 +31,196 @@ FILE_STATUSES = {
 LINK = re.compile(r"(?<![!`\\])\[([^\]]+)\]\(([^\s()]+)\)")
 LINK_START = re.compile(r"(?<!!)\[[^\]]+\]\s*[\[(]")
 SHA = re.compile(r"^[0-9a-f]{40}$")
+THEMATIC_BREAK = re.compile(r"([*\-_])(?:[ \t]*\1){2,}[ \t]*$")
+FENCE_OPEN = re.compile(r"(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE = re.compile(r"(`{3,}|~{3,})[ \t]*$")
+ATX_HEADING = re.compile(r"#{1,6}(?:[ \t]|$)")
+SETEXT_UNDERLINE = re.compile(r"(?:=+|-+)[ \t]*$")
+LIST_MARKER = re.compile(r"(?:([-*+])|([0-9]{1,9})([.)]))(?=[ \t]|$)")
+
+
+def _consume_spaces(line, idx, col, pad, limit=None):
+    """Consume spaces and 4-column tabs up to limit columns."""
+    consumed = 0
+    if pad:
+        take = pad if limit is None else min(pad, limit)
+        pad -= take
+        col += take
+        consumed += take
+    n = len(line)
+    while idx < n and (limit is None or consumed < limit):
+        ch = line[idx]
+        if ch == " ":
+            idx += 1
+            col += 1
+            consumed += 1
+        elif ch == "\t":
+            step = 4 - (col % 4)
+            if limit is not None and consumed + step > limit:
+                take = limit - consumed
+                idx += 1
+                col += take
+                pad = step - take
+                consumed += take
+                break
+            idx += 1
+            col += step
+            consumed += step
+        else:
+            break
+    return consumed, idx, col, pad
+
+
+def _unfenced_lines(text):
+    """Return unfenced (line_number, line) pairs per CommonMark 4.5 and container rules."""
+    containers = []
+    fence = None
+    in_paragraph = False
+    unfenced = []
+
+    for number, line in enumerate(text.splitlines(), 1):
+        idx, col, pad = 0, 0, 0
+        matched = 0
+        for entry in containers:
+            if entry[0] == "quote":
+                indent, qidx, qcol, _ = _consume_spaces(line, idx, col, pad, limit=4)
+                if indent <= 3 and qidx < len(line) and line[qidx] == ">":
+                    _, idx, col, pad = _consume_spaces(
+                        line, qidx + 1, qcol + 1, 0, limit=1
+                    )
+                    matched += 1
+                else:
+                    break
+            else:
+                req, empty_first = entry[1], entry[2]
+                if not line[idx:].strip(" \t"):
+                    if empty_first:
+                        break
+                    matched += 1
+                else:
+                    got, nidx, ncol, npad = _consume_spaces(
+                        line, idx, col, pad, limit=req
+                    )
+                    if got == req:
+                        idx, col, pad = nidx, ncol, npad
+                        entry[2] = False
+                        matched += 1
+                    else:
+                        break
+
+        if fence is not None:
+            fence_char, fence_len, fence_depth = fence
+            if matched == fence_depth:
+                indent, fidx, _, _ = _consume_spaces(line, idx, col, pad, limit=4)
+                if indent <= 3:
+                    closer = FENCE_CLOSE.match(line[fidx:])
+                    if (
+                        closer
+                        and closer.group(1)[0] == fence_char
+                        and len(closer.group(1)) >= fence_len
+                    ):
+                        fence = None
+                        in_paragraph = False
+                continue
+            del containers[matched:]
+            fence = None
+            in_paragraph = False
+
+        if not line[idx:].strip(" \t"):
+            del containers[matched:]
+            in_paragraph = False
+            unfenced.append((number, line))
+            continue
+
+        opened_fence = False
+        while True:
+            indent, nidx, ncol, _ = _consume_spaces(line, idx, col, pad, limit=4)
+            if indent > 3 or nidx >= len(line):
+                if matched < len(containers) and in_paragraph:
+                    break
+                del containers[matched:]
+                if not line[idx:].strip(" \t"):
+                    in_paragraph = False
+                break
+
+            rest = line[nidx:]
+            if rest[0] == ">":
+                del containers[matched:]
+                _, idx, col, pad = _consume_spaces(
+                    line, nidx + 1, ncol + 1, 0, limit=1
+                )
+                containers.append(["quote"])
+                matched = len(containers)
+                in_paragraph = False
+                continue
+
+            if THEMATIC_BREAK.match(rest):
+                del containers[matched:]
+                in_paragraph = False
+                break
+
+            opener = FENCE_OPEN.match(rest)
+            if opener and (opener.group(1)[0] == "~" or "`" not in opener.group(2)):
+                del containers[matched:]
+                fence = (opener.group(1)[0], len(opener.group(1)), len(containers))
+                in_paragraph = False
+                opened_fence = True
+                break
+
+            if ATX_HEADING.match(rest):
+                del containers[matched:]
+                in_paragraph = False
+                break
+
+            lm = LIST_MARKER.match(rest)
+            if lm:
+                marker_len = lm.end()
+                after_spaces, cidx, ccol, cpad = _consume_spaces(
+                    line, nidx + marker_len, ncol + marker_len, 0
+                )
+                is_empty = cidx >= len(line)
+                interrupting_para = in_paragraph and matched == len(containers)
+                can_open = not interrupting_para or (
+                    not is_empty
+                    and (lm.group(2) is None or int(lm.group(2)) == 1)
+                )
+                if can_open:
+                    if is_empty:
+                        req_indent = indent + marker_len + 1
+                        idx, col, pad = cidx, ccol, cpad
+                    elif after_spaces <= 4:
+                        req_indent = indent + marker_len + after_spaces
+                        idx, col, pad = cidx, ccol, cpad
+                    else:
+                        req_indent = indent + marker_len + 1
+                        _, idx, col, pad = _consume_spaces(
+                            line, nidx + marker_len, ncol + marker_len, 0, limit=1
+                        )
+                    del containers[matched:]
+                    containers.append(["list", req_indent, is_empty])
+                    matched = len(containers)
+                    in_paragraph = False
+                    continue
+
+            if matched < len(containers) and in_paragraph:
+                break
+
+            if (
+                matched == len(containers)
+                and in_paragraph
+                and SETEXT_UNDERLINE.match(rest)
+            ):
+                in_paragraph = False
+                break
+
+            del containers[matched:]
+            in_paragraph = True
+            break
+
+        if not opened_fence:
+            unfenced.append((number, line))
+
+    return unfenced, fence is not None
 
 
 def local_path(target, index_path):
@@ -58,17 +248,14 @@ def parse_index(text, index_path):
     def flag(reason, number):
         flagged.setdefault(reason, []).append(str(number))
 
-    heading, fence, table = "", "", False
-    for number, line in enumerate(text.splitlines(), 1):
+    heading, table = "", False
+    unfenced, unterminated = _unfenced_lines(text)
+    prev_number = 0
+    for number, line in unfenced:
+        if prev_number and number != prev_number + 1:
+            table = False
+        prev_number = number
         stripped = line.strip()
-        if fence:
-            if stripped.startswith(fence) and not stripped.strip(fence[0]):
-                fence = ""
-            continue
-        opener = re.match(r"^(`{3,}|~{3,})", stripped)
-        if opener:
-            fence, table = opener.group(), False
-            continue
         if not stripped:
             table = False
             continue
@@ -133,7 +320,7 @@ def parse_index(text, index_path):
         f"{reason} (line{'s' if len(lines) > 1 else ''} {', '.join(lines)})"
         for reason, lines in flagged.items()
     ]
-    if fence:
+    if unterminated:
         notices.append("unterminated code fence")
     if not paths:
         notices.append("unsupported index: no recognizable entries")

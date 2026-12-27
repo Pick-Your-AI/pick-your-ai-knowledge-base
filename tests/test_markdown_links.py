@@ -39,10 +39,9 @@ class MarkdownLinksTests(unittest.TestCase):
         self.assertEqual(report.exit_code, 0, markdown_links.format_report(report))
         self.assertEqual(report.broken, [])
         self.assertEqual(report.unsupported, [])
-        self.assertEqual(
-            report.checked_files,
-            ["README.md", "prompts/README.md", "prompts/repository-issue-to-merge.md"],
-        )
+        tracked = markdown_links.collect_tree(ROOT).files
+        prompts = {f for f in tracked if f.startswith("prompts/") and f.endswith(".md")}
+        self.assertLessEqual({"README.md", "prompts/README.md"} | prompts, set(report.checked_files))
         self.assertGreaterEqual(report.verified_count, 12)
         self.assertTrue(all(f.status == "unverified" for f in report.findings))
 
@@ -225,6 +224,7 @@ class MarkdownLinksTests(unittest.TestCase):
     def test_underscored_headings_empty_fragments_and_paths_prefix(self):
         self.assertEqual(markdown_links.github_heading_slug("`term.dataset.split_size`"), "termdatasetsplit_size")
         self.assertEqual(markdown_links.github_heading_slug("_emphasized_ heading"), "emphasized-heading")
+        self.assertEqual(markdown_links.github_heading_slug("`_draft_` _emphasized_"), "_draft_-emphasized")
         (self.root / "prompts/extra.md").write_text(
             "#### `term.dataset.split_size`\n\n"
             "- [Self](#termdatasetsplit_size)\n"
@@ -245,7 +245,8 @@ class MarkdownLinksTests(unittest.TestCase):
             "  triage.md \"Title\"\n"
             ").\n\n"
             "Also [broken\n"
-            "link](missing-multiline.md).\n",
+            "link](missing-multiline.md) and <img\n"
+            "  src=missing.svg>.\n",
             encoding="utf-8",
         )
         report = markdown_links.validate_markdown_links(self.root, paths=["prompts/multiline.md"])
@@ -253,7 +254,7 @@ class MarkdownLinksTests(unittest.TestCase):
         self.assertEqual(report.verified_count, 2)
         self.assertEqual(
             [(f.line, f.target, f.rule) for f in report.broken],
-            [(9, "missing-multiline.md", "missing_target")],
+            [(9, "missing-multiline.md", "missing_target"), (10, "missing.svg", "missing_target")],
         )
 
     def test_git_ls_files_z_handles_non_ascii_paths(self):
@@ -284,6 +285,67 @@ class MarkdownLinksTests(unittest.TestCase):
             [(f.file, f.line, f.target, f.rule) for f in report.broken],
             [("docs/extra-guide.md", 4, "../prompts/missing.md", "missing_target")],
         )
+
+    def test_default_scope_selects_encoded_link_into_prompts(self):
+        for link in ("[Triage](../%70rompts/triage.md)", "<a\n  href=../prompts/triage.md>Triage</a>"):
+            with self.subTest(link):
+                (self.root / "docs/encoded.md").write_text(link + "\n", encoding="utf-8")
+                self.assertIn("docs/encoded.md", markdown_links.validate_markdown_links(self.root).checked_files)
+
+    def test_checks_the_destinations_github_renders_and_no_others(self):
+        (self.root / "docs/guide(1).md").write_text("# Guide\n", encoding="utf-8")
+        cases = {
+            "comment marker in a fence": ("```html\n<!--\n```\n\n[a](gone.md)", ["gone.md"]),
+            "comment marker in indented code": ("Text\n\n    <!--\n\n[a](gone.md)", ["gone.md"]),
+            "comment marker in inline code": ("Start with `<!--` and [a](gone.md)", ["gone.md"]),
+            "unclosed comment in running text": ("Start with <!-- here.\n\n[a](gone.md)", ["gone.md"]),
+            "comment with a blank line": ("<!--\n[a](x.md)\n\n[b](x.md)\n-->\n\n[c](gone.md)", ["gone.md"]),
+            "escaped parentheses": ("[a](../docs/guide\\(1\\).md)", []),
+            "escaped parentheses, references": (
+                "[a][one] [b][two]\n\n[one]: ../docs/guide\\(1\\).md\n[two]:\n  ../docs/guide\\(1\\).md", []
+            ),
+            "backslash path": ("[a](..\\docs\\guide.md)", ["..\\docs\\guide.md"]),
+            "linked image": ("[![a](gone.svg)](triage.md)", ["gone.svg"]),
+            "linked image, reference link": ("[![a](gone.svg)][ref]\n\n[ref]: triage.md", ["gone.svg"]),
+            "link in brackets": ("[see [a](gone.md)]", ["gone.md"]),
+            "data-src is not src": ('<img data-src="lazy.svg" src="../assets/diagram.svg">', []),
+            "data-id is not an anchor": ('<p data-id="a">a</p>\n\n[a](#a)', ["#a"]),
+            "unquoted href": ("<a href=gone.md>a</a>", ["gone.md"]),
+            "tag over two lines": ('<img alt="a"\n  src="gone.svg">', ["gone.svg"]),
+            "brackets in two list items": ("- one [a\n- two](gone.md)", []),
+            "brackets in a heading and the text below": ("## One [a\ntwo](gone.md)", []),
+            "link wrapped inside one item": ("- one [a\n  b](gone.md)", ["gone.md"]),
+            "fence in a list item": ("1.  a\n\n    ```md\n    [a](x.md)\n\n    [b](x.md)\n    ```\n\n    [c](gone.md)", ["gone.md"]),
+            "fence on the line of the list marker": ("1. ```md\n   [a](x.md)\n\n   [b](x.md)\n   ```\n\n[c](gone.md)", ["gone.md"]),
+            "fence left open in a list item": ("1.  a\n\n    ```md\n    [a](x.md)\n\n[b](gone.md)", ["gone.md"]),
+            "paragraph in a nested list": ("- a\n    - b\n\n      [c](gone.md)", ["gone.md"]),
+            "paragraph after a nested list": ("1. a\n   - b\n\n   c\n\n    [d](gone.md)", ["gone.md"]),
+            "one-word footnotes": ("Text[^1][^2].\n\n[^1]: Ibid.\n\n[^2]:\n    Ibid.", []),
+        }
+        for name, (text, expected) in cases.items():
+            with self.subTest(name):
+                (self.root / "prompts/case.md").write_text(text + "\n", encoding="utf-8")
+                report = markdown_links.validate_markdown_links(self.root, paths=["prompts/case.md"])
+                self.assertEqual([f.target for f in report.broken], expected)
+
+    def test_git_scan_uses_only_tracked_files_inside_the_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            (Path(tmp) / "outside.md").write_text("[Outside](outside-target.md)\n", encoding="utf-8")
+            (repo / "outside.md").symlink_to(Path(tmp) / "outside.md")
+            (repo / "alias.md").symlink_to("README.md")
+            (repo / "README.md").write_text("[New](new.md)\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            (repo / "new.md").write_text("# New\n", encoding="utf-8")
+
+            report = markdown_links.validate_markdown_links(repo, include_all=True)
+            self.assertEqual(report.checked_files, ["README.md", "alias.md"])
+            self.assertEqual({(f.target, f.rule) for f in report.broken}, {("new.md", "missing_target")})
+
+            subprocess.run(["git", "-C", str(repo), "add", "new.md"], check=True)
+            report = markdown_links.validate_markdown_links(repo, include_all=True)
+            self.assertEqual(report.exit_code, 0, markdown_links.format_report(report))
 
 
 if __name__ == "__main__":

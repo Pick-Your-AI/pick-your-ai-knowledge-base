@@ -17,6 +17,7 @@ Usage: python3 scripts/check_dictionary.py [--base origin/main]
 Exit 0 = pass, 1 = errors.
 """
 import argparse
+import ipaddress
 import json
 import re
 import subprocess
@@ -24,11 +25,13 @@ import sys
 from collections import defaultdict
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
 
 try:
+    import idna
     import yaml
 except ImportError:  # pragma: no cover
-    sys.exit("PyYAML is required: pip install pyyaml")
+    sys.exit("PyYAML and idna are required: pip install pyyaml idna")
 
 ROOT = Path(__file__).resolve().parent.parent
 UPPER = "dictionary/upper.json"
@@ -132,7 +135,7 @@ def is_repo_relative_path(val):
     if not isinstance(val, str):
         return False
     s = val.strip()
-    if not s or "://" in s or "\\" in s or s.startswith("/"):
+    if not s or "\x00" in s or "://" in s or "\\" in s or s.startswith("/"):
         return False
     if re.match(r"^[A-Za-z]:", s):
         return False
@@ -184,6 +187,81 @@ def codeowners_paths():
         if len(parts) >= 2 and parts[0].startswith("/vocab/"):
             owners[parts[0][1:]] = parts[1:]
     return owners
+
+
+LLMS_BOOLS = ("publishes_agent_readable", "inoculation_adopted")
+LLMS_LISTS = ("skills_reading_untrusted_text", "fixture_candidates")
+URI_SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
+INVALID_URL_CHAR = re.compile(r"""[\s\\<>"`{}|^\x00-\x1f\x7f-\x9f]|%(?![0-9A-Fa-f]{2})""")
+HTTPS_AUTHORITY = re.compile(r"(?:[^@\[\]]*@)?(?P<host>\[[0-9A-Fa-f:.]+\]|[^:@\[\]]+)(?::[0-9]*)?")
+
+
+def is_https_url(value):
+    if INVALID_URL_CHAR.search(value):
+        return False
+    try:
+        url = urlsplit(value)
+        if url.scheme != "https":
+            return False
+        authority = HTTPS_AUTHORITY.fullmatch(url.netloc)
+        if not authority or any(re.search(r"[\[\]#]", part) for part in (url.path, url.query, url.fragment)):
+            return False
+        url.port  # Checks the port range.
+        host = authority["host"]
+        if host.startswith("["):
+            return True  # urlsplit checked the IPv6 address, and the pattern excludes scope identifiers.
+        host = unquote(host, errors="strict")
+        host = idna.uts46_remap(host, std3_rules=True).removesuffix(".")
+        # Browsers interpret a final decimal or hexadecimal label as an IPv4 candidate.
+        if re.fullmatch(r"[0-9]+|0x[0-9a-f]*", host.rsplit(".", 1)[-1]):
+            ipaddress.IPv4Address(host)
+            return True
+        # Validate internationalized labels even when they are already in ASCII.
+        labels = [
+            idna.alabel(label).decode("ascii")
+            if label.startswith("xn--") or not label.isascii() else label
+            for label in host.split(".")
+        ]
+        return len(".".join(labels)) <= 253 and all(
+            re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label)
+            for label in labels
+        )
+    except (ValueError, UnicodeError):
+        return False
+
+
+def is_llms_txt_location(value):
+    if URI_SCHEME.match(value):
+        return is_https_url(value)
+    return is_repo_relative_path(value)
+
+
+def check_llms(where, llms):
+    """Shape of the `llms` block (llms.txt + prompt-injection inoculation, data-quality#9, epic #11)."""
+    if not isinstance(llms, dict):
+        err(f"{where}: llms must be a mapping")
+        return
+    for k in LLMS_BOOLS:
+        if k in llms and not isinstance(llms[k], bool):
+            err(f"{where}: llms.{k} must be boolean")
+    txt = llms.get("llms_txt", "")
+    location = txt.strip() if isinstance(txt, str) else None
+    if location is None:
+        err(f"{where}: llms.llms_txt must be a repo-relative path or https:// URL string")
+    elif location and not is_llms_txt_location(location):
+        err(f"{where}: llms.llms_txt must be a clean repo-relative path or https:// URL (got {txt!r})")
+    for k in LLMS_LISTS:
+        if k not in llms:
+            continue
+        vals = llms[k]
+        if not isinstance(vals, list):
+            err(f"{where}: llms.{k} must be a list")
+            continue
+        for i, item in enumerate(vals):
+            if not isinstance(item, str) or not item.strip():
+                err(f"{where}: llms.{k}[{i}] must be a non-empty string")
+    if llms.get("publishes_agent_readable") is True and location == "":
+        notes.append(f"NOTE {where}: llms.publishes_agent_readable is true but llms.llms_txt is empty; plan its llms.txt")
 
 
 def check_vocab(all_ids):
@@ -251,6 +329,8 @@ def check_vocab(all_ids):
             st = m.get("status")
             if st and st not in ROADMAP_STATUSES:
                 err(f"{mw}: status must be one of {sorted(ROADMAP_STATUSES)}")
+        if "llms" in v:
+            check_llms(where, v["llms"])
         agents_md = v.get("agents_md")
         if agents_md is not None:
             if not isinstance(agents_md, dict):

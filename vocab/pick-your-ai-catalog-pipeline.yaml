@@ -1,0 +1,182 @@
+# Draft local-foundation hand-back; adapted from catalog PR #125, not a competing crosswalk decision.
+repo: pick-your-ai-catalog-pipeline
+lead: '@Pick-Your-AI/lead-maintainers-catalog-pipeline'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/issues/120
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/issues/121
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/issues/122
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/issues/123
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/issues/124
+index:
+- path: INDEX.md
+  what: Repository-local vocabulary and source-of-truth index
+- path: GLOSSARY.md
+  what: 'Main-supported subset of PR #125 proposed bindings and scoped meanings'
+- path: ROADMAP.md
+  what: Milestone rollup with acceptance boundaries
+- path: schemas/v0.1/catalog-record.schema.json
+  what: Pipeline draft record, claim, evidence and entity-kind definitions
+- path: schemas/v0.1/source-use-decision.schema.json
+  what: Material and field scope with separate operation decisions
+- path: schemas/evidence-assessment.schema.json
+  what: Synthetic evidence review states and assessor roles
+- path: docs/ARCHITECTURE.md
+  what: Source, claim and consumer projection authority
+- path: planning/project-backlog.json
+  what: Stable planning scope; GitHub owns live state
+- path: llms.txt
+  what: Repository-only agent navigation
+- path: docs/agent-data.md
+  what: Consumer inventory and shared inoculation adoption limits
+terms:
+- id: term.component.kind
+  label: component kind
+  alt_labels:
+  - builder kind
+  definition: One of the 29 frozen builder v1 component kinds from component-registry.json.
+  upper: upper.Classification
+  cite: docs/ARCHITECTURE.md:95
+  not_to_confuse_with:
+  - term.pipeline.entity_kind
+- id: term.pipeline.entity_kind
+  label: entity kind
+  alt_labels: []
+  definition: One of the pipeline draft record's 27 entity_kind values. A pipeline-side discriminator,
+    distinct from the 29 builder kinds.
+  upper: upper.Classification
+  cite: schemas/v0.1/catalog-record.schema.json:24
+  not_to_confuse_with:
+  - term.component.kind
+- id: term.evidence.class
+  label: evidence class
+  alt_labels:
+  - evidence grade
+  definition: Evidence type, not a rank. Primary documentation, Vendor claim, Independent measurement,
+    Estimate.
+  upper: upper.Evidence
+  cite: schemas/v0.1/catalog-record.schema.json:111
+  not_to_confuse_with:
+  - term.evidence.confidence
+- id: term.evidence.confidence
+  label: confidence
+  alt_labels: []
+  definition: Ordinal confidence (Unverified, Low, Medium, High). A separate axis from evidence class;
+    never merged with it.
+  upper: upper.Status
+  cite: schemas/v0.1/catalog-record.schema.json:119
+  not_to_confuse_with:
+  - term.evidence.class
+- id: term.evidence.claim
+  label: claim
+  alt_labels: []
+  definition: One scoped assertion. Subject, field path, value or explicit unknown, unit, scope, evidence.
+  upper: upper.Claim
+  cite: docs/ARCHITECTURE.md:51
+  not_to_confuse_with:
+  - term.evidence.class
+- id: term.status.unknown
+  label: unknown
+  alt_labels: []
+  definition: Value not established. Never zero, false or pass.
+  upper: upper.Status
+  cite: schemas/v0.1/catalog-record.schema.json:99
+  not_to_confuse_with: []
+- id: term.evidence.verification_status
+  label: verification status
+  alt_labels: []
+  definition: Verification state of a claim or record (not_verified, independently_reproduced). Neither
+    value means true.
+  upper: upper.Status
+  cite: schemas/v0.1/catalog-record.schema.json:127
+  not_to_confuse_with:
+  - term.evidence.review_state
+- id: term.evidence.review_state
+  label: review state
+  alt_labels: []
+  definition: Evidence review state (unknown, source_checked, reviewed, independently_reproduced).
+  upper: upper.Status
+  cite: schemas/evidence-assessment.schema.json:15
+  not_to_confuse_with:
+  - term.evidence.verification_status
+- id: term.evidence.receipt
+  label: receipt
+  alt_labels:
+  - capture receipt
+  definition: A dated receipt for a capture, review, release or approval. Identity only; a receipt is
+    not a rights grant.
+  upper: upper.Evidence
+  cite: docs/ARCHITECTURE.md:45
+  not_to_confuse_with: []
+- id: term.evidence.source
+  label: source
+  alt_labels: []
+  definition: The URL cited for material supporting a claim.
+  upper: upper.Evidence
+  cite: schemas/v0.1/catalog-record.schema.json:166
+  not_to_confuse_with:
+  - term.component.kind
+- id: term.rights.decision
+  label: rights decision
+  alt_labels:
+  - source-use decision
+  definition: A rights decision scoped by source, material, product and operation (permit, deny, conditional,
+    unknown, revoked in the pipeline).
+  upper: upper.Rule
+  cite: schemas/v0.1/source-use-decision.schema.json:87
+  not_to_confuse_with: []
+freeze_request: []
+codeowners:
+- '@Pick-Your-AI/lead-maintainers-catalog-pipeline'
+- '@Pick-Your-AI/review-leads'
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - AGENTS.md
+  - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+  - examples/synthetic-hardware.json
+  - examples/synthetic-model.json
+  - .github/ISSUE_TEMPLATE/data-correction.yml
+notes: >-
+  Catalog main at c5e8d28a5081c25f3862945bf87a6e1a466e5f0c includes the local docs and root AGENTS
+  instructions from Catalog PR #126. The eleven IDs and upper classes come from Catalog PR #125 at
+  cfd8e46e57da3c4911669ca26ca80e8141c8d15f. This draft follows the glossary and roadmap in
+  Catalog PR #185 at a541c2e6f94805fec2452612078e1000070e54f9. That proposal narrows the source
+  definition to the cited URL. The schema records the registered source and material IDs separately.
+  Catalog leads and Review Leads still need to reconcile shared definitions, including verification
+  status, before selecting freeze IDs. Directory mappings remain under review in Catalog #125/#116.
+  Catalog CODEOWNERS routes vocabulary files to @CompleteDotTech. Its team rule covers the brand-check
+  exception file. The catalog lead team and Review Leads are listed on this Knowledge Base vocabulary
+  path. Shared dictionary files route to Review Leads. Team write access and the local vocabulary review route still need confirmation under #122.
+  Root AGENTS links the shared inoculation block. Pullfrog adoption, adversarial behavior tests and
+  post-consolidation AGENTS rollout remain open.
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+roadmap:
+- milestone: Local vocabulary foundation
+  status: in_progress
+  cite: ROADMAP.md
+- milestone: Shared directory vocabulary
+  status: in_progress
+  cite: ROADMAP.md
+- milestone: Knowledge-Base consolidation and freeze
+  status: planned
+  cite: ROADMAP.md
+- milestone: Agent-consumer coverage
+  status: planned
+  cite: ROADMAP.md
+- milestone: Eligible model and non-model pilots
+  status: planned
+  cite: ROADMAP.md
+- milestone: Operational delivery and expansion
+  status: planned
+  cite: ROADMAP.md
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true

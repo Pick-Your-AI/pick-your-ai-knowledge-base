@@ -1,0 +1,187 @@
+repo: .github
+lead: '@Pick-Your-AI/organization-maintainers'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/.github/issues/47
+  glossary: https://github.com/Pick-Your-AI/.github/issues/48
+  codeowners: https://github.com/Pick-Your-AI/.github/issues/49
+  dictionary: https://github.com/Pick-Your-AI/.github/issues/50
+  llms: https://github.com/Pick-Your-AI/.github/issues/51
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+- path: README.md
+  what: Repository purpose and links to shared organization guidance.
+- path: CONTRIBUTING.md
+  what: Contribution roles and workflow, with explicit distinctions between membership, access, authority and accepted
+    responsibility.
+- path: docs/NAMING.md
+  what: Approved names and display mappings; GitHub remains authoritative for membership, grants and issue ownership.
+- path: docs/ORGANIZATION.md
+  what: Organization directory design, privacy boundaries, proposed mappings and unresolved responsibility/activation
+    decisions.
+- path: governance/escalation-policy.json
+  what: Existing role routing policy input; live observations do not change policy.
+- path: governance/organization-mapping.json
+  what: Versioned public display mapping and provenance, not operational ownership.
+- path: AGENTS.md
+  what: Local contributor guidance including an external-text inoculation block.
+- path: profile/README.md
+  what: Public product overview and seven configurator tiers, including model selection, infrastructure and optional
+    capabilities.
+- path: governance/router.py
+  what: Executable routing, permission and policy-state enumerations, stage dispositions and snapshot freshness
+    checks.
+- path: docs/governance/ESCALATION.md
+  what: Escalation order and distinctions among team management, operational responsibility and repository permission.
+- path: governance/POLICY_FORMAT.md
+  what: Role selectors, ordered stages, accepted policy fields and output conventions.
+- path: .github/ISSUE_TEMPLATE/governance-decision.yml
+  what: Decision form fields for a proposed governance change.
+- path: .github/workflows/pullfrog.yml
+  what: Advisory agent workflow accepting a dispatch prompt.
+terms:
+- id: term.org.repository
+  label: repository
+  alt_labels:
+  - repo
+  definition: A GitHub repository that stores code, documentation, or other project artifacts. Its name or membership
+    does not establish responsibility.
+  upper: upper.Artifact
+  cite: README.md
+  status: draft
+  basis: defined
+- id: term.org.team
+  label: team
+  definition: A GitHub team used for membership, hierarchy, repository grants, or project grouping. These are separate
+    facts; a team name alone establishes neither permission nor accepted responsibility.
+  upper: upper.Agent
+  cite: CONTRIBUTING.md
+  status: draft
+  basis: defined
+- id: term.org.role
+  label: role
+  definition: A function held by a person or team in a stated context. It is distinct from team membership, repository
+    access, and accepted operational responsibility.
+  upper: upper.Role
+  cite: CONTRIBUTING.md
+  status: draft
+  basis: defined
+- id: term.org.repository_grant
+  label: repository access grant
+  definition: A GitHub permission grant associating a team or person with a repository. Documentation of a mapping
+    does not establish the current effective grant.
+  upper: upper.Rule
+  cite: CONTRIBUTING.md
+  status: draft
+  basis: defined
+- id: term.org.display_association
+  label: display association
+  definition: A reviewed mapping used to display a repository, team, or Project in an area; it does not assert operational
+    ownership.
+  upper: upper.Claim
+  cite: docs/NAMING.md
+  status: draft
+  basis: defined
+- id: term.org.accepted_responsibility
+  label: accepted responsibility
+  definition: An explicitly accepted assignment connecting a Project to responsible team or teams, kept separate
+    from display grouping, membership, and access.
+  upper: upper.Claim
+  cite: docs/ORGANIZATION.md
+  status: draft
+  basis: defined
+- id: term.org.product_tier
+  label: configurator tier
+  definition: One of the seven ordered product layers T0–T6. T3–T5 are optional.
+  upper: upper.Classification
+  cite: profile/README.md
+- id: term.org.escalation_stage
+  label: escalation stage
+  definition: One step in the routing sequence for a repository. Repository team, maintainer and lead precede applicable
+    parent teams and the owner fallback.
+  upper: upper.WorkItem
+  cite: docs/governance/ESCALATION.md
+- id: term.org.team_management_role
+  label: team maintainer
+  definition: GitHub role that permits managing a specific team’s membership and settings.
+  upper: upper.Role
+  cite: CONTRIBUTING.md
+- id: term.org.policy_role_state
+  label: role mapping state
+  definition: Input value recording whether a routing role assignment is accepted, proposed, unresolved or an exception.
+  upper: upper.Status
+  cite: governance/POLICY_FORMAT.md
+- id: term.org.routing_disposition
+  label: stage disposition
+  definition: Resolver output describing the outcome at an escalation stage, such as resolved, vacant or already
+    included.
+  upper: upper.Status
+  cite: governance/router.py
+- id: term.org.snapshot_freshness
+  label: snapshot freshness
+  definition: Status of a routing observation evaluated at read time using its source, age threshold and recorded
+    refresh outcome.
+  upper: upper.Status
+  cite: governance/router.py
+- id: term.context.window_tokens
+  label: context window
+  definition: The maximum number of tokens (prompt plus generated output) a model release accepts in a single request,
+    as published by the model provider.
+  upper: upper.Measurement
+  cite: profile/README.md
+- id: term.memory.device_vram_gb
+  label: device VRAM
+  definition: Dedicated memory on one accelerator device.
+  upper: upper.Measurement
+  cite: profile/README.md
+- id: term.engine.inference_engine
+  label: inference engine
+  definition: Software that loads an artifact and serves generation (e.g. llama.cpp, vLLM, MLX).
+  upper: upper.Artifact
+  cite: profile/README.md
+roadmap:
+- milestone: Publish local index, glossary, and roadmap
+  status: in_progress
+  cite: ROADMAP.md
+- milestone: Confirm vocabulary meanings and upper-class mappings
+  status: planned
+  cite: ROADMAP.md
+- milestone: Resolve reviewer ownership and effective CODEOWNERS gates
+  status: planned
+  cite: ROADMAP.md
+- milestone: Assess agent-readable surfaces and inoculation adoption
+  status: planned
+  cite: ROADMAP.md
+- milestone: Decide whether any terms are eligible to freeze
+  status: planned
+  cite: ROADMAP.md
+- milestone: Consolidate and propagate organization guidance after Knowledge Base acceptance
+  status: planned
+  cite: ROADMAP.md
+freeze_request: []
+codeowners:
+- '@Pick-Your-AI/organization-maintainers'
+- '@Pick-Your-AI/review-leads'
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+  - .github/workflows/pullfrog.yml (workflow_dispatch prompt)
+  - .github/ISSUE_TEMPLATE/governance-decision.yml (submitted decision text)
+  - .github/pull_request_template.md (contributor PR body)
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+notes: 'Public source revisions: Pick-Your-AI/.github at 65b7e7ca0efd4e4b429c7a749b3f987c4c224e04 and Knowledge-Base
+  at de48464bda7d75b4bb7936aa80469dc228ecf4cf. The issues propose the lead listed above. The codeowners list records
+  the receiving repository’s /vocab/.github.yaml rule. Owner acceptance, team write access and enforced review still
+  need confirmation. Local .github/CODEOWNERS covers only the brand-check exception. The root llms.txt is planned.
+  AGENTS.md includes the local guidance, while adoption by the external Pullfrog action is unverified. Freeze decisions
+  and the ready hand-back await lead review.'

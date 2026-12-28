@@ -19,7 +19,7 @@ index:
   - path: GLOSSARY.md
     what: Draft Voice Builder domain glossary aligned to Knowledge-Base upper.* and term.* IDs
   - path: ROADMAP.md
-    what: Local delivery milestones M1-M5 grounded in open issues (#2, #5, #8, #9-#13)
+    what: "Local delivery milestones M1-M5 grounded in open issues (#2, #5, #8, #9-#13)"
   - path: llms.txt
     what: Curated AI-reader entry point citing pinned Knowledge-Base dictionary and data-quality#9 untrusted-text rules
   - path: AGENTS.md

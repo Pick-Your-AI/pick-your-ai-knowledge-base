@@ -476,7 +476,7 @@ llms:
   inoculation_adopted: false
   fixture_candidates:
     - Public volunteer application / expression-of-interest prose (when intake templates merge)
-    - GitHub issue and pull request bodies and comments (#2-#8, #12, #20-#24)
+    - "GitHub issue and pull request bodies and comments (#2-#8, #12, #20-#24)"
     - External links and referral notes supplied in volunteer coordination
 
 agents_md:

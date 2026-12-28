@@ -39,7 +39,7 @@ index:
   - path: docs/INTEGRATIONS.md
     what: Cross-repository handoffs (research T1/T3/T5/T6, catalog-pipeline, papers, applications, website) and T0-T6 freeze boundary
   - path: docs/PROJECT_SETUP.md
-    what: GitHub Project #11 configuration, 15 single-select fields, 10 saved views, empty-values-only reconciliation, team grants, and active rulesets
+    what: "GitHub Project #11 configuration, 15 single-select fields, 10 saved views, empty-values-only reconciliation, team grants, and active rulesets"
   - path: docs/DELIVERY_PLAN.md
     what: Generated workstream and work-package catalog (DATA-01 through DATA-12) rendered from planning/project-backlog.json
   - path: docs/DEPENDENCIES.md
@@ -65,7 +65,7 @@ index:
   - path: planning/release-manifest.json
     what: 0.1.0-foundation baseline manifest (status unreleased, publishes_records false, backlog SHA-256, counts)
   - path: planning/issue-map.json
-    what: Mapping from stable DATA-* IDs to GitHub issues #1-#73
+    what: "Mapping from stable DATA-* IDs to GitHub issues #1-#73"
   - path: examples/synthetic-dataset-record.json
     what: Explicitly synthetic (synthetic true) fixture illustrating dataset-record.schema.json and split size unit example ("examples")
   - path: catalog/proposals/README.md
@@ -365,7 +365,7 @@ roadmap:
     status: planned
     target: Metadata Pilot
     cite: docs/DELIVERY_PLAN.md
-  - milestone: M4 — Cross-Repo Integration, Frozen Dictionary Convergence & Directory Beta (DATA-09 to DATA-12, Knowledge-Base#10 & #11)
+  - milestone: "M4 — Cross-Repo Integration, Frozen Dictionary Convergence & Directory Beta (DATA-09 to DATA-12, Knowledge-Base#10 & #11)"
     status: planned
     target: KB v1.0 / Beta
     cite: docs/INTEGRATIONS.md

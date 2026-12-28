@@ -113,6 +113,12 @@ flowchart TD
 
 The bot guides you one step at a time, with a DM when you reach each one. Use `/tips off` to stop the tips. Inactivity warnings still come.
 
+For a Lead Maintainer's event, select **Interested** in Discord to get DMs. Clear **Interested** to stop DMs for that event.
+
+When an organization owner creates an event, every server member gets DMs by default, even if the owner also leads a team. The bot sends calendar invites and email reminders only for these events.
+
+Use `/meetings` to choose reminders and **Starting now** notices. Leave either on to get DMs about time changes and cancellations for meetings in the next eight days.
+
 | Command | What it does |
 |----|----|
 | `/join-org` | Join the organization or link your accounts |
@@ -140,4 +146,4 @@ Leaving the organization turns the mailbox off.
 
 Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
 
-*The restricted project instructions apply once the bridge update goes live. The rest of this guide reflects the bot documentation from December 14, 2026.*
+*The restricted project and team lead event instructions apply as each bridge update goes live. The rest of this guide reflects the bot documentation from December 14, 2026.*

@@ -1,0 +1,117 @@
+repo: pick-your-ai-crm
+# OPERATIONS.md names the organization owner as steward until a staffed team accepts;
+# outreach decisions sit with Lead Maintainers - Marketing (pick-your-ai-crm#5).
+lead: "@CompleteDotTech"
+handback: draft
+# The CRM repository has no vocabulary hand-off issues yet (index, glossary, codeowners,
+# dictionary, llms). Open them in pick-your-ai-crm and link them here before `ready`.
+issues: {}
+
+local_docs:
+  index: INDEX.md        # planned, not yet in the repo
+  glossary: GLOSSARY.md  # planned, not yet in the repo
+  roadmap: ROADMAP.md    # planned, not yet in the repo
+
+index:
+  # Verified on pick-your-ai-crm main 998aff79aef8754a5bb49bf2b79f4eb51ef703f2 (2026-12-22).
+  - path: README.md
+    what: "Scope of the repository: the Mautic 7.2.4 customer relationship management (CRM) install at crm.pickyour.ai, its four plugins, theme, host scripts and the pickyour-crm MCP server; repository layout table and public-form scoring rules."
+  - path: OPERATIONS.md
+    what: "Who looks after the CRM (steward, fallback, Marketing outreach decisions), PR review rules, release order with the mail relay Worker, and rollback."
+  - path: AGENTS.md
+    what: "Agent rules: PR for every change, Marketing lead approval for outreach copy, stages and contact ownership, no secrets or contact data, brand kit styling."
+  - path: plugins/PickYourEmailGuardBundle/
+    what: "Guard plugin: verified-only send blocking, scoped outreach roles, CES launch checklist and CES contact fields."
+  - path: server-scripts/
+    what: "Host scripts that define workflows, stages, points, pages, assets, copy and contact ownership in Mautic (check before apply)."
+  - path: mcp/README.md
+    what: "pickyour-crm MCP server: read, preview and update contacts and notes; cannot send email, delete records or edit segments and campaigns."
+
+terms:
+  # Draft proposals. term.crm.system is proposed to dictionary/terms.json separately; the rest
+  # stay local until the Marketing lead and steward confirm the wording.
+  # Labels with several meanings:
+  # - "CRM" here is our own operations system (term.crm.system), not a software category a
+  #   catalog entry could carry.
+  # - "Sponsor", "Press", "Hardware", "Software and cloud", "Grant or funder" are workflow names
+  #   (term.crm.workflow), not upper.Role or catalog component kinds.
+  # - "stage" is a CRM pipeline position, not a release or lifecycle status.
+  - id: term.crm.system
+    label: CRM
+    alt_labels: [customer relationship management, CRM system]
+    definition: "Customer relationship management (CRM): the organization's own system of record for outreach contacts, companies, workflow stages and email campaigns. Currently the Mautic install at crm.pickyour.ai, maintained in pick-your-ai-crm. Internal operations tooling, not a catalogued software product."
+    upper: upper.WorkItem
+    cite: README.md:34
+  - id: term.crm.workflow
+    label: workflow
+    alt_labels: [outreach workflow]
+    definition: "One outreach track in the CRM with its own public form, stages and emails: CES, Hardware, Software and cloud, Press, Sponsor, Grant or funder."
+    upper: upper.WorkItem
+    cite: README.md:69
+    not_to_confuse_with: [term.crm.stage]
+  - id: term.crm.stage
+    label: stage
+    alt_labels: [CRM stage, workflow stage]
+    definition: "A contact's position inside one workflow. Each workflow has its own stages; moving a contact keeps its progress. Changes need a Marketing lead's approving review."
+    upper: upper.Status
+    cite: README.md:69
+    not_to_confuse_with: [term.crm.workflow]
+  - id: term.crm.verified_only_send
+    label: verified-only send block
+    alt_labels: [unverified-send block]
+    definition: "Rule enforced by the guard plugin: the CRM sends no email to an address that is not verified."
+    upper: upper.Rule
+    cite: README.md:60
+  - id: term.crm.contact_owner
+    label: contact owner
+    definition: "The team member assigned to a CRM contact. Engagement alerts go to this person, never to the contact."
+    upper: upper.Role
+    cite: README.md:77
+  - id: term.crm.engagement_points
+    label: engagement points
+    definition: "Mautic point group counting a contact's actions: CES form +20, a workflow form +25, a reply to our email +30. Sends and opens are not scored. Separate from fit points."
+    unit: points
+    upper: upper.Measurement
+    cite: README.md:73
+    not_to_confuse_with: [term.crm.fit_points]
+  - id: term.crm.fit_points
+    label: fit points
+    definition: "Mautic point group for how well a contact fits our audience, set up by crm-points.sh. The scoring rules are not documented yet. Separate from engagement points."
+    unit: points
+    upper: upper.Measurement
+    cite: README.md:73
+    not_to_confuse_with: [term.crm.engagement_points]
+  - id: term.crm.ces
+    label: CES
+    alt_labels: [CES 2027]
+    definition: "The CES trade show run by the Consumer Technology Association (the official name is just CES). In the CRM: the CES 2027 workflow, its form and the CES contact fields."
+    upper: upper.Activity
+    cite: README.md:91
+
+roadmap:
+  - milestone: Vocabulary hand-off issues opened in pick-your-ai-crm
+    status: planned
+  - milestone: Local INDEX.md, GLOSSARY.md and ROADMAP.md published
+    status: planned
+  - milestone: term.crm.system frozen in dictionary/terms.json
+    status: planned
+
+freeze_request: []
+
+codeowners:
+  - "@CompleteDotTech"
+  - "@Pick-Your-AI/lead-maintainers-marketing"
+
+llms:
+  publishes_agent_readable: false
+  llms_txt: ""
+  skills_reading_untrusted_text: [mcp/server.py]  # reads contact records and notes
+  inoculation_adopted: false
+  fixture_candidates: []
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+notes: "Draft. Started after a question about CRM being used without a formal definition. Lead and terms need confirmation from the steward and the Marketing lead."

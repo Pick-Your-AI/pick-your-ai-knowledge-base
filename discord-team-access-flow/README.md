@@ -26,7 +26,7 @@ flowchart TD
   E -- Ask to join --> G{{"Team votes yes?"}}
   G -- Yes --> H["You're a contributor"]
   G -- No --> X
-  H -- Volunteer --> I{{"Each level above<br/>approves?"}}
+  H -- Volunteer --> I{{"Owners approve?<br/>(maintainers: leads first)"}}
   I -- Yes --> J["You're a maintainer<br/>or lead"]
   I -- No --> X
 ```
@@ -37,8 +37,8 @@ flowchart TD
 |----|----|----|
 | Follower | Read and chat in a team's channel | Pick it yourself |
 | Contributor | Work on issues and pull requests | The team votes |
-| Maintainer | Review and merge pull requests, triage issues | Each level above approves |
-| Lead | Set the team's direction and roadmap | Each level above approves |
+| Maintainer | Review and merge pull requests, triage issues | The relevant leads approve, then the owners |
+| Lead | Set the team's direction and roadmap | The owners approve |
 
 Following never changes anything on GitHub, and you don't need to follow a team before asking to join it.
 
@@ -68,7 +68,7 @@ In `#opt-in-channels`, choose **Ask to join a team**. The new contributor voting
 - **No decision in three days:** the next level starts a fresh ballot.
 - **Fewer than three eligible reviewers:** skip that level and follow its reporting line. Earlier votes stay in the history.
 
-Owners vote only at the final level. With fewer than three owner votes, the request stays open. You get a DM with the result and the reasons, but not who voted which way.
+Owners vote only at the final level. At the final level, one eligible owner can decide alone. With two eligible owners, both must approve and one decline closes the request. With zero eligible owners, new requests are refused and an existing request at that level closes after three days. You get a DM with the result and the reasons, but not who voted which way.
 
 ## Volunteering to maintain or lead
 
@@ -76,14 +76,14 @@ Choose **Volunteer to maintain or lead** and say why you'd be a good fit. Your r
 
 | Role | Who approves, in order |
 |----|----|
-| Android maintainer | Android leads, Mobile Apps leads, owners |
-| Android lead | Mobile Apps leads, owners |
+| Android maintainer | Relevant leads (Android leads), then owners |
+| Android lead | Owners |
 | Mobile Apps lead | Owners |
 
 - A decline at any level ends the request.
 - A level with no leads is skipped.
 - After three days without a decision, the request goes straight to the owners.
-- One owner can settle it at any level.
+- At the final level, one eligible owner decides alone; with two eligible owners, both must approve and one decline closes the request; with no eligible owners, new requests are refused and an open request closes after three days.
 
 ## Leaving or stepping down
 

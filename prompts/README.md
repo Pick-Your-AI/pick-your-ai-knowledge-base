@@ -6,6 +6,7 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 
 | Prompt | Purpose | Inputs |
 | --- | --- | --- |
+| [Repository index alignment](repository-index-alignment.md) | Audit or update the contributor-facing index of vocabulary and sources of truth. | Required: `REPOSITORY`; optional: `MODE`. |
 | [Repository issue-to-merge orchestrator](repository-issue-to-merge.md) | Inventory and triage a repository's open issues and PRs, coordinate implementation, complete independent and adversarial review, obtain maintainer acceptance, and merge approved work. | Required: `REPOSITORY`; optional: `FAN_OUT`, `PULLFROG_VERIFIED`, `REVIEW_ROUND_LIMIT`. |
 
 ## Use

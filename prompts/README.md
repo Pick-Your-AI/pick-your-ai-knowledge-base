@@ -31,3 +31,4 @@ The repository's prompt-injection adoption work is tracked in [Knowledge-Base #2
 - Preserve the distinction between agent recommendations, verified evidence, human decisions, and maintainer approvals.
 - Do not encode credentials, personal data, or assumptions about permissions.
 - Update this index when adding or renaming a prompt.
+- To exclude a supporting Markdown file under `prompts/` that is not a runnable prompt, put `<!-- prompt-inventory: exclude -->` on its first line and do not list it in `Available prompts`.

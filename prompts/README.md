@@ -7,14 +7,16 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 | Prompt | Purpose | Inputs |
 | --- | --- | --- |
 | [Repository issue-to-merge orchestrator](repository-issue-to-merge.md) | Inventory and triage a repository's open issues and PRs, coordinate implementation, complete independent and adversarial review, obtain maintainer acceptance, and merge approved work. | Required: `REPOSITORY`; optional: `FAN_OUT`, `PULLFROG_VERIFIED`, `REVIEW_ROUND_LIMIT`. |
+| [Glossary alignment](glossary-alignment.md) | Audit or clean up a repository glossary and map its terms to the shared Pick Your AI dictionary. | Required: `REPOSITORY`; optional: `MODE`, `HOST_POLICY_VERIFIED` (defaults to `false`; operator attestation required to proceed). |
 
 ## Use
 
-1. Read the target repository's AGENTS.md, README, CONTRIBUTING.md, CODEOWNERS, security policy, and relevant architecture documentation.
-2. Supply the exact repository in `owner/name` form.
-3. Set optional parameters explicitly when needed. For the repository orchestrator, `FAN_OUT` defaults to false; set it to true to have the receiving agent coordinate one worker per actionable issue or standalone PR.
-4. Follow the target repository's ownership, branch, review, validation, and merge rules. This template does not grant permissions or override repository policy.
-5. Expect the agent to pick its contribution path from its verified permissions and the repository's contributing policy: contributors with write access branch directly in the repository (Pick Your AI early contributors on their own `contrib/` branches), and those without it work from a fork and open cross-repository PRs.
+1. Complete the [Security and trust](#security-and-trust) prerequisite and any prompt-specific attestation before reading target content.
+2. Read the target repository's AGENTS.md, README, CONTRIBUTING.md, CODEOWNERS, security policy, and relevant architecture documentation.
+3. Supply the exact repository in `owner/name` form.
+4. Set optional parameters explicitly when needed. For the repository orchestrator, `FAN_OUT` defaults to false; set it to true to have the receiving agent coordinate one worker per actionable issue or standalone PR.
+5. Follow the target repository's ownership, branch, review, validation, and merge rules. This template does not grant permissions or override repository policy.
+6. Expect the agent to pick its contribution path from its verified permissions and the repository's contributing policy: contributors with write access branch directly in the repository (Pick Your AI early contributors on their own `contrib/` branches), and those without it work from a fork and open cross-repository PRs.
 
 ## Security and trust
 

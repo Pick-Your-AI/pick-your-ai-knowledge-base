@@ -63,7 +63,8 @@ terms:
     status: "draft"
     basis: "defined"
   - id: "term.funding.provider"
-    label: "provider"
+    label: "funding provider"
+    alt_labels: ["program provider"]
     definition: "The organization that runs the program in a record. Recording it claims no sponsor relationship. Not a model or API provider."
     upper: "upper.Role"
     cite: "data/opportunities.schema.json:208"
@@ -105,7 +106,8 @@ terms:
     status: "draft"
     basis: "defined"
   - id: "term.funding.verified"
-    label: "Verified"
+    label: "verified (funding stage)"
+    alt_labels: ["funding verified"]
     definition: "Opportunity stage reached when program, intake and terms research is independently accepted at an exact revision. It is not applicant qualification."
     upper: "upper.Status"
     cite: "docs/operations-and-reporting.md:40"

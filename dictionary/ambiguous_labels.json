@@ -3,16 +3,68 @@
   "notes": "Common words that mean different things across Pick-Your-AI repos. A word listed here must not be the bare pref_label or alt_label of a single concept. Use a compound label instead (e.g. 'funding provider'). Tools and voice input that meet one of these words should ask which meaning is intended (pick-your-ai-data-quality#7, check 5). Evidence: Knowledge-Base#57 and the census on Knowledge-Base#5. check_dictionary.py reports violations; it does not fail on them yet.",
   "labels": {
     "provider": {
-      "meanings": ["model, inference or cloud provider (most org-wide uses)", "software or React provider (code)", "funding program provider: term.funding.provider"],
+      "meanings": [
+        "model, inference or cloud provider (most org-wide uses)",
+        "software or React provider (code)",
+        "funding program provider: term.funding.provider"
+      ],
       "source": "Knowledge-Base#57"
     },
     "verified": {
-      "meanings": ["checked or confirmed (builds, signatures, tests; most uses)", "evidence verification status", "funding pipeline stage: term.funding.verified"],
+      "meanings": [
+        "checked or confirmed (builds, signatures, tests; most uses)",
+        "evidence verification status",
+        "funding pipeline stage: term.funding.verified"
+      ],
       "source": "Knowledge-Base#57"
     },
     "owner": {
-      "meanings": ["accepted or receiving owner of work (governance; most uses)", "tenant owner role: term.uad.tenant_role"],
+      "meanings": [
+        "accepted or receiving owner of work (governance; most uses)",
+        "tenant owner role: term.uad.tenant_role"
+      ],
       "source": "Knowledge-Base#57"
+    },
+    "claude": {
+      "meanings": [
+        "Claude apps (L1)",
+        "Claude Agent SDK (L3)",
+        "Claude Managed Agents (L6)",
+        "Claude API (L7)",
+        "Claude models (L9)"
+      ],
+      "source": "pick-your-ai-research#581"
+    },
+    "gemini": {
+      "meanings": [
+        "Gemini app / Gemini Enterprise (L1)",
+        "Gemini Enterprise Agent Runtime (L6)",
+        "Gemini API / Vertex AI (L7)",
+        "Gemini models (L9)"
+      ],
+      "source": "pick-your-ai-research#581"
+    },
+    "bedrock": {
+      "meanings": [
+        "Bedrock Agents Classic / AgentCore (L6)",
+        "Amazon Bedrock model API (L7)"
+      ],
+      "source": "pick-your-ai-research#581"
+    },
+    "triton": {
+      "meanings": [
+        "NVIDIA Triton Inference Server (L8)",
+        "OpenAI Triton kernel language (L11/L12)"
+      ],
+      "source": "pick-your-ai-research#581"
+    },
+    "copilot": {
+      "meanings": [
+        "GitHub Copilot (L1)",
+        "Microsoft Copilot (L1)",
+        "Copilot Studio (L1; L6 test unresolved)"
+      ],
+      "source": "pick-your-ai-research#581"
     }
   }
 }

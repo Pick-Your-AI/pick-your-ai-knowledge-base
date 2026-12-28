@@ -9,7 +9,7 @@
 - **Lead**: the person who owns a task, marked `*` in the action items. Everyone else on the task helps.
 - **Secretary**: the meeting note-taker, currently hasselnuts (hassle).
 - **Who-we-are page**: a planned, opt-in page listing members' backgrounds and expertise.
-- **Reshare pipeline**: each video is posted once on the official accounts, and every volunteer reshares that original post.
+- **Reshare pipeline**: each video is posted once on the official accounts, and every volunteer reshares that original post. For the CES teaser, volunteers can choose whether to reshare the original post.
 - **Early contributor**: a member who may push `contrib/<login>/<topic>` branches but not merge.
 - **MVP**: the minimum working iPhone and Android demo the team wants to show at CES.
 

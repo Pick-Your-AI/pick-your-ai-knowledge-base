@@ -1,0 +1,392 @@
+repo: pick-your-ai-research
+lead: '@Pick-Your-AI/lead-maintainers-research'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-research/issues/547
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-research/issues/548
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-research/issues/549
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-research/issues/550
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-research/issues/551
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: docs/roadmap.md
+index:
+- path: contracts/v1/schemas/component-registry.json
+  what: All 29 kind IDs, tier membership, cardinality and activation.
+- path: docs/CONTRACT_MAPPING.md
+  what: Routes each kind to its issue and decision record. Separates research sources, user data sources and storage.
+- path: contracts/v1/schemas/catalog-item.schema.json
+  what: Component properties, kind-specific specifications and catalog lifecycle.
+- path: contracts/v1/schemas/common.schema.json
+  what: Shared identifier, money and provenance types, including verification status.
+- path: contracts/v1/schemas/build.schema.json
+  what: Build revisions, objectives and build lifecycle.
+- path: contracts/v1/schemas/selection.schema.json
+  what: Per-build selections, settings and token reservations.
+- path: contracts/v1/schemas/catalog-snapshot.schema.json
+  what: Revisioned set of component records used to resolve selections.
+- path: contracts/v1/schemas/pricebook.schema.json
+  what: Rate identity, meter, validity, region, conditions and currency.
+- path: contracts/v1/schemas/cost-estimate.schema.json
+  what: Quote lines, quantities, methods, coverage and confidence.
+- path: contracts/v1/schemas/resource-estimate.schema.json
+  what: Resource estimates, units, assumptions and estimator identity.
+- path: contracts/v1/schemas/quality-evaluation-run.schema.json
+  what: Quality measurements, datasets, scores and run identity.
+- path: contracts/v1/schemas/ruleset.schema.json
+  what: Rule predicates, severity and handling of unknown values.
+- path: contracts/v1/schemas/evaluation-report.schema.json
+  what: Compatibility outcomes and diagnostics for a build revision.
+- path: contracts/v1/baseline/core-ruleset.json
+  what: Baseline rules and their identifiers, including context fit.
+- path: contracts/v1/baseline/core-dependency-graph.json
+  what: Cross-kind dependencies and activation conditions.
+- path: contracts/v1/schemas/dependency-graph.schema.json
+  what: Directed edge relations, endpoints and activation vocabulary.
+- path: contracts/v1/schemas/deployment-manifest.schema.json
+  what: Deployment state, approvals and rollout strategy.
+- path: contracts/v1/schemas/event.schema.json
+  what: Event subject types and identifiers.
+- path: contracts/v1/sql/postgres_reference.sql
+  what: Reference table and column names for persistence.
+- path: research/T0-configuration/display-labels/v1.0.0.json
+  what: Human-facing labels keyed to v1 identifiers.
+- path: schemas/evidence-manifest.schema.json
+  what: Identity, location, version, access and rights metadata for external evidence.
+- path: docs/RESEARCH_WORKFLOW.md
+  what: Distinguishes notes, proposals, source checks, independent verification and acceptance.
+- path: research/T1-model-selection/context-window.md
+  what: Field-level semantics of model limits, configured input and output reservations.
+- path: contracts/v1/docs/PRICING_AND_GATES.md
+  what: Conditions for quoting costs, estimating capacity and interpreting quality.
+- path: research/T1-model-selection/model-family-contract-proposal.md
+  what: T1-TAX1 proposal for task-specific limits and artifact composition; not model-family definitions.
+- path: docs/market-research/research-methodology.md
+  what: Definitions of market evidence grades, confidence, scoring and acceptance.
+terms:
+- id: term.model.family
+  label: model family
+  definition: A named line of models from one provider sharing architecture lineage (e.g. Qwen3). Has no weights
+    or context window of its own.
+  upper: upper.Classification
+  cite: https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json#L117-L133
+  notes: Inherited Knowledge-Base draft, not a frozen Research definition. Local scope and supporting Research sources
+    are in GLOSSARY.md#model-identity-mapping; lead reconciliation is pending.
+- id: term.model.release
+  label: model release
+  definition: One specific published model within a family, with fixed parameter count and context window (e.g.
+    Qwen3-32B). Capabilities such as context window belong here.
+  upper: upper.Artifact
+  cite: https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json#L136-L154
+  notes: Inherited Knowledge-Base draft, not a frozen Research definition. Local scope and supporting Research sources
+    are in GLOSSARY.md#model-identity-mapping; lead reconciliation is pending.
+- id: term.model.artifact
+  label: model artifact
+  definition: A concrete downloadable file set of a release in one format and precision (e.g. Qwen3-32B Q4_K_M GGUF).
+    Size and VRAM need are properties of the artifact, not the release.
+  upper: upper.Artifact
+  cite: https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json#L157-L177
+  notes: Inherited Knowledge-Base draft, not a frozen Research definition. Local scope and supporting Research sources
+    are in GLOSSARY.md#model-identity-mapping; lead reconciliation is pending.
+- id: term.context.window_tokens
+  label: context window
+  definition: The maximum number of tokens (prompt plus generated output) a model release accepts in a single request,
+    as published by the model provider.
+  upper: upper.Measurement
+  cite: research/T1-model-selection/context-window.md
+  unit: tokens
+- id: term.context.requested_tokens
+  label: requested tokens
+  definition: 'The total tokens a build plans to send and reserve for one request: prompt tokens plus reserved output
+    tokens.'
+  upper: upper.Configuration
+  cite: research/T1-model-selection/context-window.md
+  unit: tokens
+- id: term.context.reserved_output_tokens
+  label: reserved output tokens
+  definition: Tokens a selection sets aside for the model's reply within one request.
+  upper: upper.Configuration
+  cite: research/T1-model-selection/context-window.md
+  unit: tokens
+- id: term.context.policy_max_tokens
+  label: context policy limit
+  definition: A ceiling on tokens per request imposed by the operator's own policy, independent of the model's capability.
+  upper: upper.Rule
+  cite: research/T1-model-selection/context-window.md
+  unit: tokens
+- id: term.model.max_output_tokens
+  label: max output tokens
+  definition: The largest number of tokens a model release will generate in one response, as published by the provider.
+  upper: upper.Measurement
+  cite: research/T1-model-selection/context-window.md
+  unit: tokens
+- id: term.cost.monthly_budget
+  label: monthly budget
+  definition: The user's spend cap per calendar month, in a stated currency.
+  upper: upper.Configuration
+  cite: contracts/v1/schemas/build.schema.json
+  unit: currency/month
+- id: term.cost.monthly_total
+  label: estimated monthly cost
+  definition: Estimated total spend per month for a build from the pricebook, in a stated currency.
+  upper: upper.Measurement
+  cite: contracts/v1/docs/PRICING_AND_GATES.md
+  unit: currency/month
+- id: term.memory.system_ram_gb
+  label: system RAM
+  definition: Host main memory not on an accelerator.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/catalog-item.schema.json
+  unit: GB
+- id: term.memory.kv_cache_bytes
+  label: KV cache
+  definition: Memory holding attention keys and values for tokens in flight. Grows with tokens times layers times
+    KV heads times head size times bytes per element.
+  upper: upper.Measurement
+  cite: research/T1-model-selection/context-window.md
+  unit: bytes
+- id: term.compute.accelerator
+  label: accelerator
+  definition: One physical compute device model (e.g. NVIDIA RTX 5090). Not a cloud instance.
+  upper: upper.Artifact
+  cite: contracts/v1/schemas/component-registry.json
+- id: term.compute.sku
+  label: compute SKU
+  definition: 'A rentable or buyable machine configuration: host plus accelerator model plus accelerator count,
+    in a region.'
+  upper: upper.Offering
+  cite: contracts/v1/schemas/component-registry.json
+- id: term.engine.inference_engine
+  label: inference engine
+  definition: Software that loads an artifact and serves generation (e.g. llama.cpp, vLLM, MLX).
+  upper: upper.Artifact
+  cite: contracts/v1/schemas/component-registry.json
+- id: term.memory.device_vram_gb
+  label: device VRAM
+  definition: Dedicated memory on one accelerator device.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/catalog-item.schema.json
+  unit: GB (10^9 bytes)
+- id: term.memory.total_selected_vram_gb
+  label: total selected VRAM
+  definition: Sum of device VRAM across all accelerators in a selection. Usable as one pool only with tensor/pipeline
+    parallelism.
+  upper: upper.Measurement
+  cite: contracts/v1/docs/PRICING_AND_GATES.md
+  unit: GB
+- id: term.memory.required_vram_gb
+  label: estimated required VRAM
+  definition: 'Estimated accelerator memory to serve an artifact: weights plus KV cache plus engine overhead, under
+    stated settings.'
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/resource-estimate.schema.json
+  unit: GB
+- id: term.embedding.dimensions
+  label: embedding dimensions
+  definition: Length of the vector an embedding model outputs; must equal the vector index dimension.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/catalog-item.schema.json
+  unit: dimensions
+- id: term.build.build
+  label: build
+  definition: A user-authored stack revision that groups selections and objectives.
+  upper: upper.Configuration
+  cite: contracts/v1/schemas/build.schema.json
+- id: term.build.workload
+  label: workload requirements
+  definition: The usage pattern, concurrency, volume and latency requirements that drive component selection.
+  upper: upper.Configuration
+  cite: contracts/v1/schemas/selection.schema.json
+- id: term.catalog.proposal
+  label: catalog proposal
+  definition: A research submission of component facts in the v1 catalog shape, subject to evidence and publication
+    review.
+  upper: upper.Document
+  cite: docs/RESEARCH_WORKFLOW.md
+- id: term.catalog.lifecycle
+  label: catalog lifecycle
+  definition: 'Current standing of a catalog item: active, preview, deprecated or retired.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/catalog-item.schema.json
+- id: term.rule.compatibility_rule
+  label: compatibility rule
+  definition: Versioned condition with an applicability expression, assertion, severity, handling of unknowns and
+    remediation.
+  upper: upper.Rule
+  cite: contracts/v1/schemas/ruleset.schema.json
+- id: term.rule.outcome
+  label: compatibility outcome
+  definition: 'Result of evaluating a rule for a build: pass, fail, unknown or skipped.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/evaluation-report.schema.json
+- id: term.rule.severity
+  label: rule severity
+  definition: 'Importance of a rule finding: error, warning or info.'
+  upper: upper.Status
+  cite: contracts/v1/schemas/ruleset.schema.json
+- id: term.rule.on_unknown
+  label: unknown-handling policy
+  definition: 'Action prescribed when a rule lacks sufficient evidence: block, review or defer.'
+  upper: upper.Rule
+  cite: contracts/v1/schemas/ruleset.schema.json
+- id: term.rule.dependency_edge
+  label: dependency edge
+  definition: Directed relationship between component kinds with a relation and activation condition.
+  upper: upper.Rule
+  cite: contracts/v1/schemas/dependency-graph.schema.json
+- id: term.evidence.provenance
+  label: provenance entry
+  definition: A source URI, check timestamp and verification status recorded for evidence, with optional notes.
+  upper: upper.Evidence
+  cite: contracts/v1/schemas/common.schema.json
+- id: term.estimate.resource
+  label: resource estimate
+  definition: A versioned estimator result with a metric, value, unit, conditions and confidence for a particular
+    build.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/resource-estimate.schema.json
+- id: term.deployment.mode
+  label: deployment mode
+  definition: Contract classification of a deployment as api, managed, self_hosted or hybrid.
+  upper: upper.Classification
+  cite: contracts/v1/schemas/catalog-item.schema.json
+- id: term.compute.region
+  label: region
+  definition: Geographic qualifier on an infrastructure offer or rate. Scope depends on the publisher and offer.
+  upper: upper.Scope
+  cite: contracts/v1/schemas/pricebook.schema.json
+- id: term.context.input_budget_tokens
+  label: configured input allowance
+  definition: Input tokens allocated to instructions, history, retrieved content, tool definitions and other serialized
+    input. The selection stores this as requested_context_tokens. Add reserved_output_tokens once to calculate the
+    combined request.
+  upper: upper.Configuration
+  cite: research/T1-model-selection/context-window.md
+  unit: tokens
+- id: term.provider.model_publisher
+  label: model publisher
+  definition: Organization that publishes an identified model release.
+  upper: upper.Agent
+  cite: contracts/v1/schemas/component-registry.json
+- id: term.provider.api_serving_provider
+  label: API serving provider
+  definition: Organization providing access through a specified API offering. Record the serving route even when
+    the publisher also operates it.
+  upper: upper.Agent
+  cite: research/T1-model-selection/model-provider.md
+- id: term.component.kind
+  label: component kind
+  definition: Registry identifier selecting a component specification, such as model_provider or accelerator.
+  upper: upper.Classification
+  cite: contracts/v1/schemas/component-registry.json
+- id: term.component.tier
+  label: component tier
+  definition: One of T0 through T6 grouping component kinds by their role in a build.
+  upper: upper.Classification
+  cite: contracts/v1/schemas/component-registry.json
+- id: term.catalog.item
+  label: catalog item
+  definition: Versioned component facts including kind, tier, specification, billing class and provenance.
+  upper: upper.Document
+  cite: contracts/v1/schemas/catalog-item.schema.json
+- id: term.catalog.snapshot
+  label: catalog snapshot
+  definition: An identified, revisioned collection of catalog items with a capture timestamp.
+  upper: upper.Document
+  cite: contracts/v1/schemas/catalog-snapshot.schema.json
+- id: term.build.selection
+  label: selection
+  definition: One build choice binding an item to a role and settings.
+  upper: upper.Configuration
+  cite: contracts/v1/schemas/selection.schema.json
+- id: term.evidence.source
+  label: research source
+  definition: Cited locator for material supporting a research claim. The data_source kind describes user knowledge
+    input.
+  upper: upper.Evidence
+  cite: docs/CONTRACT_MAPPING.md
+- id: term.evidence.verification_status
+  label: verification status
+  definition: Grade recorded on a provenance entry. The v1 values are verified, user_supplied, estimated and unverified.
+    A publisher source check alone retains unverified for new intake.
+  upper: upper.Status
+  cite: docs/RESEARCH_WORKFLOW.md
+- id: term.time.checked_at
+  label: source check time
+  definition: Timestamp when a source was checked for the scoped provenance entry.
+  upper: upper.Scope
+  cite: contracts/v1/schemas/common.schema.json
+- id: term.price.rate
+  label: pricebook rate
+  definition: Dated price per meter for a catalog item ID and version, with currency and applicable region or conditions.
+  upper: upper.Offering
+  cite: contracts/v1/schemas/pricebook.schema.json
+- id: term.price.meter
+  label: billing meter
+  definition: Unit that defines the billable quantity for a rate, such as gpu_hour or input_tokens_1m.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/pricebook.schema.json
+- id: term.price.money
+  label: money
+  definition: A decimal-string amount and three-letter currency code.
+  upper: upper.Measurement
+  cite: contracts/v1/schemas/common.schema.json
+- id: term.memory.agent_store
+  label: agent memory store
+  definition: Component that provides working, session or long-term agent memory.
+  upper: upper.Artifact
+  cite: contracts/v1/schemas/catalog-item.schema.json
+- id: term.evidence.manifest
+  label: evidence manifest
+  definition: Versioned metadata describing an external artifact, its locator, access and rights.
+  upper: upper.Document
+  cite: schemas/evidence-manifest.schema.json
+roadmap:
+- milestone: 'Foundation: adopt shared v1 contract and research method'
+  status: done
+  cite: docs/roadmap.md
+- milestone: 'Parallel research: validate tier proposals'
+  status: in_progress
+  cite: docs/roadmap.md
+- milestone: 'Integration: reconcile cross-tier compatibility, deployment and cost evidence'
+  status: in_progress
+  cite: docs/roadmap.md
+freeze_request:
+- term.component.kind
+- term.component.tier
+- term.context.reserved_output_tokens
+- term.price.meter
+codeowners:
+- '@Pick-Your-AI/lead-maintainers-research'
+- '@Pick-Your-AI/review-leads'
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - prompts/SHARED.md
+  - prompts/market/SHARED.md
+  - prompts/mobile/SHARED.md
+  - prompts/ORGANIZATION.md
+  - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  adoption_status: partial
+  local_prompts_adopted: true
+  hosted_pullfrog_adoption: pending_operator_confirmation
+  fixture_candidates:
+  - catalog/proposals/
+  - pricing/proposals/
+  - evidence/
+  - research/T1-model-selection/model-research-sources.json
+  - research/market/sources.json
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+notes: Research PR 552 merged the local foundation. This hand-back awaits lead review and hosted Pullfrog adoption confirmation.
+  AGENTS.md links the current draft dictionary and repository index. References to the consolidated, frozen vocabulary
+  await the organization-wide rollout in Knowledge-Base issues 10 and 11.
+  Repository shared prompts and AGENTS.md adopt the block locally; the llms boolean remains false because adoption
+  is not confirmed for every listed reader. Hosted runtime handling has not been tested. The three model identity
+  definitions cite inherited Knowledge-Base drafts; GLOSSARY.md records the limited local mapping and Research support.
+  The input allowance and combined request have separate IDs. Freeze requests are proposals; the five issues remain open.

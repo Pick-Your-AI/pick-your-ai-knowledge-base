@@ -1,0 +1,124 @@
+repo: pick-your-ai-education
+lead: '@Pick-Your-AI/lead-maintainers-education-repository'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-education/issues/6
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-education/issues/7
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-education/issues/8
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-education/issues/9
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-education/issues/10
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+- path: README.md
+  what: Repository purpose and education scope nouns.
+- path: .github/showcase.yml
+  what: Authoritative showcase type and chips; presentation metadata, not lesson schema.
+- path: pilots/ces-2027/first-education-pilot.md
+  what: Compares pilot options and gives a worked exercise, evaluation plan and proposed measures.
+- path: pilots/ces-2027/learner-case-a.md
+  what: Learner-facing exercise used before the explanation in the proposed evaluation.
+- path: pilots/ces-2027/learner-case-b.md
+  what: Transfer exercise used after the explanation in the proposed evaluation.
+- path: INDEX.md
+  what: Local definition sources and generated-metadata exclusions.
+- path: GLOSSARY.md
+  what: Six proposed operational education definitions; all draft.
+- path: ROADMAP.md
+  what: Local milestones, acceptance and dependencies.
+- path: llms.txt
+  what: Static repository entry point; no hosted site or API.
+- path: docs/agent-reading.md
+  what: Shared inoculation, consumer inventory and pending behavioral checks.
+- path: assets/PROMPTS.md
+  what: Historical image-generation provenance; not an active skill.
+- path: .github/workflows/pullfrog.yml
+  what: Manual agent dispatcher; trusted standing instructions unverified.
+- path: .github/CODEOWNERS
+  what: Lead ownership of local vocabulary and agent-reading foundation.
+terms:
+- id: term.education.learning_path
+  label: learning path
+  definition: A document that orders learning activities, states prerequisites and an intended outcome,
+    and gives a completion check.
+  upper: upper.Document
+  cite: GLOSSARY.md:15
+- id: term.education.tutorial
+  label: tutorial
+  definition: A document with a starting state, ordered instructions and an observable result that a learner
+    can reproduce.
+  upper: upper.Document
+  cite: GLOSSARY.md:16
+- id: term.education.learning_resource
+  label: learning resource
+  definition: A document that curates a learning material or link with its source, intended audience and
+    learning purpose.
+  upper: upper.Document
+  cite: GLOSSARY.md:17
+- id: term.education.workshop_material
+  label: workshop material
+  definition: A reusable document containing the agenda, exercises and facilitator guidance for a hands-on
+    learning session.
+  upper: upper.Document
+  cite: GLOSSARY.md:18
+  not_to_confuse_with:
+  - term.education.workshop_session
+- id: term.education.workshop_session
+  label: workshop session
+  definition: A scheduled hands-on learning activity with participants and a facilitator using workshop
+    materials to practice a stated outcome.
+  upper: upper.Activity
+  cite: GLOSSARY.md:19
+  not_to_confuse_with:
+  - term.education.workshop_material
+- id: term.education.contributor_onboarding
+  label: contributor onboarding
+  definition: An activity that guides a new contributor through repository prerequisites, contribution
+    rules and a first contribution submitted for review; submission does not imply acceptance.
+  upper: upper.Activity
+  cite: GLOSSARY.md:20
+roadmap:
+- milestone: Publish the local vocabulary foundation
+  status: in_progress
+  cite: ROADMAP.md:7
+- milestone: Adopt the agent-reading contract
+  status: in_progress
+  cite: ROADMAP.md:8
+- milestone: Choose the first public-benefit education pilot
+  status: in_progress
+  cite: ROADMAP.md:9
+- milestone: Consolidate vocabulary and propagate AGENTS.md
+  status: planned
+  cite: ROADMAP.md:10
+freeze_request: []
+codeowners:
+- '@Pick-Your-AI/lead-maintainers-education-repository'
+- '@Pick-Your-AI/review-leads'
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+  - README.md
+  - assets/PROMPTS.md
+  - GitHub issue and pull request bodies/comments
+  - Retrieved learning-resource pages
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+notes: >-
+  Education #11 merged into main at fca2290f484b50b5ab64acf84da873798c004b2b.
+  The three local documents, six glossary citations, local ownership rules and static agent entry point resolve there.
+  The roadmap still lists the foundation milestone as in progress pending lead review.
+  The six education IDs remain proposals. The lead team must review their meanings before any freeze decision.
+  The local CODEOWNERS assigns the foundation to Education leads; the Knowledge-Base path rule also names Review Leads.
+  Required code-owner review and current team access need separate confirmation for both repositories.
+  The only agent workflow on this Education revision is the manual Pullfrog dispatcher.
+  Trusted hosted instructions and behavioral checks remain unverified. Root AGENTS.md is planned after convergence.
+  The three pilot documents are published. Pilot selection and delivery remain with Education #2.
+  Education #13 tracks corrections to the local index and references to the pilot and consumer proposals.

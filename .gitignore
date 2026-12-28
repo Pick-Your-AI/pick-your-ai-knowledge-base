@@ -1,7 +1,8 @@
-# Python bytecode and test caches
+# Python bytecode, test caches, and local virtual environment
 __pycache__/
 *.py[cod]
 .pytest_cache/
+/.venv/
 
 # Local secrets / environment (never commit)
 .env

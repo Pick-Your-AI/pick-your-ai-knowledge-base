@@ -1,6 +1,7 @@
-for: Pick-Your-AI/Knowledge-Base
+# Showcase overrides (content only; colours and fonts come from the github-showcase-skill brand data).
+for: Pick-Your-AI/pick-your-ai-knowledge-base
 icon: assets/icon.png
-subtitle: "Shared reference notes and proposed documentation structures"
+subtitle: "Branded documents, dictionary, guides and agent prompts"
 chips:
   key: ["Knowledge base"]
-  attrs: ["Proposed_Structuring", "Pick Your AI"]
+  attrs: ["Dictionary", "Guides"]

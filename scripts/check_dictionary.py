@@ -76,11 +76,11 @@ def base_paths(ref):
 
 
 def load_base(ref, path):
-    r = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:{path}"], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:{path}"], capture_output=True)
     if r.returncode != 0:
         err(f"FREEZE: cannot read {ref}:{path}")
         return {"concepts": []}
-    return load_json_text(r.stdout, f"{ref}:{path}")
+    return load_json_text(r.stdout.decode("utf-8"), f"{ref}:{path}")
 
 
 def check_concepts(doc, path, id_re):

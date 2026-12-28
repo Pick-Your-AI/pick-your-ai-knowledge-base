@@ -1,6 +1,7 @@
 """Offline lifecycle regressions using synthetic concepts in disposable Git repos."""
 import copy
 import json
+import shlex
 import shutil
 import subprocess
 import sys
@@ -10,6 +11,26 @@ from pathlib import Path
 from typing import NotRequired, TypedDict
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def readme_commands(section: str) -> list[list[str]]:
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    body = readme.split(f'## {section}\n', 1)[1].split('\n## ', 1)[0]
+    code = body.split('```bash\n', 1)[1].split('\n```', 1)[0]
+    return [shlex.split(line) for line in code.splitlines() if line.strip()]
+
+
+class ReadmeSetupTests(unittest.TestCase):
+    def test_readme_uses_a_virtual_environment_for_local_checks(self):
+        install = readme_commands('Install')
+        create_venv = ['python3', '-m', 'venv', '.venv']
+        self.assertIn(create_venv, install)
+        self.assertIn(['.venv/bin/python', '-m', 'pip', 'install', 'pyyaml'],
+                      install[install.index(create_venv) + 1:])
+        quick_start = readme_commands('Quick Start')
+        self.assertEqual(2, len(quick_start))
+        for command in quick_start:
+            self.assertEqual('.venv/bin/python', command[0])
 
 
 class Concept(TypedDict):
@@ -35,7 +56,7 @@ class DictionaryLifecycleTests(unittest.TestCase):
                 {'id': prefix + suffixes[0], 'pref_label': 'Synthetic draft',
                  'definition': 'A synthetic draft meaning.', 'status': 'draft'},
                 {'id': prefix + suffixes[1], 'pref_label': 'Synthetic frozen',
-                 'definition': 'A synthetic frozen meaning.', 'status': 'frozen'},
+                 'definition': 'A synthetic frozen meaning…', 'status': 'frozen'},
                 {'id': prefix + suffixes[2], 'pref_label': 'Synthetic retired',
                  'definition': 'A synthetic historical meaning.', 'status': 'deprecated',
                  'deprecated_by': prefix + suffixes[1]},
@@ -51,7 +72,9 @@ class DictionaryLifecycleTests(unittest.TestCase):
         self.base = subprocess.check_output(['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip()
 
     def write_concepts(self, filename: str, concepts: list[Concept]) -> None:
-        (self.root / 'dictionary' / filename).write_text(json.dumps({'concepts': concepts}), encoding='utf-8')
+        (self.root / 'dictionary' / filename).write_text(
+            json.dumps({'concepts': concepts}, ensure_ascii=False), encoding='utf-8',
+        )
 
     def run_gate(self, expected: int) -> str:
         paths = sorted((self.root / 'dictionary').glob('*.json'))
@@ -68,6 +91,38 @@ class DictionaryLifecycleTests(unittest.TestCase):
 
     def test_unchanged_draft_frozen_and_deprecated_concepts_pass(self):
         self.run_gate(0)
+
+    def test_readme_quick_start_rejects_a_frozen_edit(self):
+        command = next(command for command in readme_commands('Quick Start')
+                       if command[1:2] == ['scripts/check_dictionary.py'])
+        subprocess.run(
+            ['git', 'update-ref', 'refs/remotes/origin/main', self.base],
+            cwd=self.root, check=True, capture_output=True, text=True,
+        )
+        terms = self.documents['terms.json']
+        terms[1]['definition'] = 'Changed frozen meaning'
+        self.write_concepts('terms.json', terms)
+
+        # Emulate Windows subprocess decoding without relying on installed locales.
+        launcher = '''
+import locale
+import runpy
+import sys
+from unittest.mock import patch
+
+code_page, script, *args = sys.argv[1:]
+sys.argv = [script, *args]
+with patch.object(locale, 'getencoding', return_value=code_page):
+    runpy.run_path(script, run_name='__main__')
+'''
+        for code_page in ('cp936', 'cp949'):
+            with self.subTest(code_page=code_page):
+                result = subprocess.run(
+                    [sys.executable, '-X', 'utf8=0', '-c', launcher, code_page, *command[1:]],
+                    cwd=self.root, capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+                self.assertIn('frozen concept changed', result.stdout, result.stderr)
 
     def test_unavailable_base_cannot_skip_a_frozen_edit(self):
         terms = self.documents['terms.json']

@@ -37,3 +37,9 @@ RENDER QUALITY: strictly flat vector-style fills and strokes in exactly three co
 
 - Candidates: 2 generations (the first, session 01a18b6c-9e59-7f51-b8fe-c11f6a2a5f72, failed the 300 KB icon budget); selected: 2 (reason: passes every automated QA check, flat teal and amber, no text, specific to a knowledge base)
 - Post-processing: showcase.py 1.0.0 content icon normalize --ground transparent; output sha256 37d5ca6d2b5597791c0a996c52c1c5e99b72d49d03d13568492bfc72f9e2f1d5; size 174 KB
+
+## assets/social-preview.png
+
+- Rendered with `github-showcase-skill` 1.0.0 (`ct-std-v1`) and the Pick Your AI brand kit v1.0.1 single-amber configuration.
+- The preview uses the Pick Your AI Knowledge Base title, the canonical slug from the [showcase overrides](../.github/showcase.yml), the repository description recorded in the [showcase manifest](../docs/images/.showcase.json), and the [repository icon](icon.png).
+- The 1280 × 640 PNG has SHA-256 `e9954de7ba321811ad82f86f731f0297930b054b7b9a392d931bfb0ac44b7e2f`.

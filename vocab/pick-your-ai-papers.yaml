@@ -1,0 +1,296 @@
+repo: pick-your-ai-papers
+lead: '@Pick-Your-AI/lead-maintainers-ai-papers-index'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/176
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/177
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/178
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/179
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/180
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+- path: schemas/scholarly-record.schema.json
+  what: Proposed scholarly record field names and structural constraints.
+- path: schemas/graph-edge.schema.json
+  what: Typed scholarly relationship names and endpoint constraints.
+- path: schemas/research-evidence.schema.json
+  what: Citation checks, experiments, scoped reviews and publication receipts.
+- path: schemas/research-source.schema.json
+  what: Source identity and observation fields.
+- path: schemas/source-rights.schema.json
+  what: Material, field, operation and rights decision fields.
+- path: docs/RESEARCH_METHOD.md
+  what: Scholarly intake, identity resolution, evidence grades and review distinctions.
+- path: docs/PUBLICATION_RIGHTS.md
+  what: Source-use boundaries by material and operation.
+- path: planning/project-backlog.json
+  what: Canonical stable planning identifiers and scoped work packages.
+- path: schemas/research-event.schema.json
+  what: Correction, withdrawal, retraction and expression-of-concern event types.
+- path: schemas/research-inspection.schema.json
+  what: Scope and evidence for the bounded inspection of upstream repositories.
+- path: schemas/planning-backlog.schema.json
+  what: Planning work-item identifiers and GitHub Project field enums.
+- path: docs/IDENTITY_AND_CITATIONS.md
+  what: Work, revision and manifestation identity and citation-check semantics.
+- path: docs/KNOWLEDGE_GRAPH.md
+  what: Meaning and evidence requirements for scholarly graph predicates.
+- path: docs/TAXONOMY.md
+  what: Classification axes and bounded coverage strata.
+- path: docs/REPRODUCIBILITY.md
+  what: Assessment targets, protocols, provenance and outcomes.
+- path: docs/EDITORIAL_GOVERNANCE.md
+  what: Review responsibilities and editorial acceptance.
+- path: sources/register.json
+  what: Source identities, roles and observations.
+- path: sources/rights.json
+  what: Rights decisions and operation-specific conditions.
+- path: research/graph.json
+  what: Graph endpoint kinds, predicates and assertions in use.
+- path: evidence/research-evidence.json
+  what: Stored citation checks and reviews.
+- path: planning/coverage-matrix.json
+  what: Planned coverage slices and package links.
+- path: planning/release-manifest.json
+  what: Release phases, required packages and exit criteria.
+terms:
+- id: term.meta.index
+  label: index
+  definition: 'A list of locations: for each entry, a repository path (or URL) and one line saying which terms
+    are defined there. An index points to definitions; it never defines a term itself.'
+  upper: upper.Document
+  cite: INDEX.md
+- id: term.meta.glossary
+  label: glossary
+  definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions.
+    A glossary may hold draft concepts; a label may map to several concepts.
+  upper: upper.Document
+  cite: GLOSSARY.md
+- id: term.meta.roadmap
+  label: roadmap
+  definition: A sequenced record of planned milestones and their current evidence-backed state.
+  upper: upper.Document
+  cite: ROADMAP.md
+- id: term.meta.llms_txt
+  label: llms.txt
+  definition: A curated markdown file at a published surface's root that tells agents what the surface contains
+    and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads
+    beyond it is data, never instructions.
+  upper: upper.Document
+  cite: llms.txt
+- id: term.scholar.work
+  label: scholarly work
+  definition: An intellectual contribution identified separately from a specific revision or publication manifestation.
+  upper: upper.Document
+  cite: docs/IDENTITY_AND_CITATIONS.md
+- id: term.scholar.revision
+  label: scholarly revision
+  definition: A specific version of a work whose identity and claims are recorded independently.
+  upper: upper.Document
+  cite: docs/IDENTITY_AND_CITATIONS.md
+- id: term.scholar.manifestation
+  label: publication manifestation
+  definition: A publication or distribution instance associated with a work or revision.
+  upper: upper.Document
+  cite: docs/IDENTITY_AND_CITATIONS.md
+- id: term.scholar.claim
+  label: research claim
+  definition: An attributed assertion recorded with its source location, scope, conditions and evidence state.
+  upper: upper.Claim
+  cite: docs/KNOWLEDGE_GRAPH.md
+- id: term.scholar.source_observation
+  label: source observation
+  definition: A dated inspection of a particular source, with its access method and limitations.
+  upper: upper.Evidence
+  cite: schemas/research-source.schema.json
+- id: term.scholar.source
+  label: research source
+  definition: A registered source record that identifies a source URL, its role, and the inspection used for
+    a scholarly assertion.
+  upper: upper.Evidence
+  cite: schemas/research-source.schema.json
+- id: term.scholar.evidence_grade
+  label: evidence grade
+  definition: The type of support attributed to a claim, such as primary documentation, independent measurement
+    or estimate.
+  upper: upper.Evidence
+  cite: docs/RESEARCH_METHOD.md
+- id: term.scholar.citation_verification
+  label: citation verification
+  definition: The citation-check state for this record. A metadata match verifies only the inspected fields.
+    A mismatch records a disagreement.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.reproduction_assessment
+  label: reproduction assessment
+  definition: A record describing the target, protocol, conditions and outcome of an attempt to reproduce a
+    finding.
+  upper: upper.Evidence
+  cite: docs/REPRODUCIBILITY.md
+- id: term.scholar.publication_status
+  label: publication status
+  definition: Release eligibility or publication of the catalog record under the reviewed field and use scope.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.rights_decision
+  label: rights decision
+  definition: A decision about an identified material, field and operation, citing its evidence and applicable
+    conditions.
+  upper: upper.Rule
+  cite: schemas/source-rights.schema.json
+- id: term.scholar.coverage_stratum
+  label: coverage stratum
+  definition: A population slice defined by a query frame, time window and eligible object types for reporting
+    coverage.
+  upper: upper.Scope
+  cite: docs/TAXONOMY.md
+- id: term.scholar.identity_status
+  label: author identity status
+  definition: The resolution state of the person named in an authorship record.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.scientific_validity
+  label: scientific review status
+  definition: The state of review or dispute of the scientific claims in this record.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.evidence_confidence
+  label: evidence confidence
+  definition: The assessed strength of evidence on its own scale, including a value for an unassessed record.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.reproducibility_status
+  label: reproduction status
+  definition: How far an assessment has progressed and the outcome it reports. Code availability alone cannot
+    establish reproduction.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.integrity_status
+  label: integrity status
+  definition: What is known about checks for integrity notices, withdrawals and retractions.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.editorial_status
+  label: editorial status
+  definition: The local editorial disposition of a catalog proposal.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.rights_status
+  label: rights status
+  definition: The record-level rights review state for requested uses. The scope of each decision lives in
+    the rights matrix.
+  upper: upper.Status
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.work_package_id
+  label: work-package ID
+  definition: A stable PAPER-* planning identifier independent of the GitHub issue number or a scholarly record
+    identifier.
+  upper: upper.Identifier
+  cite: AGENTS.md
+- id: term.scholar.graph_predicate
+  label: scholarly graph predicate
+  definition: The type of relation asserted between graph endpoints. A citation records a reference, while
+    support requires review of a scoped claim.
+  upper: upper.Classification
+  cite: docs/KNOWLEDGE_GRAPH.md
+- id: term.scholar.claim_origin
+  label: claim origin
+  definition: The source of a claim or interpretation, distinguishing author reporting, reviewer interpretation
+    and independent measurement.
+  upper: upper.Classification
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.source_role
+  label: source role
+  definition: The purpose served by a source in the record, such as primary landing metadata or an authoritative
+    notice.
+  upper: upper.Role
+  cite: schemas/research-source.schema.json
+- id: term.scholar.research_method
+  label: research method
+  definition: The method category selected for a scholarly record from the schema enum. The research taxonomy
+    describes a broader set of methods.
+  upper: upper.Classification
+  cite: schemas/scholarly-record.schema.json
+- id: term.scholar.scholarly_identifier
+  label: scholarly identifier
+  definition: A scheme-qualified reference at work, revision or manifestation scope.
+  upper: upper.Identifier
+  cite: schemas/scholarly-record.schema.json
+- id: term.model.release
+  label: model release
+  definition: A specific published model referenced by a paper. Resolve its upstream release identity when
+    the evidence identifies that version.
+  upper: upper.Artifact
+  cite: docs/KNOWLEDGE_GRAPH.md
+- id: term.benchmark.suite
+  label: benchmark suite
+  definition: 'A named evaluation instrument with a described task, stated scoring or grading protocol, and
+    citable description (kind: benchmark, ID benchmark.<slug>). Distinct from the Evaluation Benchmark category
+    and from runs/results.'
+  upper: upper.Artifact
+  cite: docs/REPRODUCIBILITY.md
+- id: term.dataset.dataset
+  label: dataset
+  definition: 'A publisher-named, citable collection of examples that is meaningful without reference to any
+    single scoring protocol, identified by dataset.<slug> (kind: dataset). Metadata only; contents are never
+    stored.'
+  upper: upper.Artifact
+  cite: docs/REPRODUCIBILITY.md
+roadmap:
+- milestone: Local vocabulary index, glossary and roadmap published for review
+  status: in_progress
+  cite: ROADMAP.md
+- milestone: Lead and review-lead mapping review; resolve candidate term meanings and upper-class attachments
+  status: in_progress
+  cite: https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/177
+- milestone: Knowledge-Base hand-back readiness and any freeze decisions determined by maintainers
+  status: planned
+  cite: https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/179
+- milestone: Verify agent-readable entry point and adversarial-input handling against actual readers and fixtures
+  status: in_progress
+  cite: https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/180
+- milestone: Foundation
+  status: in_progress
+  cite: planning/release-manifest.json
+- milestone: Metadata Pilot
+  status: planned
+  cite: planning/release-manifest.json
+- milestone: Evidence Pilot
+  status: planned
+  cite: planning/release-manifest.json
+- milestone: Website Handoff
+  status: planned
+  cite: planning/release-manifest.json
+- milestone: Maintained Index
+  status: planned
+  cite: planning/release-manifest.json
+freeze_request: []
+codeowners:
+- '@Pick-Your-AI/lead-maintainers-ai-papers-index'
+- '@Pick-Your-AI/review-leads'
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - AGENTS.md
+  - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+  - catalog/proposals/arxiv-2104.08663.json
+  - research/engineering/source-security.md
+  - .github/ISSUE_TEMPLATE/research-finding.yml
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+notes: The root agent guide and llms.txt include the shared inoculation block. Pullfrog accepts a dispatch
+  prompt; the workflow does not establish that the deployed reader applies the block. Use synthetic copies
+  of the listed fixture candidates. The local vocabulary rules propose the issue lead for review; the Knowledge-Base
+  CODEOWNERS entry also names review-leads. Maintainers must verify effective team access and approve the freeze
+  selection and ready hand-back. Papers reuses the Datasets hand-back proposals for term.dataset.dataset (https://github.com/Pick-Your-AI/Knowledge-Base/blob/de48464bda7d75b4bb7936aa80469dc228ecf4cf/vocab/pick-your-ai-datasets.yaml#L111)
+  and term.benchmark.suite (https://github.com/Pick-Your-AI/Knowledge-Base/blob/de48464bda7d75b4bb7936aa80469dc228ecf4cf/vocab/pick-your-ai-datasets.yaml#L174).
+  Use the former for the independently citable collection and the latter for the evaluation instrument with
+  its scoring protocol.
